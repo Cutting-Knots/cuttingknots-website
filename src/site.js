@@ -15,6 +15,16 @@
   if(mb&&sheet){mb.addEventListener('click',function(){setMenu(sheet.hidden)});
   sheet.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden){setMenu(false);mb.focus()}})}
+  /* "Divisioni" panel in the header: opens on click or tap, closes on Escape, outside click or a link */
+  document.querySelectorAll('.dd').forEach(function(dd){
+    var b=dd.querySelector('.dd-btn'),p=dd.querySelector('.dd-panel');
+    function set(o){p.hidden=!o;b.setAttribute('aria-expanded',String(o))}
+    b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden)});
+    p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+    dd.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}});
+    dd.addEventListener('focusout',function(e){if(!dd.contains(e.relatedTarget))set(false)});
+  });
+  if(!window.__ckDdDoc){window.__ckDdDoc=true;document.addEventListener('click',function(e){document.querySelectorAll('.dd').forEach(function(dd){if(!dd.contains(e.target)){var p=dd.querySelector('.dd-panel');if(p&&!p.hidden){p.hidden=true;dd.querySelector('.dd-btn').setAttribute('aria-expanded','false')}}})})}
   /* copy the email address */
   document.querySelectorAll('[data-copy]').forEach(function(cb){
     var label=cb.textContent,cs=document.getElementById('copy-status'),txt=cb.getAttribute('data-copy');

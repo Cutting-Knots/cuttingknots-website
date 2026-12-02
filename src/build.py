@@ -190,15 +190,27 @@ def head(key, title, desc, jsonld, extra=''):
 '''
 
 def nav_items():
-    return [('enterprise', 'Enterprise'), ('consulting', 'Consulting'), ('prodotti', T('Prodotti', 'Products')),
-            ('esperienze', T('Esperienze', 'Experience')), ('chi', T('Chi siamo', 'About'))]
+    return [('prodotti', T('Prodotti', 'Products')), ('esperienze', T('Esperienze', 'Experience')), ('chi', T('Chi siamo', 'About'))]
+
+def divisions():
+    return [('enterprise', 'Enterprise', T('Prodotti proprietari e soluzioni su misura', 'Proprietary products and custom solutions')),
+            ('consulting', 'Consulting', T('Formazione, consulenza, architettura e R&D', 'Training, consulting, architecture and R&D')),
+            ('small', 'Essentials', T('Soluzioni mirate per piccole imprese', 'Focused solutions for small businesses'))]
 
 def header(key):
     other = 'en' if L == 'it' else 'it'
     alt = u(key, other)
     cur = lambda k: ' aria-current="page"' if k == key else ''
-    links = ''.join(f'<a href="{u(k)}"{cur(k)}>{n}</a>' for k, n in nav_items())
-    big = ''.join(f'<a class="big" href="{u(k)}"{cur(k)}>{n}</a>' for k, n in nav_items())
+    in_div = key in ('enterprise', 'consulting', 'small')
+    chev = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+    panel = ''.join(f'<a href="{u(k)}"{cur(k)}><b><span>Cutting Knots</span> {n}</b><small>{d}</small></a>' for k, n, d in divisions())
+    dd = (f'<div class="dd"><button class="dd-btn{" on" if in_div else ""}" type="button" aria-expanded="false" aria-controls="dd-div">{T("Divisioni", "Divisions")} {chev}</button>'
+          f'<div class="dd-panel" id="dd-div" hidden>{panel}</div></div>')
+    links = dd + ''.join(f'<a href="{u(k)}"{cur(k)}>{n}</a>' for k, n in nav_items())
+    big = (f'<p class="sheet-k">{T("Le nostre divisioni", "Our divisions")}</p>'
+           + ''.join(f'<a class="big div" href="{u(k)}"{cur(k)}>{n}<small>{d}</small></a>' for k, n, d in divisions())
+           + '<p class="sheet-k">Cutting Knots</p>'
+           + ''.join(f'<a class="big" href="{u(k)}"{cur(k)}>{n}</a>' for k, n in nav_items()))
     lang = (f'<b>IT</b> · <a href="{alt}" lang="en" hreflang="en">EN</a>' if L == 'it'
             else f'<a href="{alt}" lang="it" hreflang="it">IT</a> · <b>EN</b>')
     return f'''<header class="hd">
@@ -216,7 +228,7 @@ def header(key):
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="Menu" hidden>
-  {big}<a class="big" href="{u('small')}"{cur('small')}>Essentials</a>
+  {big}
   <div class="sheet-foot">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="lang" style="padding:0;font-size:15px">{lang}</span>
       <button class="btn btn-ghost" type="button" data-theme-toggle style="min-height:44px">{T('Cambia tema', 'Switch theme')}</button></div>
