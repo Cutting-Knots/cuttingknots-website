@@ -774,6 +774,11 @@ def page_esperienze():
     ld = {"@context": "https://schema.org", "@graph": webpage('esperienze', title, desc)}
     return head('esperienze', title, desc, ld) + header('esperienze') + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
 
+SKILL_ICONS = ['<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+               '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><path d="M9.5 9.5h5v5h-5z"/>',
+               '<rect x="2" y="3" width="8" height="8" rx="2"/><rect x="14" y="13" width="8" height="8" rx="2"/><path d="M6 11v4a2 2 0 0 0 2 2h6M18 13V9a2 2 0 0 0-2-2h-6"/>',
+               '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>']
+
 def page_chi():
     title = T('Chi siamo · Cutting Knots', 'About · Cutting Knots')
     desc = T("Cutting Knots è un partner tecnologico per le aziende: soluzioni software, formazione e consulenza, dall'analisi alla realizzazione, con un unico team.",
@@ -807,9 +812,12 @@ def page_chi():
   <div class="wrap stack">
     <p class="kicker">{T('Le nostre origini', 'Our origins')}</p>
     <h2 class="h2">{T('Competenze diverse, un <em>unico team</em>.', 'Different skills, <em>one team</em>.')}</h2>
-    <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in origins)}</ul>
-    <h3 class="sub-k">{T('Cosa sappiamo fare', 'What we can do')}</h3>
-    <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in skills)}</ul>
+    <ul class="pillars">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in origins)}</ul>
+    <div class="skills-wrap">
+      <div><h3 class="sub-k" style="margin-top:0">{T('Cosa sappiamo fare', 'What we can do')}</h3>
+        <p class="skills-lead">{T('Quattro competenze nello stesso team, per seguire un progetto dall\'analisi alla realizzazione.', 'Four skills in the same team, to follow a project from analysis to delivery.')}</p></div>
+      <ul class="skills">{''.join(f'<li>{ico(i)}<div><h4>{a}</h4><p>{b}</p></div></li>' for i, (a, b) in zip(SKILL_ICONS, skills))}</ul>
+    </div>
     {more(u('esperienze'), T('Vedi i progetti del team', "See the team's projects"))}
   </div>
 </section>
