@@ -25,7 +25,7 @@
   /* the home scene: everything is driven by scroll position */
   if(!document.querySelector('.scene'))return;
   var scene=document.querySelector('.scene'),sym=document.getElementById('sym'),cutp=document.getElementById('cutp'),bar=document.getElementById('bar');
-  var th=['t1','t2','t3','t4'].map(function(i){return document.getElementById(i)}),tl=document.getElementById('tl'),hint=document.getElementById('hint');
+  var th=['t1','t2','t3'].map(function(i){return document.getElementById(i)}),tl=document.getElementById('tl'),hint=document.getElementById('hint');
   var P0=[19,246],N=[0.6563,0.7551],D=[0.7548,-0.6559],TIP=364.3,REACH=420;  /* the cut line, its normal and direction; TIP = far end of the bar along the cut */
   var clamp=function(v){return v<0?0:v>1?1:v},ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
   var RM=matchMedia('(prefers-reduced-motion: reduce)');

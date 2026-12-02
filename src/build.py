@@ -481,13 +481,11 @@ def page_home():
     </svg>
     <div class="threads wrap">
       <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-        <path id="t4" pathLength="100" d="M200 0 C 190 70, 40 50, 24 118" stroke="#9AA4AE" stroke-width="1" opacity=".5"/>
         <path id="t1" pathLength="100" d="M200 0 C 200 70, 140 50, 140 118" stroke="#FD3F03" stroke-width="5"/>
         <path id="t2" pathLength="100" d="M200 0 C 200 70, 260 50, 260 118" stroke="#FFFFFF" stroke-width="3"/>
         <path id="t3" pathLength="100" d="M200 0 C 210 70, 360 50, 376 118" stroke="#9AA4AE" stroke-width="1.5"/>
       </svg>
       <div class="tl" id="tl">
-        <a href="{u('villaggio')}" aria-label="{T('Un filo nascosto', 'A hidden thread')}" title="{T('Un filo nascosto', 'A hidden thread')}" style="left:6%;transform:translateX(-50%);width:44px;height:44px;display:grid;place-items:center"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#5B6670"></span></a>
         <a class="pill" href="{u('enterprise')}" style="left:35%;background:var(--accent);color:var(--on-accent)">Enterprise</a>
         <a class="pill" href="{u('consulting')}" style="left:65%;background:#fff;color:#0F151B">Consulting</a>
         <a href="{u('small')}" style="right:max(16px,env(safe-area-inset-right,0px));max-width:84px;min-height:44px;display:flex;align-items:center;text-align:right;font-size:12px;line-height:1.25;color:#C9D0D6;text-decoration:none">Essentials</a>
