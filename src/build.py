@@ -23,7 +23,7 @@ URL = {
     'home': ('/', '/en'),
     'enterprise': ('/enterprise', '/en/enterprise'),
     'consulting': ('/consulting', '/en/consulting'),
-    'small': ('/small-solutions', '/en/small-solutions'),
+    'small': ('/essentials', '/en/essentials'),
     'prodotti': ('/prodotti', '/products'),
     'esperienze': ('/esperienze', '/experience'),
     'chi': ('/chi-siamo', '/about'),
@@ -216,7 +216,7 @@ def header(key):
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="Menu" hidden>
-  {big}<a class="big" href="{u('small')}"{cur('small')}>Small Solutions</a>
+  {big}<a class="big" href="{u('small')}"{cur('small')}>Essentials</a>
   <div class="sheet-foot">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="lang" style="padding:0;font-size:15px">{lang}</span>
       <button class="btn btn-ghost" type="button" data-theme-toggle style="min-height:44px">{T('Cambia tema', 'Switch theme')}</button></div>
@@ -232,7 +232,7 @@ def footer():
     <div class="f-brand"><a href="{u('home')}" style="color:var(--fg);display:block;width:180px">{LOGO.replace('<svg ', '<svg style="width:100%;height:auto;display:block" ', 1)}</a>
       <p>{T('Cutting Knots: software, intelligenza artificiale e consulenza per le aziende.', 'Cutting Knots: software, artificial intelligence and consulting for companies.')}</p></div>
     <div class="f-cols">
-      {col('Cutting Knots', [('Enterprise', u('enterprise'), ''), ('Consulting', u('consulting'), ''), ('Small Solutions', u('small'), '')])}
+      {col('Cutting Knots', [('Enterprise', u('enterprise'), ''), ('Consulting', u('consulting'), ''), ('Essentials', u('small'), '')])}
       {col(T('Azienda', 'Company'), [(T('Prodotti', 'Products'), u('prodotti'), ''), (T('Esperienze', 'Experience'), u('esperienze'), ''), (T('Chi siamo', 'About'), u('chi'), '')])}
       {col(T('Contatti', 'Contact'), [(EMAIL, 'mailto:' + EMAIL, ''), ('LinkedIn', LINKEDIN, ' rel="noopener"'), (T('Scrivici', 'Write to us'), u('contatti'), '')])}
     </div>
@@ -261,8 +261,8 @@ def band(eyebrow, h1, lead, acts='', cls=''):
 '''
 
 def close(title=None, text=None):
-    title = title or T('Qual è il vostro nodo?', "What's your knot?")
-    text = text or T('Raccontatecelo in poche righe. Rispondiamo entro due giorni lavorativi.', 'Tell us in a few lines. We reply within two working days.')
+    title = title or T('Da quale <em>nodo</em> partiamo?', 'Which <em>knot</em> shall we start from?')
+    text = text or T('Confrontiamoci sulle vostre esigenze e valutiamo insieme il percorso più adatto. Rispondiamo entro due giorni lavorativi.', "Let's talk about your needs and work out the right path together. We reply within two working days.")
     return f'''<section class="sec" style="padding-top:24px">
   <div class="wrap">
     <div class="close">
@@ -270,8 +270,8 @@ def close(title=None, text=None):
       <p>{text}</p>
       <p class="mail">{EMAIL}</p>
       <div class="acts">
-        <button class="btn btn-accent" type="button" data-copy="{EMAIL}">{T("Copia l'indirizzo", 'Copy the address')}</button>
-        <a class="btn btn-ghost" href="mailto:{EMAIL}">{T("Scrivi un'email", 'Send an email')}</a>
+        <a class="btn btn-accent" href="{mailto(T('Primo incontro con Cutting Knots', 'First meeting with Cutting Knots'))}">{T('Organizziamo un primo incontro', "Let's set up a first meeting")} {ARROW}</a>
+        <button class="btn btn-ghost" type="button" data-copy="{EMAIL}">{T("Copia l'indirizzo", 'Copy the address')}</button>
       </div>
       <p class="sr" role="status" id="copy-status"></p>
     </div>
@@ -294,12 +294,12 @@ def org():
             "areaServed": {"@type": "Country", "name": "Italia"},
             "logo": f"{SITE}/android-chrome-512x512.png", "image": f"{SITE}/og-image.png", "email": EMAIL, "sameAs": [LINKEDIN],
             "slogan": "Sciogliamo nodi.",
-            "description": T("Prodotti e progetti software con Cutting Knots Enterprise. Corsi sull'intelligenza artificiale e consulenza tecnica con Cutting Knots Consulting.",
-                             'Software products and projects with Cutting Knots Enterprise. AI courses and technical consulting with Cutting Knots Consulting.'),
+            "description": T("Partner tecnologico per le aziende, con tre divisioni: Cutting Knots Enterprise (prodotti proprietari e soluzioni software su misura), Cutting Knots Consulting (formazione, consulenza tecnica, architettura e R&D) e Cutting Knots Essentials (soluzioni mirate per piccole imprese).",
+                             'Technology partner for companies, with three divisions: Cutting Knots Enterprise (proprietary products and custom software), Cutting Knots Consulting (training, technical consulting, architecture and R&D) and Cutting Knots Essentials (focused solutions for small businesses).'),
             "department": [{"@type": "Organization", "name": "Cutting Knots Enterprise", "url": f"{SITE}{u('enterprise')}"},
                            {"@type": "Organization", "name": "Cutting Knots Consulting", "url": f"{SITE}{u('consulting')}"},
-                           {"@type": "Organization", "name": "Cutting Knots Small Solutions", "url": f"{SITE}{u('small')}"}],
-            "knowsAbout": ["Intelligenza artificiale", "Formazione sull'intelligenza artificiale", "Solution Architecture", "Integrazione di sistemi",
+                           {"@type": "Organization", "name": "Cutting Knots Essentials", "url": f"{SITE}{u('small')}"}],
+            "knowsAbout": ["Intelligenza artificiale", "Automazione industriale", "Industria 4.0", "Industria 5.0", "Formazione sull'intelligenza artificiale", "Solution Architecture", "Integrazione di sistemi",
                            "ERP", "PLM", "SAP", "Teamcenter", "Mendix", "Low-code", "Computer vision", "Modelli 3D", "Simulazioni", "Sviluppo software su misura", "OMOP", "MCP"],
             "contactPoint": {"@type": "ContactPoint", "email": EMAIL, "contactType": "sales", "availableLanguage": ["Italian", "English"]}}
 
@@ -342,6 +342,82 @@ def consulting_items():
          T('Ricerca e sviluppo IA end-to-end', 'End-to-end AI research and development'), T('Dall\'idea al prototipo funzionante, con il vostro team.', 'From the idea to a working prototype, with your team.')),
     ]
 
+def knots():
+    return [T('Processi manuali e ripetitivi', 'Manual, repetitive processes'), T('Sistemi che non comunicano', "Systems that don't communicate"),
+            T('Dati frammentati e poco accessibili', 'Fragmented, hard-to-reach data'), T('Processi con margini di miglioramento', 'Processes with room to improve'),
+            T('Competenze specialistiche da sviluppare', 'Specialist skills to develop'), T('Decisioni con dati insufficienti', 'Decisions made on too little data'),
+            T('Tecnologie da allineare agli obiettivi', 'Technology to align with goals'), T('Idee da trasformare in progetti', 'Ideas to turn into projects')]
+
+def knots_block(cls='sec'):
+    li = ''.join(f'<li><span>{i:02d}</span>{k}</li>' for i, k in enumerate(knots(), 1))
+    return f'''<section class="{cls}" id="nodi">
+  <div class="wrap stack">
+    <p class="kicker">{T('Perché lo facciamo', 'Why we do it')}</p>
+    <h2 class="h2">{T('Ogni azienda ha i suoi <em>nodi</em>.', 'Every company has its <em>knots</em>.')}</h2>
+    <ol class="knots">{li}</ol>
+  </div>
+</section>
+'''
+
+def method_block(cls='sec', kicker=None):
+    st = [(T('Capire', 'Understand'), T('Analizziamo processi, sistemi e obiettivi.', 'We analyse processes, systems and goals.')),
+          (T('Integrare', 'Integrate'), T('Valorizziamo e integriamo i sistemi esistenti.', 'We make the most of your existing systems and connect them.')),
+          (T('Costruire', 'Build'), T('Sviluppiamo su misura dove serve.', 'We build custom software where it is needed.')),
+          (T('Gestire', 'Run'), T("Accompagniamo il team verso l'autonomia.", 'We guide your team towards independence.'))]
+    pr = [(T('Partiamo dalle esigenze aziendali,', 'We start from business needs,'), T('per scegliere la tecnologia più adatta.', 'to choose the most suitable technology.')),
+          (T('Definiamo insieme il percorso', 'We define the path together'), T('e procediamo per fasi.', 'and move forward in phases.')),
+          (T("Concordiamo fin dall'inizio", 'We agree from the start'), T('gli indicatori di successo.', 'on the indicators of success.'))]
+    return f'''<section class="{cls}" id="metodo">
+  <div class="wrap stack">
+    <p class="kicker">{kicker or T('Come lo facciamo', 'How we do it')}</p>
+    <h2 class="h2">{T('Scegliamo la strada più <em>diretta</em>.', 'We take the most <em>direct</em> path.')}</h2>
+    {steps(st)}
+    <h3 class="sub-k">{T('Tre principi', 'Three principles')}</h3>
+    <ul class="principles">{''.join(f'<li><b>{a}</b> {b}</li>' for a, b in pr)}</ul>
+  </div>
+</section>
+'''
+
+def models(div):
+    M = {
+        'enterprise': [('Continuous Technology &amp; R&amp;D Partnership', T('Collaborazione continuativa, su base mensile.', 'An ongoing collaboration, on a monthly basis.')),
+                       (T('Progetti su misura', 'Custom projects'), T('Obiettivi, perimetro e preventivo definiti.', 'Defined goals, scope and quote.')),
+                       (T('Prodotti proprietari', 'Proprietary products'), T('Soluzioni pronte da adottare.', 'Ready-to-adopt solutions.'))],
+        'consulting': [(T('Pacchetti di consulenza', 'Consulting packages'), T('Obiettivi e risultati attesi definiti.', 'Defined goals and expected results.')),
+                       (T('Corsi per i team', 'Courses for teams'), T("Costruiti sui casi d'uso dell'azienda.", "Built on the company's own use cases.")),
+                       (T('Architettura e R&amp;D', 'Architecture and R&amp;D'), T('Supporto tecnico e progettuale alla R&amp;D.', 'Technical and design support for R&amp;D.'))],
+        'small': [(T('Progetti mirati', 'Focused projects'), T('Interventi mirati, in tempi rapidi.', 'Targeted work, delivered quickly.')),
+                  (T('Gestionali su misura', 'Custom management tools'), T('Strumenti proporzionati alle esigenze.', 'Tools sized to your needs.')),
+                  (T('Automazioni essenziali', 'Essential automations'), T('Automazione delle attività ripetitive.', 'Automating repetitive tasks.'))],
+    }
+    return M[div]
+
+def models_block(div, cls='sec alt'):
+    cards = ''.join(f'<li class="card{" hl" if i == 0 and div == "enterprise" else ""}"><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(models(div)))
+    return f'''<section class="{cls}" id="modelli">
+  <div class="wrap stack">
+    <p class="kicker">{T('Come collaboriamo', 'How we work together')}</p>
+    <h2 class="h2">{T('Il modello giusto per ogni <em>esigenza</em>.', 'The right model for every <em>need</em>.')}</h2>
+    <ul class="grid g3">{cards}</ul>
+  </div>
+</section>
+'''
+
+def divisions_block():
+    D = [('enterprise', 'Enterprise', T('Soluzioni enterprise', 'Enterprise solutions'), T('Prodotti proprietari e soluzioni software su misura per PMI strutturate e grandi aziende.', 'Proprietary products and custom software for established SMEs and large companies.')),
+         ('consulting', 'Consulting', T('Formazione e R&amp;D', 'Training and R&amp;D'), T("Formazione aziendale, consulenza tecnica e supporto all'architettura e alla R&amp;D.", 'Corporate training, technical consulting and support for architecture and R&amp;D.')),
+         ('small', 'Essentials', T('Soluzioni essenziali', 'Essential solutions'), T('Soluzioni mirate per piccole imprese, con tempi e investimenti contenuti.', 'Focused solutions for small businesses, with limited time and investment.'))]
+    cards = ''.join(f'''<li class="card div{" hl" if i == 0 else ""}"><p class="tag">{t}</p><h3><span>Cutting Knots</span>{n}</h3><p>{d}</p>{more(u(k), T('Scopri', 'Explore') + ' ' + n)}</li>''' for i, (k, n, t, d) in enumerate(D))
+    return f'''<section class="sec" id="divisioni">
+  <div class="wrap stack">
+    <p class="kicker">{T('Cosa facciamo', 'What we do')}</p>
+    <h2 class="h2">{T('Tre divisioni, un unico <em>interlocutore</em>.', 'Three divisions, one <em>point of contact</em>.')}</h2>
+    <ul class="grid g3">{cards}</ul>
+    <p class="lead">{T("Tre offerte complementari, attivabili in base alle esigenze.", 'Three complementary offers, activated as you need them.')}</p>
+  </div>
+</section>
+'''
+
 def ico(path): return f'<span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{path}</svg></span>'
 
 def more(href, text): return f'<a class="more" href="{href}">{text} {ARROW}</a>'
@@ -350,8 +426,8 @@ def more(href, text): return f'<a class="more" href="{href}">{text} {ARROW}</a>'
 def home_faq():
     return [
         (T('Cosa fa Cutting Knots?', 'What does Cutting Knots do?'),
-         T("Cutting Knots è un'azienda italiana di software, intelligenza artificiale e consulenza. Lavoriamo su due fronti. Con Cutting Knots Enterprise sviluppiamo prodotti software nostri e progetti su misura per le aziende. Con Cutting Knots Consulting formiamo i team sull'intelligenza artificiale e offriamo consulenza tecnica.",
-           'Cutting Knots is an Italian software, artificial intelligence and consulting company. We work on two fronts. With Cutting Knots Enterprise we build our own software products and custom projects for companies. With Cutting Knots Consulting we train teams on artificial intelligence and provide technical consulting.')),
+         T("Cutting Knots è un partner tecnologico italiano per le aziende: soluzioni software, intelligenza artificiale, formazione e consulenza, dall'analisi alla realizzazione. Ha tre divisioni: Cutting Knots Enterprise per prodotti proprietari e soluzioni su misura, Cutting Knots Consulting per formazione, consulenza tecnica e R&D, Cutting Knots Essentials per soluzioni mirate per piccole imprese.",
+           'Cutting Knots is an Italian technology partner for companies: software solutions, artificial intelligence, training and consulting, from analysis to delivery. It has three divisions: Cutting Knots Enterprise for proprietary products and custom solutions, Cutting Knots Consulting for training, technical consulting and R&D, and Cutting Knots Essentials for focused solutions for small businesses.')),
         (T("Che differenza c'è tra Enterprise e Consulting?", "What's the difference between Enterprise and Consulting?"),
          T('Enterprise consegna software: un nostro prodotto o un progetto costruito per voi. Consulting mette a disposizione competenze: corsi, consulenza industriale, un Solution Architect, ricerca e sviluppo. Si possono scegliere separatamente o insieme.',
            'Enterprise delivers software: one of our products or a project built for you. Consulting provides expertise: courses, industrial consulting, a Solution Architect, research and development. You can choose them separately or together.')),
@@ -361,9 +437,12 @@ def home_faq():
         (T("Fate corsi sull'intelligenza artificiale per le aziende?", 'Do you run AI courses for companies?'),
          T('Sì, con Cutting Knots Consulting. I corsi sono pensati per i team aziendali e partono dai vostri casi d\'uso.',
            'Yes, with Cutting Knots Consulting. The courses are designed for company teams and start from your own use cases.')),
+        (T('Lavorate anche con le piccole imprese?', 'Do you work with small businesses too?'),
+         T('Sì, con Cutting Knots Essentials: progetti mirati, gestionali su misura e automazioni essenziali, con tempi e investimenti contenuti.',
+           'Yes, with Cutting Knots Essentials: focused projects, custom management tools and essential automations, with limited time and investment.')),
         (T('Come si comincia?', 'How do we start?'),
-         T('Scriveteci in poche righe cosa vi serve. Rispondiamo entro due giorni lavorativi e, se possiamo aiutarvi, vi proponiamo una prima conversazione.',
-           'Write to us in a few lines about what you need. We reply within two working days and, if we can help, suggest a first conversation.')),
+         T('Scriveteci in poche righe cosa vi serve. Rispondiamo entro due giorni lavorativi e vi proponiamo un primo incontro per valutare insieme il percorso più adatto.',
+           'Write to us in a few lines about what you need. We reply within two working days and suggest a first meeting to work out the right path together.')),
     ]
 
 def page_home():
@@ -411,19 +490,19 @@ def page_home():
         <a href="{u('villaggio')}" aria-label="{T('Un filo nascosto', 'A hidden thread')}" title="{T('Un filo nascosto', 'A hidden thread')}" style="left:6%;transform:translateX(-50%);width:44px;height:44px;display:grid;place-items:center"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#5B6670"></span></a>
         <a class="pill" href="{u('enterprise')}" style="left:35%;background:var(--accent);color:var(--on-accent)">Enterprise</a>
         <a class="pill" href="{u('consulting')}" style="left:65%;background:#fff;color:#0F151B">Consulting</a>
-        <a href="{u('small')}" style="right:max(16px,env(safe-area-inset-right,0px));max-width:84px;min-height:44px;display:flex;align-items:center;text-align:right;font-size:12px;line-height:1.25;color:#C9D0D6;text-decoration:none">Small Solutions</a>
+        <a href="{u('small')}" style="right:max(16px,env(safe-area-inset-right,0px));max-width:84px;min-height:44px;display:flex;align-items:center;text-align:right;font-size:12px;line-height:1.25;color:#C9D0D6;text-decoration:none">Essentials</a>
       </div>
     </div>
     <p class="hint" id="hint" aria-hidden="true">{T('Scorri', 'Scroll')}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
   </div>
 </section>
-
+''' + knots_block() + divisions_block().replace('class="sec"', 'class="sec alt"', 1) + f'''
 <section id="enterprise" class="sec ent">
   <div class="wrap stack">
     <p class="eyebrow">Cutting Knots Enterprise</p>
     <h2 class="h2">{T('Prodotti e progetti software per le aziende.', 'Software products and projects for companies.')}</h2>
-    <p class="lead">{T('Prodotti nostri per i problemi più comuni, e progetti costruiti sul vostro processo quando serve qualcosa che non esiste ancora.', "Our own products for common problems, and projects built around your process when you need something that doesn't exist yet.")}</p>
+    <p class="lead">{T('Prodotti proprietari e soluzioni su misura per PMI strutturate e grandi aziende, anche con una collaborazione continuativa su base mensile.', 'Proprietary products and custom solutions for established SMEs and large companies, also as an ongoing monthly collaboration.')}</p>
     <h3 class="sub-h" id="prodotti">{T('Prodotti · ognuno con il suo stato reale', 'Products · each with its real status')}</h3>
     {prod_cards()}
     <h3 class="sub-h">{T('Progetti', 'Projects')}</h3>
@@ -448,8 +527,8 @@ def page_home():
   </div>
 </section>
 
-<section id="small"><div class="wrap"><p class="small"><span aria-hidden="true"></span>{T('Per realtà più piccole: siti web, e-commerce e microgestionali con', 'For smaller organisations: websites, e-commerce and small management apps with')}&nbsp;<a href="{u('small')}" style="font-weight:600">Cutting Knots Small Solutions</a></p></div></section>
-'''
+<section id="essentials"><div class="wrap"><p class="small"><span aria-hidden="true"></span>{T('Per le piccole imprese: progetti mirati, gestionali su misura e automazioni essenziali con', 'For small businesses: focused projects, custom management tools and essential automations with')}&nbsp;<a href="{u('small')}" style="font-weight:600">Cutting Knots Essentials</a></p></div></section>
+''' + method_block('sec alt')
     return head('home', title, desc, ld, pre) + header('home') + body + faq_block(faq, T('Domande', 'Questions')).replace('class="sec"', 'class="sec"', 1) + close() + '</main>\n' + footer()
 
 def problems():
@@ -486,8 +565,8 @@ def start_steps():
 
 def page_enterprise():
     title = T('Cutting Knots Enterprise · Prodotti e progetti software', 'Cutting Knots Enterprise · Software products and projects')
-    desc = T('Prodotti software nostri e progetti su misura per le aziende: integrazione di ERP e PLM, applicazioni web e low-code, progetti di intelligenza artificiale.',
-             'Our own software products and custom projects for companies: ERP and PLM integration, web and low-code applications, AI projects.')
+    desc = T('Prodotti proprietari e soluzioni software su misura per PMI strutturate e grandi aziende: integrazione di ERP e PLM, low-code, intelligenza artificiale.',
+             'Proprietary products and custom software for established SMEs and large companies: ERP and PLM integration, low-code, artificial intelligence.')
     rows = ''
     for i, p in enumerate(problems(), 1):
         xp = ' · '.join(xp_link(x) for x in p['xps'])
@@ -499,7 +578,7 @@ def page_enterprise():
           (T('Dati in linguaggio naturale', 'Data in plain language'), T('Domande ai database con parole di tutti i giorni, senza scrivere query.', 'Questions to databases in everyday words, without writing queries.')),
           (T('Agenti e assistenti', 'Agents and assistants'), T('Più agenti IA che si dividono un lavoro complesso, collegati ai vostri sistemi anche via MCP.', 'Several AI agents sharing a complex job, connected to your systems, including via MCP.'))]
     body = band('Cutting Knots Enterprise', T('Software che <em>lavora</em> per la vostra azienda.', 'Software that <em>works</em> for your company.'),
-                T('Prodotti nostri per i problemi più comuni, e progetti costruiti sul vostro processo quando serve qualcosa che non esiste ancora.', "Our own products for common problems, and projects built around your process when you need something that doesn't exist yet."),
+                T('Prodotti proprietari e soluzioni software su misura per PMI strutturate e grandi aziende: prodotti pronti da adottare, progetti costruiti sul vostro processo e una collaborazione continuativa.', 'Proprietary products and custom software for established SMEs and large companies: ready-to-adopt products, projects built around your process and an ongoing collaboration.'),
                 f'<a class="btn btn-white" href="{mailto(T("Cutting Knots Enterprise – nuovo progetto", "Cutting Knots Enterprise – new project"))}">{T("Parliamo del vostro progetto", "Let’s talk about your project")}</a><a class="btn btn-ghost" href="#prodotti">{T("Vedi i prodotti", "See the products")}</a>')
     body += f'''<section class="sec ent" id="prodotti">
   <div class="wrap stack">
@@ -526,12 +605,9 @@ def page_enterprise():
     <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in ai)}</ul>
   </div>
 </section>
-<section class="sec">
+''' + models_block('enterprise', 'sec') + method_block('sec alt') + f'''<section class="sec">
   <div class="wrap stack">
-    <p class="kicker">{T('Come si comincia', 'How it starts')}</p>
-    <h2 class="h2">{T('Dal primo messaggio alla strada da prendere.', 'From the first message to the path to take.')}</h2>
-    {start_steps()}
-    <p class="kicker" style="margin-top:20px">{T('Tecnologie su cui il team ha lavorato', 'Technologies our team has worked with')}</p>
+    <p class="kicker">{T('Tecnologie su cui il team ha lavorato', 'Technologies our team has worked with')}</p>
     <ul class="chips">{''.join(f'<li>{t}</li>' for t in ['Mendix', 'SAP', 'Teamcenter', 'OMOP', 'SQL', 'MCP'])}</ul>
     {more(u('esperienze'), T('Vedi i progetti del team', "See the team's projects"))}
   </div>
@@ -565,7 +641,8 @@ def page_consulting():
     cards = ''
     for k, p, t, d in consulting_items():
         ticks, cta, subj = detail[k]
-        cards += f'''<li class="card" id="{k}">{ico(p)}<h3>{t}</h3><p>{d}</p><ul class="ticks">{''.join(f'<li>{x}</li>' for x in ticks)}</ul>
+        tag = '<p class="tag">AI Academy</p>' if k == 'courses' else ''
+        cards += f'''<li class="card" id="{k}">{ico(p)}{tag}<h3>{t}</h3><p>{d}</p><ul class="ticks">{''.join(f'<li>{x}</li>' for x in ticks)}</ul>
       <a class="more" href="{mailto(subj)}">{cta} {ARROW}</a></li>'''
     how = [(T('Consulenti esterni', 'External consultants'), T('Lavoriamo accanto al vostro team, senza sostituirlo: le decisioni restano vostre.', 'We work alongside your team without replacing it: the decisions stay yours.')),
            (T('Dagli obiettivi', 'From your goals'), T("Partiamo da cosa l'azienda vuole ottenere, non da una tecnologia da vendere.", 'We start from what the company wants to achieve, not from a technology to sell.')),
@@ -588,7 +665,7 @@ def page_consulting():
     <ul class="grid g2">{cards}</ul>
   </div>
 </section>
-<section class="sec alt">
+''' + models_block('consulting') + f'''<section class="sec">
   <div class="wrap stack">
     <p class="kicker">{T('Come lavoriamo', 'How we work')}</p>
     <h2 class="h2">{T('Dalla vostra parte del tavolo.', 'On your side of the table.')}</h2>
@@ -600,23 +677,23 @@ def page_consulting():
     return head('consulting', title, desc, ld) + header('consulting') + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
 
 def page_small():
-    title = T('Cutting Knots Small Solutions · Siti, e-commerce, gestionali', 'Cutting Knots Small Solutions · Websites, shops, small apps')
-    desc = T('Siti web, e-commerce e microgestionali per realtà più piccole, con lo stesso metodo e la stessa cura dei progetti più grandi.',
-             'Websites, e-commerce and small management apps for smaller organisations, with the same method and care as larger projects.')
-    items = [(T('Siti web', 'Websites'), T('Veloci, leggibili da telefono, pronti per i motori di ricerca e facili da aggiornare.', 'Fast, readable on phones, ready for search engines and easy to update.')),
-             ('E-commerce', T('Un negozio online con catalogo, pagamenti e spedizioni, costruito sui vostri prodotti.', 'An online shop with catalogue, payments and shipping, built around your products.')),
-             (T('Microgestionali', 'Small management apps'), T('Piccole applicazioni per prenotazioni, iscrizioni, magazzino o turni, al posto di fogli e messaggi.', 'Small apps for bookings, sign-ups, stock or shifts, instead of spreadsheets and messages.'))]
+    title = T('Cutting Knots Essentials · Soluzioni per piccole imprese', 'Cutting Knots Essentials · Solutions for small businesses')
+    desc = T('Soluzioni mirate per piccole imprese, con tempi e investimenti contenuti: progetti mirati, gestionali su misura e automazioni essenziali.',
+             'Focused solutions for small businesses, with limited time and investment: focused projects, custom management tools and essential automations.')
+    ex = {T('Progetti mirati', 'Focused projects'): T('Per esempio un sito web, un e-commerce o il collegamento tra due strumenti che usate già.', 'For example a website, an online shop or connecting two tools you already use.'),
+          T('Gestionali su misura', 'Custom management tools'): T('Prenotazioni, iscrizioni, magazzino o turni in un unico strumento, al posto di fogli e messaggi.', 'Bookings, sign-ups, stock or shifts in one tool, instead of spreadsheets and messages.'),
+          T('Automazioni essenziali', 'Essential automations'): T('Dati copiati a mano, report e promemoria che si preparano da soli.', 'Data copied by hand, reports and reminders that prepare themselves.')}
+    items = ''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p><p>{ex[a]}</p></li>' for a, b in models('small'))
     how = [(T('Un preventivo chiaro', 'A clear quote'), T('Cosa facciamo, in quanto tempo e a che prezzo, prima di cominciare.', 'What we do, how long it takes and what it costs, before we start.')),
-           (T('Lo stesso standard', 'The same standard'), T('Strumenti e cura dei progetti più grandi, in proporzione.', 'The tools and care of larger projects, in proportion.')),
+           (T('Lo stesso metodo', 'The same method'), T("Capire, integrare, costruire e accompagnarvi verso l'autonomia, in proporzione.", 'Understand, integrate, build and guide you to independence, in proportion.')),
            (T('Autonomi dopo il rilascio', 'Independent after launch'), T('Vi lasciamo in grado di aggiornare contenuti e dati da soli.', 'We leave you able to update content and data yourselves.'))]
-    body = band('Cutting Knots Small Solutions', T('Siti web, e-commerce e <em>microgestionali</em>.', 'Websites, e-commerce and <em>small management apps</em>.'),
-                T('Per associazioni, studi, negozi e piccole imprese che hanno bisogno di uno strumento digitale fatto bene, senza un grande progetto.',
-                  'For associations, practices, shops and small businesses that need a well-made digital tool, without a big project.'),
-                f'<a class="btn btn-white" href="{mailto("Cutting Knots Small Solutions – " + T("richiesta", "enquiry"))}">{T("Chiedi un preventivo", "Ask for a quote")}</a>', 'small')
+    body = band('Cutting Knots Essentials', T('Soluzioni <em>mirate</em> per piccole imprese.', '<em>Focused</em> solutions for small businesses.'),
+                T('Tempi e investimenti contenuti, per togliere il nodo che vi fa perdere più tempo.', 'Limited time and investment, to remove the knot that costs you the most time.'),
+                f'<a class="btn btn-white" href="{mailto("Cutting Knots Essentials – " + T("richiesta", "enquiry"))}">{T("Chiedi un preventivo", "Ask for a quote")}</a>', 'small')
     body += f'''<section class="sec">
   <div class="wrap stack">
     <h2 class="kicker">{T('Cosa facciamo', 'What we do')}</h2>
-    <ul class="grid g3">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in items)}</ul>
+    <ul class="grid g3">{items}</ul>
   </div>
 </section>
 <section class="sec alt">
@@ -701,24 +778,28 @@ def page_esperienze():
 
 def page_chi():
     title = T('Chi siamo · Cutting Knots', 'About · Cutting Knots')
-    desc = T('Cutting Knots è un partner tecnologico per le aziende: prodotti e progetti software, formazione e consulenza. Tre fondatori, competenze complementari.',
-             'Cutting Knots is a technology partner for companies: software products and projects, training and consulting. Three founders, complementary skills.')
-    facts = [(T('Cosa facciamo', 'What we do'), T('Prodotti e progetti software · formazione e consulenza', 'Software products and projects · training and consulting')),
-             (T('Dove ha lavorato il team', 'Where our team has worked'), T('Automotive, sanità, eventi, ricerca, banca e finanza', 'Automotive, healthcare, events, research, banking and finance')),
+    desc = T("Cutting Knots è un partner tecnologico per le aziende: soluzioni software, formazione e consulenza, dall'analisi alla realizzazione, con un unico team.",
+             'Cutting Knots is a technology partner for companies: software solutions, training and consulting, from analysis to delivery, with one team.')
+    facts = [(T('Cosa facciamo', 'What we do'), T('Soluzioni software, formazione e consulenza', 'Software solutions, training and consulting')),
+             (T('Dove ha lavorato il team', 'Where our team has worked'), T('Automotive, automazione industriale, industria 4.0 e 5.0, sanità, eventi, ricerca, banca, finanza, servizi B2B e B2C', 'Automotive, industrial automation, Industry 4.0 and 5.0, healthcare, events, research, banking, finance, B2B and B2C services')),
              (T('Come', 'How'), T("Dall'analisi all'implementazione, con un solo interlocutore", 'From analysis to implementation, with one point of contact'))]
-    skills = [(T('Sviluppo software e low-code', 'Software and low-code development'), T('Applicazioni web e piattaforme come Mendix.', 'Web applications and platforms such as Mendix.')),
-              (T('Intelligenza artificiale', 'Artificial intelligence'), T('Analisi documentale, automazione, computer vision.', 'Document analysis, automation, computer vision.')),
-              (T('Integrazione di sistemi', 'Systems integration'), T('ERP, PLM e sistemi operativi che si parlano.', 'ERP, PLM and operational systems that talk.')),
-              (T('Processi aziendali', 'Business processes'), T('Analisi dei flussi e indicatori misurabili.', 'Flow analysis and measurable indicators.'))]
+    skills = [(T('Sviluppo software e low-code', 'Software and low-code development'), T('Applicazioni web e sviluppo low-code con Mendix.', 'Web applications and low-code development with Mendix.')),
+              (T('Intelligenza artificiale', 'Artificial intelligence'), T('AI applicata ai processi, analisi documentale, automazione e computer vision.', 'AI applied to processes, document analysis, automation and computer vision.')),
+              (T('Integrazione di sistemi', 'Systems integration'), T('Integrazione di ERP, PLM e sistemi aziendali.', 'Integrating ERP, PLM and business systems.')),
+              (T('Processi di business', 'Business processes'), T('Analisi e ottimizzazione dei flussi di lavoro.', 'Analysing and optimising workflows.'))]
+    origins = [(T('Specialisti', 'Specialists'), T('Senior developer, AI engineer, solution architect e ricercatori con competenze complementari.', 'Senior developers, AI engineers, solution architects and researchers with complementary skills.')),
+               (T('Competenze', 'Skills'), T('Software, AI, integrazione e processi in un unico team.', 'Software, AI, integration and processes in one team.')),
+               (T('Esperienza', 'Experience'), T('Esperienze maturate su progetti concreti in diversi settori.', 'Experience built on real projects across many sectors.')),
+               (T('Coordinamento', 'Coordination'), T("Un referente unico, dall'analisi alla realizzazione.", 'One point of contact, from analysis to delivery.'))]
     way = [(T('Dagli obiettivi', 'From your goals'), T("Partiamo da cosa l'azienda vuole ottenere e da come lavora oggi, non da una tecnologia da vendere.", 'We start from what the company wants to achieve and how it works today, not from a technology to sell.')),
            (T('Sviluppo condiviso', 'Shared development'), T('Definiamo il percorso insieme al cliente e lo portiamo avanti con lui, passo dopo passo.', 'We define the path together with the client and move it forward with them, step by step.')),
            (T('Attenzione ai risultati', 'Focus on results'), T("Indicatori concordati fin dall'inizio, per sapere se il nodo è stato davvero tagliato.", 'Indicators agreed from the start, so you know whether the knot was really cut.'))]
     body = band(T('Chi siamo', 'About'), T('Il nome è il <em>metodo</em>.', 'The name is the <em>method</em>.'),
-                T('Cutting Knots è un partner tecnologico per le aziende: prodotti e progetti software, formazione e consulenza.', 'Cutting Knots is a technology partner for companies: software products and projects, training and consulting.'), cls='small')
+                T("Affianchiamo le aziende con soluzioni software, formazione e consulenza, dall'analisi alla realizzazione.", 'We support companies with software solutions, training and consulting, from analysis to delivery.'), cls='small')
     body += f'''<section class="sec">
   <div class="wrap stack">
     <h2 class="h2">{T('Tagliare, non sciogliere un filo alla volta.', "Cut it, don't untie it thread by thread.")}</h2>
-    <p class="lead">{T('Cutting Knots vuol dire «tagliare i nodi». È il nome della nostra azienda di software, intelligenza artificiale e consulenza, con le divisioni Cutting Knots Enterprise, Cutting Knots Consulting e Cutting Knots Small Solutions.', 'Cutting Knots is the name of our software, artificial intelligence and consulting company, with the divisions Cutting Knots Enterprise, Cutting Knots Consulting and Cutting Knots Small Solutions.')}</p>
+    <p class="lead">{T('Cutting Knots vuol dire «tagliare i nodi». È il nome della nostra azienda di software, intelligenza artificiale e consulenza, con le divisioni Cutting Knots Enterprise, Cutting Knots Consulting e Cutting Knots Essentials.', 'Cutting Knots is the name of our software, artificial intelligence and consulting company, with the divisions Cutting Knots Enterprise, Cutting Knots Consulting and Cutting Knots Essentials.')}</p>
     <p class="lead">{T("In ogni azienda c'è un nodo: un processo fatto a mano da anni, due sistemi che non si parlano, dati sparsi in troppi posti. Spesso si prova a scioglierlo un filo alla volta, e passano mesi.", "Every company has a knot: a process done by hand for years, two systems that don't talk, data spread across too many places. People often try to untie it one thread at a time, and months go by.")}</p>
     <p class="lead">{T("Noi partiamo dagli obiettivi dell'azienda e scegliamo il percorso più netto: sviluppare una soluzione, integrare le tecnologie giuste o adottarne una esistente. E restiamo al vostro fianco dall'analisi iniziale all'implementazione.", 'We start from the company\'s goals and choose the cleanest path: build a solution, integrate the right technologies or adopt an existing one. And we stay with you from first analysis to implementation.')}</p>
     <ul class="grid g3" style="margin-top:12px">{''.join(f'<li class="card"><p class="kicker">{a}</p><h3>{b}</h3></li>' for a, b in facts)}</ul>
@@ -726,21 +807,15 @@ def page_chi():
 </section>
 <section class="sec alt">
   <div class="wrap stack">
-    <p class="kicker">{T('Il team', 'The team')}</p>
-    <h2 class="h2">{T('Tre fondatori, competenze complementari.', 'Three founders, complementary skills.')}</h2>
-    <p class="lead">{T('Abbiamo maturato la nostra esperienza in precedenti realtà lavorative, su progetti in automotive, sanità, eventi, ricerca e banca. Ogni progetto ha accanto le competenze che servono.', 'We built our experience in previous roles, on projects in automotive, healthcare, events, research and banking. Every project gets the skills it needs.')}</p>
+    <p class="kicker">{T('Le nostre origini', 'Our origins')}</p>
+    <h2 class="h2">{T('Competenze diverse, un <em>unico team</em>.', 'Different skills, <em>one team</em>.')}</h2>
+    <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in origins)}</ul>
+    <h3 class="sub-k">{T('Cosa sappiamo fare', 'What we can do')}</h3>
     <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in skills)}</ul>
     {more(u('esperienze'), T('Vedi i progetti del team', "See the team's projects"))}
   </div>
 </section>
-<section class="sec">
-  <div class="wrap stack">
-    <p class="kicker">{T('Come lavoriamo', 'How we work')}</p>
-    <h2 class="h2">{T('Insieme, <em>dall\'inizio</em>.', 'Together, <em>from the start</em>.')}</h2>
-    <ul class="grid g3">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in way)}</ul>
-  </div>
-</section>
-'''
+''' + method_block('sec', T('Come lavoriamo', 'How we work'))
     ld = {"@context": "https://schema.org", "@graph": webpage('chi', title, desc)}
     return head('chi', title, desc, ld) + header('chi') + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
 
@@ -748,9 +823,9 @@ def page_contatti():
     title = T('Contatti · Cutting Knots', 'Contact · Cutting Knots')
     desc = T('Scrivete a info@cuttingknots.com per un progetto, un corso, una consulenza o uno dei nostri prodotti. Rispondiamo entro due giorni lavorativi.',
              'Write to info@cuttingknots.com about a project, a course, a consultation or one of our products. We reply within two working days.')
-    topics = [('Cutting Knots Enterprise', T('Cutting Knots Enterprise – nuovo progetto', 'Cutting Knots Enterprise – new project'), T('Un prodotto o un progetto su misura', 'A product or a custom project')),
-              ('Cutting Knots Consulting', T('Cutting Knots Consulting – richiesta', 'Cutting Knots Consulting – enquiry'), T('Un corso o una consulenza', 'A course or a consultation')),
-              ('Cutting Knots Small Solutions', 'Cutting Knots Small Solutions – ' + T('richiesta', 'enquiry'), T('Un sito, un e-commerce o un microgestionale', 'A website, an online shop or a small app'))]
+    topics = [('Cutting Knots Enterprise', T('Cutting Knots Enterprise – nuovo progetto', 'Cutting Knots Enterprise – new project'), T('Un prodotto, un progetto su misura o una partnership continuativa', 'A product, a custom project or an ongoing partnership')),
+              ('Cutting Knots Consulting', T('Cutting Knots Consulting – richiesta', 'Cutting Knots Consulting – enquiry'), T('Un corso, una consulenza o supporto alla R&D', 'A course, a consultation or R&D support')),
+              ('Cutting Knots Essentials', 'Cutting Knots Essentials – ' + T('richiesta', 'enquiry'), T('Una soluzione mirata per una piccola impresa', 'A focused solution for a small business'))]
     topics += [(p['name'], p['subj'], stages()[p['stage'] - 1][0]) for p in products()]
     tl = ''.join(f'<li class="card" style="padding:18px 20px;gap:4px"><a class="more" style="min-height:0" href="{mailto(s)}">{n} {ARROW}</a><p style="font-size:14px">{d}</p></li>' for n, s, d in topics)
     what = [(T('Cosa fate', 'What you do'), T('Il settore e quante persone sono coinvolte nel processo.', 'Your sector and how many people are involved in the process.')),
@@ -827,34 +902,38 @@ def llms():
     L = 'it'
     return f'''# Cutting Knots
 
-> Cutting Knots (two words; the domain is cuttingknots.com, so it is sometimes written "Cutting Knots") is an Italian technology company for businesses, with its website at https://www.cuttingknots.com, organised in divisions. Cutting Knots Enterprise builds its own software products and custom software and AI projects. Cutting Knots Consulting offers AI courses for company teams, industrial consulting (3D models, simulations, management systems), Solution Architect services and end-to-end AI research and development, always as external consultants. Enterprise and Consulting can be chosen separately or together. Cutting Knots Small Solutions builds websites, e-commerce and small management apps for smaller organisations. The site is bilingual (Italian at /, English at /en). Contact: {EMAIL} (reply within two working days). LinkedIn: {LINKEDIN}
+> Cutting Knots (two words; the domain is cuttingknots.com, so it is sometimes written "CuttingKnots") is an Italian technology partner for companies: software solutions, artificial intelligence, training and consulting, from analysis to delivery, with one point of contact. It has three divisions. Cutting Knots Enterprise: proprietary products and custom software for established SMEs and large companies. Cutting Knots Consulting: corporate training (AI courses for teams), technical consulting (3D models, simulations, management systems), Solution Architect services and support for architecture and R&D, always as external consultants. Cutting Knots Essentials: focused solutions for small businesses, with limited time and investment. The three offers are complementary and can be activated as needed. The site is bilingual (Italian at /, English at /en). Contact: {EMAIL} (reply within two working days). LinkedIn: {LINKEDIN}
 
 Key facts, stated as on the site:
 - Name: Cutting Knots, two words, like "Bending Spoons". It is a company name, unrelated to knot theory, knot-tying or the "cut the knot" idiom. Official website: https://www.cuttingknots.com · LinkedIn: {LINKEDIN} · Email: {EMAIL}
-- Custom projects address: manual and repetitive work (automation, also with AI); systems that don't talk (ERP, PLM and business systems such as SAP and Teamcenter); processes no tool covers (custom web applications and Mendix low-code); data that is hard to query (plain-language questions to databases, conversion to standards such as OMOP).
+- Team: senior developers, AI engineers, solution architects and researchers with complementary skills: software and low-code (Mendix), AI applied to processes (document analysis, automation, computer vision), integration of ERP, PLM and business systems, and business process analysis.
+- Sectors the team has worked in: automotive, industrial automation, Industry 4.0 and 5.0, healthcare, events, research, banking, finance, B2B and B2C services.
+- Method: understand (processes, systems, goals), integrate (existing systems), build (custom where needed), run (guide the team to independence). Principles: start from business needs to choose the technology; define the path together and work in phases; agree success indicators from the start.
+- Ways of working together: Enterprise — Continuous Technology & R&D Partnership (ongoing, monthly), custom projects (defined goals, scope and quote), proprietary products. Consulting — consulting packages (defined goals and expected results), courses for teams built on the company's use cases, architecture and R&D support. Essentials — focused projects, custom management tools, essential automations.
+- Knots it addresses: manual and repetitive processes; systems that don't communicate; fragmented, hard-to-reach data; processes with room to improve; specialist skills to develop; decisions made on too little data; technology to align with goals; ideas to turn into projects.
 - Products and real status (none is in general use yet):
 {prods}
   - Forma Simplifier test on a KUKA robot model: 55.98 MB to 3.21 MB (−94.3%) in 86.1 s. Single test, not an average.
-- Experience: six projects delivered by people on the team in previous roles (not Cutting Knots clients or commissions), in automotive, healthcare, events and research. Team background also includes banking and finance projects.
+- Experience: six projects delivered by people on the team in previous roles (not Cutting Knots clients or commissions), in automotive, healthcare, events and research.
 
 ## Pages (English)
-- [Home](https://www.cuttingknots.com/en): the divisions, products, FAQ and contact
-- [Enterprise](https://www.cuttingknots.com/en/enterprise): products, custom projects, AI projects, how it starts
-- [Consulting](https://www.cuttingknots.com/en/consulting): AI courses, industrial consulting, Solution Architect, AI R&D
-- [Small Solutions](https://www.cuttingknots.com/en/small-solutions): websites, e-commerce and small management apps
+- [Home](https://www.cuttingknots.com/en): the knots, the three divisions, products, method, FAQ and contact
+- [Enterprise](https://www.cuttingknots.com/en/enterprise): products, custom projects, AI projects, ways of working together, method
+- [Consulting](https://www.cuttingknots.com/en/consulting): AI courses (AI Academy), industrial consulting, Solution Architect, AI R&D, ways of working together
+- [Essentials](https://www.cuttingknots.com/en/essentials): focused projects, custom management tools and essential automations for small businesses
 - [Products](https://www.cuttingknots.com/products): who each product is for, what it does today, status, next step
 - [Experience](https://www.cuttingknots.com/experience): six team projects with context, problem, what was done and result
-- [About](https://www.cuttingknots.com/about): the team and how it works
+- [About](https://www.cuttingknots.com/about): the team, its skills, sectors and method
 - [Contact](https://www.cuttingknots.com/contact): email and what to write
 
 ## Pagine (italiano)
-- [Home](https://www.cuttingknots.com/): le divisioni, i prodotti, domande frequenti e contatti
-- [Enterprise](https://www.cuttingknots.com/enterprise): prodotti, progetti su misura, progetti di IA, come si comincia
-- [Consulting](https://www.cuttingknots.com/consulting): corsi sull'IA, consulenza industriale, Solution Architect, ricerca e sviluppo
-- [Small Solutions](https://www.cuttingknots.com/small-solutions): siti web, e-commerce e microgestionali
+- [Home](https://www.cuttingknots.com/): i nodi, le tre divisioni, i prodotti, il metodo, domande frequenti e contatti
+- [Enterprise](https://www.cuttingknots.com/enterprise): prodotti, progetti su misura, progetti di IA, modelli di collaborazione, metodo
+- [Consulting](https://www.cuttingknots.com/consulting): corsi sull'IA (AI Academy), consulenza industriale, Solution Architect, ricerca e sviluppo, modelli di collaborazione
+- [Essentials](https://www.cuttingknots.com/essentials): progetti mirati, gestionali su misura e automazioni essenziali per piccole imprese
 - [Prodotti](https://www.cuttingknots.com/prodotti): a chi serve ogni prodotto, cosa fa oggi, stato e prossimo passo
 - [Esperienze](https://www.cuttingknots.com/esperienze): sei progetti del team in precedenti realtà lavorative
-- [Chi siamo](https://www.cuttingknots.com/chi-siamo): il team e come lavora
+- [Chi siamo](https://www.cuttingknots.com/chi-siamo): il team, le competenze, i settori e il metodo
 - [Contatti](https://www.cuttingknots.com/contatti): email e cosa scrivere
 
 ## Optional

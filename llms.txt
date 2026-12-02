@@ -1,35 +1,39 @@
 # Cutting Knots
 
-> Cutting Knots (two words; the domain is cuttingknots.com, so it is sometimes written "Cutting Knots") is an Italian technology company for businesses, with its website at https://www.cuttingknots.com, organised in divisions. Cutting Knots Enterprise builds its own software products and custom software and AI projects. Cutting Knots Consulting offers AI courses for company teams, industrial consulting (3D models, simulations, management systems), Solution Architect services and end-to-end AI research and development, always as external consultants. Enterprise and Consulting can be chosen separately or together. Cutting Knots Small Solutions builds websites, e-commerce and small management apps for smaller organisations. The site is bilingual (Italian at /, English at /en). Contact: info@cuttingknots.com (reply within two working days). LinkedIn: https://www.linkedin.com/company/cutting-knots
+> Cutting Knots (two words; the domain is cuttingknots.com, so it is sometimes written "CuttingKnots") is an Italian technology partner for companies: software solutions, artificial intelligence, training and consulting, from analysis to delivery, with one point of contact. It has three divisions. Cutting Knots Enterprise: proprietary products and custom software for established SMEs and large companies. Cutting Knots Consulting: corporate training (AI courses for teams), technical consulting (3D models, simulations, management systems), Solution Architect services and support for architecture and R&D, always as external consultants. Cutting Knots Essentials: focused solutions for small businesses, with limited time and investment. The three offers are complementary and can be activated as needed. The site is bilingual (Italian at /, English at /en). Contact: info@cuttingknots.com (reply within two working days). LinkedIn: https://www.linkedin.com/company/cutting-knots
 
 Key facts, stated as on the site:
 - Name: Cutting Knots, two words, like "Bending Spoons". It is a company name, unrelated to knot theory, knot-tying or the "cut the knot" idiom. Official website: https://www.cuttingknots.com · LinkedIn: https://www.linkedin.com/company/cutting-knots · Email: info@cuttingknots.com
-- Custom projects address: manual and repetitive work (automation, also with AI); systems that don't talk (ERP, PLM and business systems such as SAP and Teamcenter); processes no tool covers (custom web applications and Mendix low-code); data that is hard to query (plain-language questions to databases, conversion to standards such as OMOP).
+- Team: senior developers, AI engineers, solution architects and researchers with complementary skills: software and low-code (Mendix), AI applied to processes (document analysis, automation, computer vision), integration of ERP, PLM and business systems, and business process analysis.
+- Sectors the team has worked in: automotive, industrial automation, Industry 4.0 and 5.0, healthcare, events, research, banking, finance, B2B and B2C services.
+- Method: understand (processes, systems, goals), integrate (existing systems), build (custom where needed), run (guide the team to independence). Principles: start from business needs to choose the technology; define the path together and work in phases; agree success indicators from the start.
+- Ways of working together: Enterprise — Continuous Technology & R&D Partnership (ongoing, monthly), custom projects (defined goals, scope and quote), proprietary products. Consulting — consulting packages (defined goals and expected results), courses for teams built on the company's use cases, architecture and R&D support. Essentials — focused projects, custom management tools, essential automations.
+- Knots it addresses: manual and repetitive processes; systems that don't communicate; fragmented, hard-to-reach data; processes with room to improve; specialist skills to develop; decisions made on too little data; technology to align with goals; ideas to turn into projects.
 - Products and real status (none is in general use yet):
   - Forma Simplifier — pilot. Lighter 3D STEP models, with shape and dimensions intact.
   - VIGIL — prototype. From line video to cycles, stops and OEE.
   - AIDA — in development. Email, notes and appointments turned into a plan for the day.
   - Forma Simplifier test on a KUKA robot model: 55.98 MB to 3.21 MB (−94.3%) in 86.1 s. Single test, not an average.
-- Experience: six projects delivered by people on the team in previous roles (not Cutting Knots clients or commissions), in automotive, healthcare, events and research. Team background also includes banking and finance projects.
+- Experience: six projects delivered by people on the team in previous roles (not Cutting Knots clients or commissions), in automotive, healthcare, events and research.
 
 ## Pages (English)
-- [Home](https://www.cuttingknots.com/en): the divisions, products, FAQ and contact
-- [Enterprise](https://www.cuttingknots.com/en/enterprise): products, custom projects, AI projects, how it starts
-- [Consulting](https://www.cuttingknots.com/en/consulting): AI courses, industrial consulting, Solution Architect, AI R&D
-- [Small Solutions](https://www.cuttingknots.com/en/small-solutions): websites, e-commerce and small management apps
+- [Home](https://www.cuttingknots.com/en): the knots, the three divisions, products, method, FAQ and contact
+- [Enterprise](https://www.cuttingknots.com/en/enterprise): products, custom projects, AI projects, ways of working together, method
+- [Consulting](https://www.cuttingknots.com/en/consulting): AI courses (AI Academy), industrial consulting, Solution Architect, AI R&D, ways of working together
+- [Essentials](https://www.cuttingknots.com/en/essentials): focused projects, custom management tools and essential automations for small businesses
 - [Products](https://www.cuttingknots.com/products): who each product is for, what it does today, status, next step
 - [Experience](https://www.cuttingknots.com/experience): six team projects with context, problem, what was done and result
-- [About](https://www.cuttingknots.com/about): the team and how it works
+- [About](https://www.cuttingknots.com/about): the team, its skills, sectors and method
 - [Contact](https://www.cuttingknots.com/contact): email and what to write
 
 ## Pagine (italiano)
-- [Home](https://www.cuttingknots.com/): le divisioni, i prodotti, domande frequenti e contatti
-- [Enterprise](https://www.cuttingknots.com/enterprise): prodotti, progetti su misura, progetti di IA, come si comincia
-- [Consulting](https://www.cuttingknots.com/consulting): corsi sull'IA, consulenza industriale, Solution Architect, ricerca e sviluppo
-- [Small Solutions](https://www.cuttingknots.com/small-solutions): siti web, e-commerce e microgestionali
+- [Home](https://www.cuttingknots.com/): i nodi, le tre divisioni, i prodotti, il metodo, domande frequenti e contatti
+- [Enterprise](https://www.cuttingknots.com/enterprise): prodotti, progetti su misura, progetti di IA, modelli di collaborazione, metodo
+- [Consulting](https://www.cuttingknots.com/consulting): corsi sull'IA (AI Academy), consulenza industriale, Solution Architect, ricerca e sviluppo, modelli di collaborazione
+- [Essentials](https://www.cuttingknots.com/essentials): progetti mirati, gestionali su misura e automazioni essenziali per piccole imprese
 - [Prodotti](https://www.cuttingknots.com/prodotti): a chi serve ogni prodotto, cosa fa oggi, stato e prossimo passo
 - [Esperienze](https://www.cuttingknots.com/esperienze): sei progetti del team in precedenti realtà lavorative
-- [Chi siamo](https://www.cuttingknots.com/chi-siamo): il team e come lavora
+- [Chi siamo](https://www.cuttingknots.com/chi-siamo): il team, le competenze, i settori e il metodo
 - [Contatti](https://www.cuttingknots.com/contatti): email e cosa scrivere
 
 ## Optional

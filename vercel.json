@@ -43,6 +43,16 @@
       "source": "/services",
       "destination": "/en/enterprise",
       "permanent": true
+    },
+    {
+      "source": "/small-solutions",
+      "destination": "/essentials",
+      "permanent": true
+    },
+    {
+      "source": "/en/small-solutions",
+      "destination": "/en/essentials",
+      "permanent": true
     }
   ],
   "headers": [
