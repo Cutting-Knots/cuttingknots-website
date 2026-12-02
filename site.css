@@ -270,7 +270,7 @@ img.logo-ink{display:block}img.logo-ink-dark{display:none}
 .card.hl .more{color:var(--inv-accent)}
 .sub-k{font-size:13px;font-weight:600;color:var(--accent-text);margin-top:18px}
 .principles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.principles li{color:var(--muted);font-size:15px;padding-top:12px;border-top:2px solid var(--accent)}
+.principles li{color:var(--muted);font-size:15px;padding-top:12px;border-top:1px solid var(--line)}
 .principles b{color:var(--fg)}
 @media (min-width:640px){.knots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){.principles{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
@@ -292,3 +292,17 @@ img.logo-ink{display:block}img.logo-ink-dark{display:none}
 .skills p{color:var(--stage-muted);font-size:14px;margin-top:2px}
 @media (min-width:640px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:900px){.pillars{grid-template-columns:repeat(4,minmax(0,1fr))}.skills-wrap{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;padding:40px}}
+/* method as a timeline: numbered points joined by the line */
+.timeline{display:grid;grid-template-columns:minmax(0,1fr);counter-reset:tl;margin-top:8px}
+.timeline li{counter-increment:tl;position:relative;padding:4px 0 32px 60px;display:flex;flex-direction:column;gap:6px}
+.timeline li::before{content:counter(tl,decimal-leading-zero);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent);font:600 14px var(--f-head);z-index:1}
+.timeline li::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--accent)}
+.timeline li:last-child{padding-bottom:0}.timeline li:last-child::after{display:none}
+.timeline h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
+.timeline p{color:var(--muted);max-width:22em}
+@media (min-width:900px){
+  .timeline{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .timeline li{padding:60px 28px 0 0}
+  .timeline li::after{left:40px;right:0;top:19px;bottom:auto;width:auto;height:2px}
+  .timeline li:last-child{padding-right:0}
+}

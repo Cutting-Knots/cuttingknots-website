@@ -371,7 +371,7 @@ def method_block(cls='sec', kicker=None):
   <div class="wrap stack">
     <p class="kicker">{kicker or T('Come lo facciamo', 'How we do it')}</p>
     <h2 class="h2">{T('Scegliamo la strada più <em>diretta</em>.', 'We take the most <em>direct</em> path.')}</h2>
-    {steps(st)}
+    <ol class="timeline">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in st)}</ol>
     <h3 class="sub-k">{T('Tre principi', 'Three principles')}</h3>
     <ul class="principles">{''.join(f'<li><b>{a}</b> {b}</li>' for a, b in pr)}</ul>
   </div>
