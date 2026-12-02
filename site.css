@@ -259,11 +259,15 @@ img.logo-ink{display:block}img.logo-ink-dark{display:none}
 .card.div h3{display:flex;flex-direction:column;font-size:28px}
 .card.div h3 span{font:500 14px var(--f-body);color:var(--muted);letter-spacing:0}
 .card.div h3{color:var(--accent-text)}
-.card.hl{background:var(--stage)!important;color:var(--stage-fg)}
-.card.hl p{color:var(--stage-muted)}
-.card.hl h3{color:#fff}.card.div.hl h3{color:#FF8A63}.card.div.hl h3 span{color:var(--stage-muted)}
+/* the one highlighted card: brand "inverse" tokens, dark in light mode and light in dark mode */
+:root{--inv:#0F151B;--inv-fg:#EEF1F4;--inv-muted:#9AA4AE;--inv-accent:#FF8A63}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--inv:#F2F3F5;--inv-fg:#0F151B;--inv-muted:#5B6670;--inv-accent:#C93402}}
+:root[data-theme="dark"]{--inv:#F2F3F5;--inv-fg:#0F151B;--inv-muted:#5B6670;--inv-accent:#C93402}
+.card.hl{background:var(--inv)!important;color:var(--inv-fg)}
+.card.hl p{color:var(--inv-muted)}
+.card.hl h3{color:var(--inv-fg)}.card.div.hl h3{color:var(--inv-accent)}.card.div.hl h3 span{color:var(--inv-muted)}
 .card.hl .tag{background:var(--accent);color:var(--on-accent)}
-.card.hl .more{color:#FF8A63}
+.card.hl .more{color:var(--inv-accent)}
 .sub-k{font-size:13px;font-weight:600;color:var(--accent-text);margin-top:18px}
 .principles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .principles li{color:var(--muted);font-size:15px;padding-top:12px;border-top:2px solid var(--accent)}
