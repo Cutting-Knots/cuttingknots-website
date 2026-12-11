@@ -1,38 +1,41 @@
 # Cutting Knots
 
-> Cutting Knots (two words; the domain is cuttingknots.com, so it is sometimes written "CuttingKnots") is an Italian technology partner for companies: software solutions, artificial intelligence, training and consulting, from analysis to delivery, with one point of contact. It has three divisions. Cutting Knots Enterprise: proprietary products and custom software for established SMEs and large companies. Cutting Knots Consulting: corporate training (AI courses for teams), technical consulting (3D models, simulations, management systems), Solution Architect services and support for architecture and R&D, always as external consultants. Cutting Knots Essentials: focused solutions for small businesses, with limited time and investment. The three offers are complementary and can be activated as needed. The site is bilingual (Italian at /, English at /en). Contact: info@cuttingknots.com (reply within two working days). LinkedIn: https://www.linkedin.com/company/cutting-knots
+> Cutting Knots (two words; the domain is cuttingknots.com, so it is sometimes written "CuttingKnots") is an Italian company that acts as the external technology department for businesses: AI, software and training to improve the processes of every department, from idea to solution. Cutting Knots Enterprise delivers projects, software and AI: proprietary products, custom projects and technology expertise (consulting and R&D). Cutting Knots AI Academy trains people and teams to use artificial intelligence in daily work. Cutting Knots Essentials offers focused solutions for small businesses. The site is bilingual (Italian at /, English at /en). Contact: info@cuttingknots.com (reply within two working days). LinkedIn: https://www.linkedin.com/company/cutting-knots
 
 Key facts, stated as on the site:
-- Name: Cutting Knots, two words, like "Bending Spoons". It is a company name, unrelated to knot theory, knot-tying or the "cut the knot" idiom. Official website: https://www.cuttingknots.com · LinkedIn: https://www.linkedin.com/company/cutting-knots · Email: info@cuttingknots.com
-- Team: senior developers, AI engineers, solution architects and researchers with complementary skills: software and low-code (Mendix), AI applied to processes (document analysis, automation, computer vision), integration of ERP, PLM and business systems, and business process analysis.
-- Sectors the team has worked in: automotive, industrial automation, Industry 4.0 and 5.0, healthcare, events, research, banking, finance, B2B and B2C services.
-- Method: understand (processes, systems, goals), integrate (existing systems), build (custom where needed), run (guide the team to independence). Principles: start from business needs to choose the technology; define the path together and work in phases; agree success indicators from the start.
-- Ways of working together: Enterprise — Continuous Technology & R&D Partnership (ongoing, monthly), custom projects (defined goals, scope and quote), proprietary products. Consulting — consulting packages (defined goals and expected results), courses for teams built on the company's use cases, architecture and R&D support. Essentials — focused projects, custom management tools, essential automations.
-- Knots it addresses: manual and repetitive processes; systems that don't communicate; fragmented, hard-to-reach data; processes with room to improve; specialist skills to develop; decisions made on too little data; technology to align with goals; ideas to turn into projects.
+- Name: Cutting Knots, two words, like "Bending Spoons". It is a company name, unrelated to knot theory, knot-tying or the "cut the knot" idiom. Tagline: "Tagliamo nodi. Costruiamo soluzioni." (We cut knots. We build solutions.)
+- What it does: AI and process automation; software and systems integration (ERP, PLM, APIs); skills and training. It can work on a single project or alongside a company over time.
+- Where it steps in: finance and administration, HR, IT, engineering, production, sales and marketing, purchasing, logistics and warehouse. Examples include automatic invoice recording, internal HR assistants, plain-language data queries, 2D drawings from 3D models, camera-based line monitoring and visual quality control, automatic quote preparation, supplier offer comparison and demand forecasting. These are examples of custom work, not catalogue products.
+- Enterprise, three ways to a solution: proprietary products (demo, pilot, adoption), custom projects (analysis, development, integration; quoted), technology expertise (consulting and R&D). It starts from the problem, not the technology: "AI is a tool, not the goal."
+- Method in six phases: analysis (map of opportunities), assessment (priority solutions), design (delivery plan), development (working solution), implementation (solution in operation), evolution (continuous development). Before building, it checks whether a suitable solution already exists; measurable goals are agreed from the start.
+- Working together: a first project on a concrete problem (single quoted project, consulting package with defined goals and results, or a standard or tailored training package), then an ongoing technology, research and development partnership.
 - Products and real status (none is in general use yet):
-  - Forma Simplifier — pilot. Lighter 3D STEP models, with shape and dimensions intact.
-  - VIGIL — prototype. From line video to cycles, stops and OEE.
-  - AIDA — in development. Email, notes and appointments turned into a plan for the day.
-  - Forma Simplifier test on a KUKA robot model: 55.98 MB to 3.21 MB (−94.3%) in 86.1 s. Single test, not an average.
-- Experience: six projects delivered by people on the team in previous roles (not Cutting Knots clients or commissions), in automotive, healthcare, events and research.
+  - VIGIL — prototype. Analyses line cameras live: cycles, stops and OEE.
+  - FORMA Simplifier — pilot. Makes 3D STEP models lighter while keeping shape and dimensions.
+  - AIDA — in development. Turns email, notes and appointments into a plan for the day.
+  - ORION — in development. Organises contacts and professional relationships and follows how they evolve.
+  - FORMA Simplifier internal test on a STEP model of a KUKA robot: 55.98 MB to 3.21 MB (−94.3%) in about 86 s. Single test, not a guarantee on other models.
+  - AIDA one-month test with three people: about 63% fewer low-value tasks.
+- AI Academy: four paths — 01 AI Awareness (business owners, managers, staff), 02 AI Productivity (administration, sales, HR, engineering offices), 03 AI Development (IT and technical teams: LLMs, APIs, AI agents, RAG), 04 AI Department Development (leadership and IT, with Cutting Knots Enterprise: building an in-house AI team). Method: understand, experiment, apply, consolidate. Tailored in content, format (in person, online or workshop) and length. Not a fixed ladder.
+- Team experience (projects delivered by team members in previous roles, not Cutting Knots clients): automotive SAP–Teamcenter integration saving 10 person-days a month; AI on a document archive handling ~75,000 documents in one week against about 7 years of manual work; a plain-language database assistant that lets juniors work independently. Also healthcare and medical software, events, automation, automated testing, web apps, multimodal AI.
 
 ## Pages (English)
-- [Home](https://www.cuttingknots.com/en): the knots, the three divisions, products, method, FAQ and contact
-- [Enterprise](https://www.cuttingknots.com/en/enterprise): products, custom projects, AI projects, ways of working together, method
-- [Consulting](https://www.cuttingknots.com/en/consulting): AI courses (AI Academy), industrial consulting, Solution Architect, AI R&D, ways of working together
-- [Essentials](https://www.cuttingknots.com/en/essentials): focused projects, custom management tools and essential automations for small businesses
-- [Products](https://www.cuttingknots.com/products): who each product is for, what it does today, status, next step
-- [Experience](https://www.cuttingknots.com/experience): six team projects with context, problem, what was done and result
+- [Home](https://www.cuttingknots.com/en): where we step in, divisions, products, AI Academy, use cases, method, FAQ and contact
+- [Enterprise](https://www.cuttingknots.com/en/enterprise): three ways to a solution, problem-led approach, products, custom project examples, team experience, method, working together
+- [AI Academy](https://www.cuttingknots.com/en/ai-academy): why now, obstacles, training method, the four paths, tailoring, what comes after
+- [Essentials](https://www.cuttingknots.com/en/essentials): focused solutions for small businesses
+- [Products](https://www.cuttingknots.com/products): VIGIL, FORMA Simplifier, AIDA and ORION with status and next step
+- [Experience](https://www.cuttingknots.com/experience): team projects with problem, approach, technologies and result
 - [About](https://www.cuttingknots.com/about): the team, its skills, sectors and method
 - [Contact](https://www.cuttingknots.com/contact): email and what to write
 
 ## Pagine (italiano)
-- [Home](https://www.cuttingknots.com/): i nodi, le tre divisioni, i prodotti, il metodo, domande frequenti e contatti
-- [Enterprise](https://www.cuttingknots.com/enterprise): prodotti, progetti su misura, progetti di IA, modelli di collaborazione, metodo
-- [Consulting](https://www.cuttingknots.com/consulting): corsi sull'IA (AI Academy), consulenza industriale, Solution Architect, ricerca e sviluppo, modelli di collaborazione
-- [Essentials](https://www.cuttingknots.com/essentials): progetti mirati, gestionali su misura e automazioni essenziali per piccole imprese
-- [Prodotti](https://www.cuttingknots.com/prodotti): a chi serve ogni prodotto, cosa fa oggi, stato e prossimo passo
-- [Esperienze](https://www.cuttingknots.com/esperienze): sei progetti del team in precedenti realtà lavorative
+- [Home](https://www.cuttingknots.com/): dove interveniamo, le divisioni, i prodotti, AI Academy, casi, metodo, domande e contatti
+- [Enterprise](https://www.cuttingknots.com/enterprise): tre modalità, si parte dal problema, prodotti, progetti su misura, competenze, metodo, collaborazione
+- [AI Academy](https://www.cuttingknots.com/ai-academy): perché ora, ostacoli, metodo formativo, i quattro percorsi, su misura, dopo la formazione
+- [Essentials](https://www.cuttingknots.com/essentials): soluzioni mirate per piccole imprese
+- [Prodotti](https://www.cuttingknots.com/prodotti): VIGIL, FORMA Simplifier, AIDA e ORION con stato e prossimo passo
+- [Esperienze](https://www.cuttingknots.com/esperienze): progetti del team con problema, intervento, tecnologie e risultato
 - [Chi siamo](https://www.cuttingknots.com/chi-siamo): il team, le competenze, i settori e il metodo
 - [Contatti](https://www.cuttingknots.com/contatti): email e cosa scrivere
 

@@ -53,6 +53,16 @@
       "source": "/en/small-solutions",
       "destination": "/en/essentials",
       "permanent": true
+    },
+    {
+      "source": "/consulting",
+      "destination": "/ai-academy",
+      "permanent": true
+    },
+    {
+      "source": "/en/consulting",
+      "destination": "/en/ai-academy",
+      "permanent": true
     }
   ],
   "headers": [
