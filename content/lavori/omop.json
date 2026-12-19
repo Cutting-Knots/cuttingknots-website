@@ -1,0 +1,85 @@
+{
+  "id": "omop",
+  "order": 100,
+  "type": "team",
+  "title": {
+    "it": "Dati clinici in uno standard internazionale",
+    "en": "Clinical data in an international standard"
+  },
+  "category": {
+    "it": "Sanità",
+    "en": "Healthcare"
+  },
+  "tags": {
+    "it": [
+      "Sanità",
+      "AI"
+    ],
+    "en": [
+      "Healthcare",
+      "AI"
+    ]
+  },
+  "summary": {
+    "it": "Bisognava abbinare termini in italiano a oltre 2 milioni di voci dello standard.",
+    "en": "Italian terms had to be matched to more than 2 million entries in the standard."
+  },
+  "media": {
+    "metric": {
+      "value": {
+        "it": "~97%",
+        "en": "~97%"
+      },
+      "label": {
+        "it": "voce giusta tra le prime 5",
+        "en": "right entry in the top 5"
+      }
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "Contesto",
+        "en": "Context"
+      },
+      "text": {
+        "it": "Le prestazioni di un pronto soccorso, registrate dal 2008 con codici interni, andavano convertite nello standard internazionale OMOP.",
+        "en": "Emergency department records, coded internally since 2008, had to be converted to the international OMOP standard."
+      }
+    },
+    {
+      "title": {
+        "it": "Problema",
+        "en": "Problem"
+      },
+      "text": {
+        "it": "Bisognava abbinare termini in italiano a oltre 2 milioni di voci dello standard.",
+        "en": "Italian terms had to be matched to more than 2 million entries in the standard."
+      }
+    },
+    {
+      "title": {
+        "it": "Intervento",
+        "en": "What was done"
+      },
+      "text": {
+        "it": "Un gruppo di agenti IA che traduce i termini e trova la voce corrispondente nello standard.",
+        "en": "A group of AI agents that translates the terms and finds the matching entry in the standard."
+      }
+    },
+    {
+      "title": {
+        "it": "Risultato",
+        "en": "Result"
+      },
+      "text": {
+        "it": "Nel test del progetto la voce corretta è tra le prime 5 proposte in circa il 97% dei casi; per i software tradizionali il materiale di progetto indica il 67%.",
+        "en": "In the project test the correct entry was among the top 5 suggestions in about 97% of cases; the project material gives 67% for traditional software."
+      }
+    }
+  ],
+  "note": {
+    "it": "Nota sul dato: il 97% indica quante volte la voce corretta compare tra le prime 5 proposte nel test del progetto. Il materiale di progetto non descrive come è stato misurato il 67% dei software tradizionali.",
+    "en": "About this figure: 97% is how often the correct entry appeared among the top 5 suggestions in the project test. The project material doesn't describe how the 67% for traditional software was measured."
+  }
+}

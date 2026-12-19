@@ -1,0 +1,81 @@
+{
+  "id": "cronofest",
+  "order": 90,
+  "type": "team",
+  "title": {
+    "it": "CronoFest: un'app per organizzare un evento",
+    "en": "CronoFest: an app to run an event"
+  },
+  "category": {
+    "it": "Eventi",
+    "en": "Events"
+  },
+  "tags": {
+    "it": [
+      "Eventi",
+      "App"
+    ],
+    "en": [
+      "Events",
+      "Apps"
+    ]
+  },
+  "summary": {
+    "it": "Programma, attività e materiali erano sparsi tra le aree, e ognuno doveva poter modificare solo la propria parte.",
+    "en": "Schedule, activities and materials were scattered across areas, and everyone had to edit only their own part."
+  },
+  "media": {
+    "metric": {
+      "value": {
+        "it": "1 app",
+        "en": "1 app"
+      },
+      "label": {
+        "it": "per tutte le aree",
+        "en": "for every area"
+      }
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "Contesto",
+        "en": "Context"
+      },
+      "text": {
+        "it": "Un evento con molte aree e ruoli diversi: amministratori, organizzatori, responsabili di area e persone che devono solo consultare.",
+        "en": "An event with many areas and roles: administrators, organisers, area leads and people who only need to look things up."
+      }
+    },
+    {
+      "title": {
+        "it": "Problema",
+        "en": "Problem"
+      },
+      "text": {
+        "it": "Programma, attività e materiali erano sparsi tra le aree, e ognuno doveva poter modificare solo la propria parte.",
+        "en": "Schedule, activities and materials were scattered across areas, and everyone had to edit only their own part."
+      }
+    },
+    {
+      "title": {
+        "it": "Intervento",
+        "en": "What was done"
+      },
+      "text": {
+        "it": "Un'app con il programma di ogni area, un assistente vocale per aggiungere attività parlando e la gestione del magazzino.",
+        "en": "An app with each area's schedule, a voice assistant to add activities by speaking, and inventory management."
+      }
+    },
+    {
+      "title": {
+        "it": "Risultato",
+        "en": "Result"
+      },
+      "text": {
+        "it": "Un'unica dashboard: ognuno vede quello che gli serve e modifica solo la propria area.",
+        "en": "A single dashboard: everyone sees what they need and edits only their own area."
+      }
+    }
+  ]
+}

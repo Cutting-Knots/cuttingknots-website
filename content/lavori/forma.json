@@ -1,0 +1,130 @@
+{
+  "id": "forma",
+  "order": 20,
+  "type": "prodotto",
+  "title": "FORMA Simplifier",
+  "status": 3,
+  "category": {
+    "it": "Ufficio tecnico · semplificazione di modelli 3D",
+    "en": "Engineering · 3D model simplification"
+  },
+  "tags": {
+    "it": [
+      "Manifattura",
+      "CAD 3D"
+    ],
+    "en": [
+      "Manufacturing",
+      "3D CAD"
+    ]
+  },
+  "summary": {
+    "it": "Alleggerisce i modelli 3D STEP mantenendo forma e dimensioni.",
+    "en": "Makes 3D STEP models lighter while keeping shape and dimensions."
+  },
+  "logo": {
+    "light": "/img/forma-simplifier-colore.svg",
+    "dark": "/img/forma-simplifier-negativo.svg"
+  },
+  "former": {
+    "it": "Prima si chiamava 3D STEP Simplifier.",
+    "en": "Formerly 3D STEP Simplifier."
+  },
+  "media": {
+    "caption": {
+      "it": "Prova interna su un robot KUKA: da 55,98 a 3,21 MB",
+      "en": "Internal test on a KUKA robot: 55.98 to 3.21 MB"
+    },
+    "alt": {
+      "it": "Modello 3D di un robot KUKA semplificato",
+      "en": "Simplified 3D model of a KUKA robot"
+    },
+    "poster": "/img/step-simplified.jpg",
+    "width": 600,
+    "height": 570,
+    "fit": "contain",
+    "video": "/video/forma.mp4"
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "A chi serve",
+        "en": "Who it's for"
+      },
+      "text": {
+        "it": "Uffici tecnici e commerciali che gestiscono librerie di modelli 3D, layout di offerta e scambio di file con clienti e fornitori.",
+        "en": "Engineering and sales teams that manage 3D model libraries, quotation layouts and file exchange with clients and suppliers."
+      }
+    },
+    {
+      "title": {
+        "it": "Il problema",
+        "en": "The problem"
+      },
+      "text": {
+        "it": "I file CAD 3D grandi e complessi sono difficili da gestire, condividere e riutilizzare.",
+        "en": "Large, complex 3D CAD files are hard to manage, share and reuse."
+      }
+    },
+    {
+      "title": {
+        "it": "Cosa fa oggi",
+        "en": "What it does today"
+      },
+      "text": {
+        "it": "Semplifica la geometria e produce modelli più leggeri, preservando forma, struttura e dimensioni complessive. Il file semplificato mantiene la suddivisione in parti e sottoparti e resta modificabile nei principali ambienti CAD.",
+        "en": "It simplifies the geometry and produces lighter models, preserving overall shape, structure and dimensions. The simplified file keeps its parts and sub-parts and stays editable in the main CAD environments."
+      }
+    },
+    {
+      "title": {
+        "it": "Prossimo passo",
+        "en": "Next step"
+      },
+      "text": {
+        "it": "Concludere la fase pilota prima del rilascio.",
+        "en": "Complete the pilot before release."
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": {
+        "it": "−94,3%",
+        "en": "−94.3%"
+      },
+      "label": {
+        "it": "dimensione del file",
+        "en": "file size"
+      }
+    },
+    {
+      "value": {
+        "it": "~86 s",
+        "en": "~86 s"
+      },
+      "label": {
+        "it": "tempo di elaborazione",
+        "en": "processing time"
+      }
+    }
+  ],
+  "metrics_note": {
+    "it": "Prova interna su un singolo modello STEP di un robot KUKA: non è una garanzia di prestazione su altri modelli.",
+    "en": "Internal test on a single STEP model of a KUKA robot: not a performance guarantee for other models."
+  },
+  "today": {
+    "it": "Raccontarci su quali modelli lavorate (dimensioni tipiche, uso): valutiamo insieme se il vostro caso si presta a una prova.",
+    "en": "Tell us which models you work with (typical size, use): we'll assess together whether your case suits a trial."
+  },
+  "cta": {
+    "label": {
+      "it": "Chiedi informazioni",
+      "en": "Ask for information"
+    },
+    "subject": {
+      "it": "FORMA Simplifier – richiesta informazioni",
+      "en": "FORMA Simplifier – information request"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "sap-teamcenter",
+  "order": 50,
+  "type": "team",
+  "title": {
+    "it": "Far dialogare SAP e Teamcenter",
+    "en": "Making SAP and Teamcenter talk"
+  },
+  "category": {
+    "it": "Automotive",
+    "en": "Automotive"
+  },
+  "tags": {
+    "it": [
+      "Manifattura",
+      "Integrazione"
+    ],
+    "en": [
+      "Manufacturing",
+      "Integration"
+    ]
+  },
+  "summary": {
+    "it": "Dati di ingegneria e gestionali su sistemi separati, da allineare a mano.",
+    "en": "Engineering and management data on separate systems, aligned by hand."
+  },
+  "media": {
+    "metric": {
+      "value": {
+        "it": "10 giorni/uomo",
+        "en": "10 person-days"
+      },
+      "label": {
+        "it": "risparmiati ogni mese",
+        "en": "saved every month"
+      }
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "Contesto",
+        "en": "Context"
+      },
+      "text": {
+        "it": "In un'azienda automotive, ufficio tecnico e gestionale lavoravano su due sistemi separati: Teamcenter per i progetti, SAP per la gestione.",
+        "en": "In an automotive company, engineering and management worked on two separate systems: Teamcenter for projects, SAP for management."
+      }
+    },
+    {
+      "title": {
+        "it": "Problema",
+        "en": "Problem"
+      },
+      "text": {
+        "it": "Dati di ingegneria e gestionali su sistemi separati, da allineare a mano.",
+        "en": "Engineering and management data on separate systems, aligned by hand."
+      }
+    },
+    {
+      "title": {
+        "it": "Intervento",
+        "en": "What was done"
+      },
+      "text": {
+        "it": "Un'applicazione che collega i due sistemi e automatizza lo scambio di dati.",
+        "en": "An application that connects the two systems and automates the data exchange."
+      }
+    },
+    {
+      "title": {
+        "it": "Tecnologie",
+        "en": "Technologies"
+      },
+      "text": {
+        "it": "Integrazione ERP (SAP) e PLM (Teamcenter).",
+        "en": "ERP (SAP) and PLM (Teamcenter) integration."
+      }
+    },
+    {
+      "title": {
+        "it": "Risultato",
+        "en": "Result"
+      },
+      "text": {
+        "it": "10 giorni/uomo al mese risparmiati nella gestione dei test e dei componenti per lo sviluppo dei veicoli.",
+        "en": "10 person-days a month saved in managing tests and components for vehicle development."
+      }
+    }
+  ]
+}

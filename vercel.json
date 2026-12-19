@@ -25,13 +25,43 @@
       "permanent": true
     },
     {
+      "source": "/prodotti",
+      "destination": "/lavori",
+      "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/esperienze",
+      "destination": "/lavori",
+      "permanent": true
+    },
+    {
+      "source": "/experience",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
       "source": "/progetti",
-      "destination": "/esperienze",
+      "destination": "/lavori",
       "permanent": true
     },
     {
       "source": "/projects",
-      "destination": "/experience",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/en/products",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/en/work",
+      "destination": "/work",
       "permanent": true
     },
     {
@@ -115,6 +145,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/video/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
         }
       ]
     }

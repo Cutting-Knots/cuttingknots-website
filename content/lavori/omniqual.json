@@ -1,0 +1,81 @@
+{
+  "id": "omniqual",
+  "order": 80,
+  "type": "team",
+  "title": {
+    "it": "OmniQual Engine: l'IA che scrive i test",
+    "en": "OmniQual Engine: the AI that writes tests"
+  },
+  "category": {
+    "it": "Sanità · software medicale",
+    "en": "Healthcare · medical software"
+  },
+  "tags": {
+    "it": [
+      "Sanità",
+      "AI"
+    ],
+    "en": [
+      "Healthcare",
+      "AI"
+    ]
+  },
+  "summary": {
+    "it": "Scrivere e controllare i test a mano era lento, e non c'era modo di sapere se coprivano tutti i casi.",
+    "en": "Writing and checking tests by hand was slow, and there was no way to know whether they covered every case."
+  },
+  "media": {
+    "metric": {
+      "value": {
+        "it": "Test",
+        "en": "Tests"
+      },
+      "label": {
+        "it": "scritti dall'IA",
+        "en": "written by AI"
+      }
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "Contesto",
+        "en": "Context"
+      },
+      "text": {
+        "it": "Un software medicale certificato va provato simulando quello che fa un utente. Questi test venivano scritti a mano.",
+        "en": "Certified medical software has to be tested by simulating what a user does. These tests were written by hand."
+      }
+    },
+    {
+      "title": {
+        "it": "Problema",
+        "en": "Problem"
+      },
+      "text": {
+        "it": "Scrivere e controllare i test a mano era lento, e non c'era modo di sapere se coprivano tutti i casi.",
+        "en": "Writing and checking tests by hand was slow, and there was no way to know whether they covered every case."
+      }
+    },
+    {
+      "title": {
+        "it": "Intervento",
+        "en": "What was done"
+      },
+      "text": {
+        "it": "Un'applicazione che legge il codice e un test di esempio, capisce come è fatto e ne scrive di nuovi da sola.",
+        "en": "An application that reads the code and a sample test, understands how it works and writes new ones on its own."
+      }
+    },
+    {
+      "title": {
+        "it": "Risultato",
+        "en": "Result"
+      },
+      "text": {
+        "it": "Test generati in automatico, bug individuati, controllo dei casi mancanti e proposte di nuovi test.",
+        "en": "Tests generated automatically, bugs found, missing cases checked and new tests proposed."
+      }
+    }
+  ]
+}

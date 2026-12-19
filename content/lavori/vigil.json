@@ -1,0 +1,138 @@
+{
+  "id": "vigil",
+  "order": 10,
+  "type": "prodotto",
+  "title": "VIGIL",
+  "status": 2,
+  "category": {
+    "it": "Produzione e operations · computer vision industriale",
+    "en": "Production and operations · industrial computer vision"
+  },
+  "tags": {
+    "it": [
+      "Manifattura",
+      "Computer vision"
+    ],
+    "en": [
+      "Manufacturing",
+      "Computer vision"
+    ]
+  },
+  "summary": {
+    "it": "Analizza in diretta le telecamere di linea: cicli, fermate e OEE.",
+    "en": "Analyses line cameras live: cycles, stops and OEE."
+  },
+  "media": {
+    "caption": {
+      "it": "Interfaccia dimostrativa, dati simulati",
+      "en": "Demo interface, simulated data"
+    },
+    "alt": {
+      "it": "Interfaccia di VIGIL con la vista live della linea",
+      "en": "VIGIL interface with the live line view"
+    },
+    "poster": "/img/vigil-dashboard.jpg",
+    "width": 1200,
+    "height": 713,
+    "video": "/video/vigil.mp4"
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "A chi serve",
+        "en": "Who it's for"
+      },
+      "text": {
+        "it": "Responsabili di produzione e operations che vogliono misurare cicli, fermate e OEE di linee e macchine.",
+        "en": "Production and operations managers who want to measure cycles, stops and OEE on lines and machines."
+      }
+    },
+    {
+      "title": {
+        "it": "Il problema",
+        "en": "The problem"
+      },
+      "text": {
+        "it": "Produzione difficile da misurare in tempo reale.",
+        "en": "Production that is hard to measure in real time."
+      }
+    },
+    {
+      "title": {
+        "it": "Cosa fa oggi",
+        "en": "What it does today"
+      },
+      "text": {
+        "it": "Le telecamere di linea riconoscono scatole, scarti, splitter e pusher e il flusso di prodotti al minuto. Gli algoritmi di computer vision ne ricavano cicli, fermate e OEE, consultabili dagli operatori. La versione attuale usa dati simulati.",
+        "en": "Line cameras recognise boxes, rejects, splitters and pushers and the product flow per minute. Computer vision algorithms turn this into cycles, stops and OEE that operators can consult. The current version uses simulated data."
+      }
+    },
+    {
+      "title": {
+        "it": "Prossimo passo",
+        "en": "Next step"
+      },
+      "text": {
+        "it": "Validazione su linee reali.",
+        "en": "Validation on real lines."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "title": {
+        "it": "Input",
+        "en": "Input"
+      },
+      "text": {
+        "it": "Immagini e video acquisiti dalle telecamere.",
+        "en": "Images and video from the cameras."
+      }
+    },
+    {
+      "title": {
+        "it": "Analisi",
+        "en": "Analysis"
+      },
+      "text": {
+        "it": "Algoritmi di computer vision identificano gli eventi di interesse.",
+        "en": "Computer vision algorithms identify the events that matter."
+      }
+    },
+    {
+      "title": {
+        "it": "Output",
+        "en": "Output"
+      },
+      "text": {
+        "it": "Cicli, fermate e OEE consultabili dagli operatori.",
+        "en": "Cycles, stops and OEE operators can consult."
+      }
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/img/vigil-detection.jpg",
+      "width": 1000,
+      "height": 750,
+      "caption": {
+        "it": "Evento rilevato: oggetti riconosciuti in linea",
+        "en": "Detected event: objects recognised on the line"
+      }
+    }
+  ],
+  "today": {
+    "it": "Chiederci una dimostrazione dell'interfaccia, con dati simulati, o informazioni sulla validazione sul campo.",
+    "en": "Ask us for a demo of the interface, with simulated data, or for information on field validation."
+  },
+  "cta": {
+    "label": {
+      "it": "Chiedi una dimostrazione",
+      "en": "Ask for a demo"
+    },
+    "subject": {
+      "it": "VIGIL – richiesta dimostrazione",
+      "en": "VIGIL – demo request"
+    }
+  }
+}

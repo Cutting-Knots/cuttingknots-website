@@ -6,7 +6,7 @@ Writes every page (Italian and English) into the repository root, plus
 site.css / site.js (copied with a content hash), sitemap.xml and llms.txt.
 The village pages (villaggio.html, village.html), game.css and ck.js are not touched.
 """
-import hashlib, html, json, os, shutil
+import hashlib, html, json, os, re, shutil
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,8 +24,7 @@ URL = {
     'enterprise': ('/enterprise', '/en/enterprise'),
     'academy': ('/ai-academy', '/en/ai-academy'),
     'small': ('/essentials', '/en/essentials'),
-    'prodotti': ('/prodotti', '/products'),
-    'esperienze': ('/esperienze', '/experience'),
+    'lavori': ('/lavori', '/work'),
     'chi': ('/chi-siamo', '/about'),
     'contatti': ('/contatti', '/contact'),
     'villaggio': ('/villaggio', '/village'),
@@ -43,79 +42,115 @@ SUN = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="
 MARK = f'<svg class="mark" aria-hidden="true" viewBox="0 0 310 260"><path class="k" d="{KN["REST"]}{KN["MID"]}"/><path class="c" d="{KN["CUT"]}"/></svg>'
 
 # ------------------------------------------------------------------ shared data
+# Products and projects live in content/lavori/<id>.json (one file each, Italian and English side by side):
+# see content/lavori/README.md for the fields. They feed the Lavori page, one detail page each, the product cards
+# on the home and Enterprise pages, the contact topics and llms.txt.
+WORKS_DIR = os.path.join(ROOT, 'content', 'lavori')
+# type -> (label, plural label), Italian and English
+TYPES = {'prodotto': (('Prodotto', 'Product'), ('Prodotti', 'Products')),
+         'cliente': (('Progetto cliente', 'Client project'), ('Progetti cliente', 'Client projects')),
+         'team': (('Esperienza del team', 'Team experience'), ('Esperienze del team', 'Team experience'))}
+SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+_WORKS = []
+
+def load_works():
+    """Reads and checks every work file once: a mistake stops the build with the file's name and the field."""
+    out, seen = [], set()
+    for f in sorted(os.listdir(WORKS_DIR)):
+        if not f.endswith('.json'):
+            continue
+        path = os.path.join(WORKS_DIR, f)
+        try:
+            w = json.load(open(path, encoding='utf-8'))
+        except ValueError as e:
+            raise SystemExit(f'{path}: not valid JSON ({e})')
+        def need(cond, msg):
+            if not cond:
+                raise SystemExit(f'{path}: {msg}')
+        need(w.get('id') == f[:-5], '"id" must match the file name')
+        need(SLUG.match(w['id']), '"id" may only hold lowercase letters, digits and dashes')
+        need(w['id'] not in seen, 'duplicate id')
+        need(w.get('type') in TYPES, f'"type" must be one of {", ".join(TYPES)}')
+        for k in ('title', 'summary'):
+            v = w.get(k)
+            need(isinstance(v, str) and v or isinstance(v, dict) and v.get('it') and v.get('en'), f'"{k}" needs Italian and English text')
+        need(isinstance(w.get('media'), dict), '"media" is missing')
+        need(w['type'] != 'prodotto' or w.get('status') in (1, 2, 3, 4), 'a product needs "status" from 1 to 4')
+        m = w['media']
+        for k in ('poster', 'video'):
+            if m.get(k):
+                need(os.path.exists(os.path.join(ROOT, m[k].lstrip('/'))), f'media.{k} {m[k]} does not exist')
+        seen.add(w['id'])
+        if not w.get('draft'):
+            out.append(w)
+    return sorted(out, key=lambda w: (w.get('order', 1000), w['id']))
+
+def lt(v):
+    """Localised text: a plain string is the same in both languages."""
+    if v is None or isinstance(v, (str, int, float)):
+        return v
+    return v.get(L) or v.get('it')
+
+def works(kind=None):
+    return [w for w in _WORKS if kind is None or w['type'] == kind]
+
+def work_path(w, lang=None):
+    return f"{u('lavori', lang)}/{w['id']}"
+
+def type_label(w, plural=False):
+    return T(*TYPES[w['type']][1 if plural else 0])
+
 def products():
-    return [
-        dict(id='vigil', name='VIGIL', stage=2,
-             cat=T('Produzione e operations · computer vision industriale', 'Production and operations · industrial computer vision'),
-             short=T('Analizza in diretta le telecamere di linea: cicli, fermate e OEE.', 'Analyses line cameras live: cycles, stops and OEE.'),
-             img='/img/vigil-dashboard.jpg', w=1200, h=713,
-             alt=T('Interfaccia di VIGIL con la vista live della linea', 'VIGIL interface with the live line view'),
-             cap=T('Interfaccia dimostrativa, dati simulati', 'Demo interface, simulated data'),
-             who=T('Responsabili di produzione e operations che vogliono misurare cicli, fermate e OEE di linee e macchine.',
-                   'Production and operations managers who want to measure cycles, stops and OEE on lines and machines.'),
-             problem=T('Produzione difficile da misurare in tempo reale.', 'Production that is hard to measure in real time.'),
-             today=T('Le telecamere di linea riconoscono scatole, scarti, splitter e pusher e il flusso di prodotti al minuto. Gli algoritmi di computer vision ne ricavano cicli, fermate e OEE, consultabili dagli operatori. La versione attuale usa dati simulati.',
-                     'Line cameras recognise boxes, rejects, splitters and pushers and the product flow per minute. Computer vision algorithms turn this into cycles, stops and OEE that operators can consult. The current version uses simulated data.'),
-             next=T('Validazione su linee reali.', 'Validation on real lines.'),
-             can=T("Chiederci una dimostrazione dell'interfaccia, con dati simulati, o informazioni sulla validazione sul campo.",
-                   'Ask us for a demo of the interface, with simulated data, or for information on field validation.'),
-             cta=T('Chiedi una dimostrazione', 'Ask for a demo'), subj=T('VIGIL – richiesta dimostrazione', 'VIGIL – demo request'),
-             flow=[(T('Input', 'Input'), T('Immagini e video acquisiti dalle telecamere.', 'Images and video from the cameras.')),
-                   (T('Analisi', 'Analysis'), T('Algoritmi di computer vision identificano gli eventi di interesse.', 'Computer vision algorithms identify the events that matter.')),
-                   (T('Output', 'Output'), T('Cicli, fermate e OEE consultabili dagli operatori.', 'Cycles, stops and OEE operators can consult.'))],
-             img2='/img/vigil-detection.jpg', w2=1000, h2=750, cap2=T('Evento rilevato: oggetti riconosciuti in linea', 'Detected event: objects recognised on the line')),
-        dict(id='forma', name='FORMA Simplifier', logo='/img/forma-simplifier-negativo.svg', stage=3,
-             cat=T('Ufficio tecnico · semplificazione di modelli 3D', 'Engineering · 3D model simplification'),
-             former=T('Prima si chiamava 3D STEP Simplifier.', 'Formerly 3D STEP Simplifier.'),
-             short=T('Alleggerisce i modelli 3D STEP mantenendo forma e dimensioni.', 'Makes 3D STEP models lighter while keeping shape and dimensions.'),
-             img='/img/step-simplified.jpg', w=600, h=570, contain=True,
-             alt=T('Modello 3D di un robot KUKA semplificato', 'Simplified 3D model of a KUKA robot'),
-             cap=T('Prova interna su un robot KUKA: da 55,98 a 3,21 MB', 'Internal test on a KUKA robot: 55.98 to 3.21 MB'),
-             who=T('Uffici tecnici e commerciali che gestiscono librerie di modelli 3D, layout di offerta e scambio di file con clienti e fornitori.',
-                   'Engineering and sales teams that manage 3D model libraries, quotation layouts and file exchange with clients and suppliers.'),
-             problem=T('I file CAD 3D grandi e complessi sono difficili da gestire, condividere e riutilizzare.', 'Large, complex 3D CAD files are hard to manage, share and reuse.'),
-             today=T('Semplifica la geometria e produce modelli più leggeri, preservando forma, struttura e dimensioni complessive. Il file semplificato mantiene la suddivisione in parti e sottoparti e resta modificabile nei principali ambienti CAD.',
-                     'It simplifies the geometry and produces lighter models, preserving overall shape, structure and dimensions. The simplified file keeps its parts and sub-parts and stays editable in the main CAD environments.'),
-             next=T('Concludere la fase pilota prima del rilascio.', 'Complete the pilot before release.'),
-             can=T('Raccontarci su quali modelli lavorate (dimensioni tipiche, uso): valutiamo insieme se il vostro caso si presta a una prova.',
-                   "Tell us which models you work with (typical size, use): we'll assess together whether your case suits a trial."),
-             cta=T('Chiedi informazioni', 'Ask for information'), subj=T('FORMA Simplifier – richiesta informazioni', 'FORMA Simplifier – information request'),
-             metrics=[(T('−94,3%', '−94.3%'), T('dimensione del file', 'file size')), ('~86 s', T('tempo di elaborazione', 'processing time'))],
-             mnote=T('Prova interna su un singolo modello STEP di un robot KUKA: non è una garanzia di prestazione su altri modelli.',
-                     'Internal test on a single STEP model of a KUKA robot: not a performance guarantee for other models.')),
-        dict(id='aida', name='AIDA', stage=1,
-             cat=T('Produttività · assistente personale intelligente', 'Productivity · intelligent personal assistant'),
-             short=T("Trasforma email, appunti e impegni in un'agenda della giornata.", 'Turns email, notes and appointments into a plan for the day.'),
-             img='/img/aida-calendar.jpg', w=1200, h=596,
-             alt=T('Calendario settimanale organizzato da AIDA', 'Weekly calendar organised by AIDA'),
-             cap=T('Versione in sviluppo', 'Version in development'),
-             who=T('Chi deve tenere insieme email, appunti, attività e scadenze, da solo o in un piccolo team.',
-                   'People who have to keep email, notes, tasks and deadlines together, alone or in a small team.'),
-             problem=T('Email, appunti, attività e scadenze sparsi tra strumenti diversi: organizzare la giornata diventa un lavoro a sé.',
-                       'Email, notes, tasks and deadlines spread across different tools: organising the day becomes a job in itself.'),
-             today=T('Un assistente che trasforma email e appunti in attività e appuntamenti e organizza la giornata in una vista unica. Oggi organizza le attività, pianifica la giornata, controlla le scadenze, prepara i report e lavora con Outlook e Gmail.',
-                     'An assistant that turns email and notes into tasks and appointments and organises the day in a single view. Today it organises tasks, plans the day, tracks deadlines, prepares reports and works with Outlook and Gmail.'),
-             next=T('Proseguire lo sviluppo partendo dai risultati del primo test.', 'Continue development from the results of the first test.'),
-             can=T('Scriverci se ti interessa: ti diciamo come procede lo sviluppo.', "Write to us if you're interested: we'll tell you how development is going."),
-             cta=T('Chiedi informazioni', 'Ask for information'), subj=T('AIDA – richiesta informazioni', 'AIDA – information request'),
-             metrics=[('~63%', T('attività a basso valore aggiunto in meno', 'fewer low-value tasks'))],
-             mnote=T('Test di un mese con tre persone: migliore gestione delle attività giornaliere e condivisione delle informazioni, KPI calcolati sulle attività svolte nei progetti.',
-                     'One-month test with three people: better handling of daily tasks and information sharing, KPIs calculated on the tasks done in projects.')),
-        dict(id='orion', name='ORION', stage=1,
-             cat=T('Commercial intelligence · relazioni professionali', 'Commercial intelligence · professional relationships'),
-             short=T("Organizza contatti e relazioni professionali e ne segue l'evoluzione.", 'Organises contacts and professional relationships and follows how they evolve.'),
-             art=True, alt=T('Schema di ORION: persone, aziende e progetti collegati', 'ORION diagram: people, companies and projects connected'),
-             cap=T('In sviluppo', 'In development'),
-             who=T('Professionisti che vogliono tenere traccia della posizione lavorativa dei propri clienti e dei progetti svolti con loro.',
-                   "Professionals who want to keep track of their clients' roles and of the projects done with them."),
-             problem=T('Un CRM registra contatti e trattative come schede statiche: se un contatto cambia ruolo o azienda, la relazione si perde.',
-                       'A CRM stores contacts and deals as static records: when a contact changes role or company, the relationship is lost.'),
-             today=T("Una piattaforma per organizzare aziende, contatti e relazioni professionali, seguirne l'evoluzione nel tempo e far emergere possibili opportunità. Mette al centro le persone e la loro storia professionale: ruoli, aziende, progetti svolti insieme.",
-                     'A platform to organise companies, contacts and professional relationships, follow how they evolve and bring opportunities to light. It puts people and their professional history at the centre: roles, companies, projects done together.'),
-             next=T('Proseguire lo sviluppo.', 'Continue development.'),
-             can=T('Scriverci se ti interessa: ti diciamo come procede lo sviluppo.', "Write to us if you're interested: we'll tell you how development is going."),
-             cta=T('Chiedi informazioni', 'Ask for information'), subj=T('ORION – richiesta informazioni', 'ORION – information request')),
-    ]
+    """The products, in the shape the contact page and llms.txt use."""
+    return [dict(id=w['id'], name=lt(w['title']), stage=w['status'], short=lt(w['summary']),
+                 subj=lt(w.get('cta', {}).get('subject')) or f"{lt(w['title'])} – {T('richiesta informazioni', 'information request')}")
+            for w in works('prodotto')]
+
+def xp_link(id):
+    w = next(w for w in _WORKS if w['id'] == id)
+    return f'<a href="{work_path(w)}">{esc(lt(w["title"]))}</a>'
+
+PLAY = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'
+
+def work_media(w, big=False):
+    """The picture of a work: poster image (+ video), the ORION drawing, or a big figure for projects without images."""
+    m = w['media']
+    fit = ' contain' if m.get('fit') == 'contain' else ''
+    if m.get('art') == 'orion':
+        inner = ORION_ART.format(alt=esc(lt(m.get('alt')) or lt(w['title'])))
+        cls = ' art'
+    elif m.get('poster'):
+        alt = esc(lt(m.get('alt')) or '')
+        inner = f'<img src="{m["poster"]}" alt="{alt}" width="{m.get("width", 1280)}" height="{m.get("height", 720)}" loading="lazy">'
+        if m.get('video'):
+            if big:  # detail page: the whole clip with controls; JS starts it unless reduced motion is on
+                inner = (f'<video src="{m["video"]}" poster="{m["poster"]}" muted loop playsinline controls preload="metadata" data-autoplay '
+                         f'aria-label="{esc(T("Video: ", "Video: ") + (lt(m.get("alt")) or lt(w["title"])))}"></video>')
+            else:  # card: a silent preview loaded on first hover, decorative (the card's text says it all)
+                inner += f'<video data-src="{m["video"]}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="wk-play" aria-hidden="true">{PLAY}</span>'
+        cls = fit
+    else:
+        mt = m.get('metric') or {}
+        inner = f'<div class="wk-fig"><b>{esc(lt(mt.get("value")) or lt(w["title"]))}</b><span>{esc(lt(mt.get("label")) or "")}</span></div>{MARK}'
+        cls = ' metric'
+    cap = f'<figcaption>{esc(lt(m["caption"]))}</figcaption>' if big and m.get('caption') else ''
+    return f'<figure class="wk-m{cls}">{inner}{cap}</figure>'
+
+def status_badge(w):
+    st = stages()[w['status'] - 1][0]
+    cls = {3: 'pilot', 2: 'proto', 4: 'live'}.get(w['status'], '')
+    return f'<span class="st {cls}"><i></i>{st}</span>'
+
+def work_card(w, heading='h3'):
+    tags = lt(w.get('tags')) or []
+    chips = f'<span class="wk-type t-{w["type"]}">{type_label(w)}</span>' + ''.join(f'<span>{esc(t)}</span>' for t in tags)
+    return f'''<li class="wk" id="{w['id']}" data-type="{w['type']}" data-tags="{esc('|'.join(tags))}"><a href="{work_path(w)}">
+  {work_media(w)}
+  <div class="wk-b"><p class="wk-tags">{chips}</p><{heading}>{esc(lt(w['title']))}</{heading}><p>{esc(lt(w['summary']))}</p>
+  <div class="wk-foot">{status_badge(w) if w['type'] == 'prodotto' else ''}<span class="more">{T('Scopri', 'Explore')} {ARROW}</span></div></div></a></li>'''
+
+def work_cards(items, heading='h3'):
+    return '<ul class="wks">' + ''.join(work_card(w, heading) for w in items) + '</ul>'
 
 def stages():
     return [(T('In sviluppo', 'In development'), T('Lo stiamo costruendo: non si può ancora provare.', "We are building it: it can't be tried yet.")),
@@ -123,54 +158,10 @@ def stages():
             (T('Pilota', 'Pilot'), T('Lo stiamo provando su casi reali, prima del rilascio.', 'We are trying it on real cases, before release.')),
             (T('In uso', 'In use'), T('Disponibile e in uso.', 'Available and in use.'))]
 
-def experiences():
-    X = lambda id, sector, title, ctx, prob, did, res, note=None, tech=None: dict(id=id, sector=sector, title=title, ctx=ctx, prob=prob, did=did, res=res, note=note, tech=tech)
-    return [
-        X('sap-teamcenter', 'Automotive', T('Far dialogare SAP e Teamcenter', 'Making SAP and Teamcenter talk'),
-          T("In un'azienda automotive, ufficio tecnico e gestionale lavoravano su due sistemi separati: Teamcenter per i progetti, SAP per la gestione.", 'In an automotive company, engineering and management worked on two separate systems: Teamcenter for projects, SAP for management.'),
-          T('Dati di ingegneria e gestionali su sistemi separati, da allineare a mano.', 'Engineering and management data on separate systems, aligned by hand.'),
-          T("Un'applicazione che collega i due sistemi e automatizza lo scambio di dati.", 'An application that connects the two systems and automates the data exchange.'),
-          T('10 giorni/uomo al mese risparmiati nella gestione dei test e dei componenti per lo sviluppo dei veicoli.', '10 person-days a month saved in managing tests and components for vehicle development.'),
-          tech=T('Integrazione ERP (SAP) e PLM (Teamcenter).', 'ERP (SAP) and PLM (Teamcenter) integration.')),
-        X('archivi', T('Archivi documentali', 'Document archives'), T("Completare un archivio storico con l'AI", 'Completing a historical archive with AI'),
-          T('Documenti storici scansionati, con informazioni incomplete da completare con dati presi dal web.', 'Scanned historical documents with incomplete information, to be completed with data from the web.'),
-          T('Completarli a mano richiedeva in media 10 minuti a documento.', 'Completing them by hand took 10 minutes per document on average.'),
-          T('Un sistema AI che legge i documenti scansionati, trova sul web quelli corrispondenti e ne recupera i dati.', 'An AI system that reads the scanned documents, finds the matching ones on the web and retrieves their data.'),
-          T('~75.000 documenti gestiti e analizzati in una settimana, contro circa 7 anni di lavoro manuale di una persona.', '~75,000 documents handled and analysed in one week, against about 7 years of manual work for one person.'),
-          tech=T('OCR, agenti AI, ricerca web e acquisizione dei metadati.', 'OCR, AI agents, web search and metadata acquisition.')),
-        X('sql', T('Ricerca e sviluppo', 'Research and development'), T('Domande al database in linguaggio comune', 'Asking a database in plain language'),
-          T('Un gruppo di ricerca e sviluppo che lavora ogni giorno su un database.', 'A research and development group working on a database every day.'),
-          T('Per avere un dato dal database serviva un tecnico esperto, capace di scrivere codice SQL.', 'Getting a figure out of the database needed an expert able to write SQL.'),
-          T('Un assistente AI che riceve una domanda in linguaggio comune, interroga il database e dà una risposta chiara.', 'An AI assistant that takes a question in plain language, queries the database and gives a clear answer.'),
-          T('Prima serviva un senior: ora anche un junior lavora in autonomia, con risposte molto più rapide.', 'It used to need a senior: now a junior works independently too, with much faster answers.'),
-          T("Per confronto: i migliori sistemi AI raggiungono l'83–91% di risposte corrette nei test pubblici BIRD e Spider.", 'For comparison: the best AI systems reach 83–91% correct answers in the public BIRD and Spider benchmarks.'),
-          tech=T('LLM, SQL e database.', 'LLMs, SQL and databases.')),
-        X('omniqual', T('Sanità · software medicale', 'Healthcare · medical software'), T("OmniQual Engine: l'IA che scrive i test", 'OmniQual Engine: the AI that writes tests'),
-          T('Un software medicale certificato va provato simulando quello che fa un utente. Questi test venivano scritti a mano.', 'Certified medical software has to be tested by simulating what a user does. These tests were written by hand.'),
-          T("Scrivere e controllare i test a mano era lento, e non c'era modo di sapere se coprivano tutti i casi.", 'Writing and checking tests by hand was slow, and there was no way to know whether they covered every case.'),
-          T("Un'applicazione che legge il codice e un test di esempio, capisce come è fatto e ne scrive di nuovi da sola.", 'An application that reads the code and a sample test, understands how it works and writes new ones on its own.'),
-          T('Test generati in automatico, bug individuati, controllo dei casi mancanti e proposte di nuovi test.', 'Tests generated automatically, bugs found, missing cases checked and new tests proposed.')),
-        X('cronofest', T('Eventi', 'Events'), T("CronoFest: un'app per organizzare un evento", 'CronoFest: an app to run an event'),
-          T('Un evento con molte aree e ruoli diversi: amministratori, organizzatori, responsabili di area e persone che devono solo consultare.', 'An event with many areas and roles: administrators, organisers, area leads and people who only need to look things up.'),
-          T('Programma, attività e materiali erano sparsi tra le aree, e ognuno doveva poter modificare solo la propria parte.', 'Schedule, activities and materials were scattered across areas, and everyone had to edit only their own part.'),
-          T("Un'app con il programma di ogni area, un assistente vocale per aggiungere attività parlando e la gestione del magazzino.", "An app with each area's schedule, a voice assistant to add activities by speaking, and inventory management."),
-          T("Un'unica dashboard: ognuno vede quello che gli serve e modifica solo la propria area.", 'A single dashboard: everyone sees what they need and edits only their own area.')),
-        X('omop', T('Sanità', 'Healthcare'), T('Dati clinici in uno standard internazionale', 'Clinical data in an international standard'),
-          T('Le prestazioni di un pronto soccorso, registrate dal 2008 con codici interni, andavano convertite nello standard internazionale OMOP.', 'Emergency department records, coded internally since 2008, had to be converted to the international OMOP standard.'),
-          T('Bisognava abbinare termini in italiano a oltre 2 milioni di voci dello standard.', 'Italian terms had to be matched to more than 2 million entries in the standard.'),
-          T('Un gruppo di agenti IA che traduce i termini e trova la voce corrispondente nello standard.', 'A group of AI agents that translates the terms and finds the matching entry in the standard.'),
-          T('Nel test del progetto la voce corretta è tra le prime 5 proposte in circa il 97% dei casi; per i software tradizionali il materiale di progetto indica il 67%.', 'In the project test the correct entry was among the top 5 suggestions in about 97% of cases; the project material gives 67% for traditional software.'),
-          T('Nota sul dato: il 97% indica quante volte la voce corretta compare tra le prime 5 proposte nel test del progetto. Il materiale di progetto non descrive come è stato misurato il 67% dei software tradizionali.', "About this figure: 97% is how often the correct entry appeared among the top 5 suggestions in the project test. The project material doesn't describe how the 67% for traditional software was measured.")),
-    ]
-
-def xp_link(id):
-    t = {e['id']: e['title'] for e in experiences()}[id]
-    return f'<a href="{u("esperienze")}#{id}">{esc(t)}</a>'
-
 # ------------------------------------------------------------------ layout
-def head(key, title, desc, jsonld, extra=''):
-    path = u(key)
-    it, en = URL[key]
+def head(key, title, desc, jsonld, extra='', paths=None):
+    it, en = paths or URL[key]
+    path = it if L == 'it' else en
     css = f'/site.css?v={hsh(os.path.join(ROOT, "site.css"))}'
     data = json.dumps(jsonld, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return f'''<!doctype html>
@@ -215,16 +206,16 @@ def head(key, title, desc, jsonld, extra=''):
 '''
 
 def nav_items():
-    return [('prodotti', T('Prodotti', 'Products')), ('esperienze', T('Esperienze', 'Experience')), ('chi', T('Chi siamo', 'About'))]
+    return [('lavori', T('Lavori', 'Work')), ('chi', T('Chi siamo', 'About'))]
 
 def divisions():
     return [('enterprise', 'Enterprise', T('Progetti, software e AI', 'Projects, software and AI')),
             ('academy', 'AI Academy', T('Formazione AI su misura', 'Tailored AI training')),
             ('small', 'Essentials', T('Soluzioni mirate per piccole imprese', 'Focused solutions for small businesses'))]
 
-def header(key):
+def header(key, alt=None):
     other = 'en' if L == 'it' else 'it'
-    alt = u(key, other)
+    alt = alt or u(key, other)
     cur = lambda k: ' aria-current="page"' if k == key else ''
     in_div = key in ('enterprise', 'academy', 'small')
     chev = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
@@ -270,7 +261,7 @@ def footer():
       <p>{T('Cutting Knots: il tuo reparto tecnologico esterno. AI, software e formazione per le aziende.', 'Cutting Knots: your external technology department. AI, software and training for companies.')}</p></div>
     <div class="f-cols">
       {col('Cutting Knots', [('Enterprise', u('enterprise'), ''), ('AI Academy', u('academy'), ''), ('Essentials', u('small'), '')])}
-      {col(T('Azienda', 'Company'), [(T('Prodotti', 'Products'), u('prodotti'), ''), (T('Esperienze', 'Experience'), u('esperienze'), ''), (T('Chi siamo', 'About'), u('chi'), '')])}
+      {col(T('Azienda', 'Company'), [(T('Lavori', 'Work'), u('lavori'), ''), (T('Chi siamo', 'About'), u('chi'), '')])}
       {col(T('Contatti', 'Contact'), [(EMAIL, 'mailto:' + EMAIL, ''), ('LinkedIn', LINKEDIN, ' rel="noopener"'), (T('Scrivici', 'Write to us'), u('contatti'), '')])}
     </div>
     <div class="f-bottom">
@@ -357,16 +348,8 @@ def faq_ld(items, key):
     return {"@type": "FAQPage", "@id": f"{SITE}{u(key)}#faq", "inLanguage": L,
             "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in items]}
 
-def prod_cards(link_to_page=True):
-    out = []
-    for p in products():
-        name = (f'<img src="{p["logo"]}" alt="{p["name"]}" width="142" height="24" style="height:24px;width:auto;align-self:flex-start">'
-                if p.get('logo') else f'<h3>{p["name"]}</h3>')
-        st = stages()[p['stage'] - 1][0]
-        cls = {3: 'pilot', 2: 'proto'}.get(p['stage'], '')
-        out.append(f'''<li class="prod">{prod_fig(p)}<div class="prod-b"><p class="pcat">{p['cat'].split(' · ')[0]}</p>{name}<p>{esc(p["short"])}</p><span class="st {cls}"><i></i>{T('Stato', 'Status')}: {st.lower()}</span>
-          <a href="{u('prodotti')}#{p['id']}">{T('Scheda del prodotto', 'Product details')}</a></div></li>''')
-    return '<ul class="prods">' + ''.join(out) + '</ul>'
+def prod_cards():
+    return work_cards(works('prodotto'))
 
 def method_block(cls='sec', kicker=None):
     st = [(T('Analisi', 'Analysis'), T('Comprensione di processi e criticità.', 'Understanding processes and pain points.'), T('Mappa delle opportunità', 'Map of opportunities')),
@@ -490,7 +473,7 @@ def page_home():
     <h2 class="h2">{T('Oltre ai progetti su misura, sviluppiamo soluzioni proprietarie.', 'Beyond custom projects, we build our own solutions.')}</h2>
     <p class="lead">{T('Quattro prodotti per quattro esigenze, ognuno con il suo stato reale.', 'Four products for four needs, each with its real status.')}</p>
     {prod_cards()}
-    <div class="acts" style="margin-top:8px"><a class="btn btn-white" href="{u('enterprise')}">{T('Scopri Cutting Knots Enterprise', 'Explore Cutting Knots Enterprise')}</a><a class="btn btn-ghost" href="{u('prodotti')}">{T('Schede dei prodotti', 'Product details')}</a></div>
+    <div class="acts" style="margin-top:8px"><a class="btn btn-white" href="{u('enterprise')}">{T('Scopri Cutting Knots Enterprise', 'Explore Cutting Knots Enterprise')}</a><a class="btn btn-ghost" href="{u('lavori')}">{T('Tutti i lavori', 'All our work')}</a></div>
   </div>
 </section>
 
@@ -555,7 +538,7 @@ def page_enterprise():
     <h2 class="h2">{T('Quattro prodotti per quattro esigenze.', 'Four products for four needs.')}</h2>
     <p class="lead">{T('Per ognuno diciamo a che punto è e cosa si può fare oggi.', 'For each one we say where it stands and what can be done today.')}</p>
     {prod_cards()}
-    {more(u('prodotti'), T('Tutti i dettagli dei prodotti', 'All product details'))}
+    {more(u('lavori'), T('Prodotti ed esperienze del team', 'Products and team experience'))}
   </div>
 </section>
 <section class="sec" id="progetti">
@@ -611,73 +594,129 @@ def page_small():
     ld = {"@context": "https://schema.org", "@graph": webpage('small', title, desc)}
     return head('small', title, desc, ld) + header('small') + '<main id="main" tabindex="-1">\n' + body + close(T('Raccontateci cosa vi serve.', 'Tell us what you need.')) + '</main>\n' + footer()
 
-def page_prodotti():
-    title = T('Prodotti · Cutting Knots Enterprise', 'Products · Cutting Knots Enterprise')
-    desc = T('VIGIL, FORMA Simplifier, AIDA e ORION: a chi servono, cosa fanno oggi, a che punto sono e qual è il prossimo passo.',
-             "VIGIL, FORMA Simplifier, AIDA and ORION: who they're for, what they do today, where they stand and what comes next.")
-    leg = ''.join(f'<li><b>{a}</b>{b}</li>' for a, b in stages())
-    secs = ''
-    for p in products():
-        stg = ''.join(f'<li{" aria-current=\"step\"" if i + 1 == p["stage"] else ""}>{s[0]}</li>' for i, s in enumerate(stages()))
-        name = (f'<h2><img src="/img/forma-simplifier-colore.svg" alt="" width="200" height="34" style="height:34px;width:auto" class="logo-ink"><img src="{p["logo"]}" alt="" width="200" height="34" style="height:34px;width:auto" class="logo-ink-dark"><span class="sr">{p["name"]}</span></h2>'
-                if p.get('logo') else f'<h2>{p["name"]}</h2>')
-        extra = ''
-        if p.get('flow'):
-            extra += '<ol class="iflow">' + ''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in p['flow']) + '</ol>'
-        if p.get('metrics'):
-            extra += '<div class="metrics">' + ''.join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in p['metrics']) + f'</div><p class="subj">{p["mnote"]}</p>'
-        if p.get('img2'):
-            extra += f'<figure class="shot"><img src="{p["img2"]}" alt="{esc(p["cap2"])}" width="{p["w2"]}" height="{p["h2"]}" loading="lazy"><figcaption>{esc(p["cap2"])}</figcaption></figure>'
-        secs += f'''<article class="pd" id="{p['id']}">
-  <div class="stack" style="gap:14px">
-    <p class="cat">{p['cat']}</p>{name}{f'<p class="former">{p["former"]}</p>' if p.get('former') else ''}
-    <ol class="stages" aria-label="{T('Stato', 'Status')}">{stg}</ol>
-    <dl><div><dt>{T('A chi serve', "Who it's for")}</dt><dd>{p['who']}</dd></div><div><dt>{T('Il problema', 'The problem')}</dt><dd>{p['problem']}</dd></div>
-      <div><dt>{T('Cosa fa oggi', 'What it does today')}</dt><dd>{p['today']}</dd></div><div><dt>{T('Prossimo passo', 'Next step')}</dt><dd>{p['next']}</dd></div></dl>
-    <div class="note"><strong>{T('Cosa puoi fare oggi', 'What you can do today')}</strong> · {p['can']}</div>
-    <div class="acts"><a class="btn btn-ink" href="{mailto(p['subj'])}">{p['cta']}</a></div>
-  </div>
-  <div class="stack" style="gap:14px">{prod_fig(p, 'shot')}{extra}</div>
-</article>'''
-    body = band('Cutting Knots Enterprise', T('Quattro prodotti per quattro <em>esigenze</em>.', 'Four products for four <em>needs</em>.'),
-                T('Software sviluppati da Cutting Knots, con configurazione. Si parte da una demo, poi un pilota e l\'adozione. Per ognuno trovi a che punto è e cosa si può fare oggi.',
-                  "Software built by Cutting Knots, configured for you. It starts with a demo, then a pilot and adoption. For each one you'll find where it stands and what can be done today."), cls='small')
-    body += f'''<section class="sec" style="padding-bottom:0">
-  <div class="wrap stack">
-    <p class="kicker">{T('Come leggere lo stato', 'How to read the status')}</p>
-    <ul class="legend">{leg}</ul>
-  </div>
-</section>
-<section class="sec" style="padding-top:24px"><div class="wrap">{secs}</div></section>
-'''
-    apps = [{"@type": "SoftwareApplication", "name": p['name'], "description": p['short'], "applicationCategory": "BusinessApplication",
-             "url": f"{SITE}{u('prodotti')}#{p['id']}", "publisher": {"@id": f"{SITE}/#org"}} for p in products()]
-    ld = {"@context": "https://schema.org", "@graph": webpage('prodotti', title, desc) + apps}
-    return head('prodotti', title, desc, ld) + header('prodotti') + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
+def team_note():
+    return T('Le <strong>esperienze del team</strong> sono progetti realizzati dalle persone del team in precedenti realtà lavorative: non sono clienti né progetti commissionati a Cutting Knots. Le mostriamo perché raccontano cosa sappiamo fare.',
+             'The <strong>team experience</strong> entries are projects delivered by people on our team in previous roles: they are not Cutting Knots clients or commissions. We show them because they tell you what we can do.')
 
-def page_esperienze():
-    title = T('Esperienze · Cutting Knots', 'Experience · Cutting Knots')
-    desc = T('Progetti del team in automotive, archivi documentali, ricerca e sviluppo, sanità ed eventi: problema, intervento, tecnologie e risultato.',
-             'Team projects in automotive, document archives, R&D, healthcare and events: problem, approach, technologies and result.')
-    cards = ''
-    for e in experiences():
-        cards += f'''<li class="xpc" id="{e['id']}"><span class="sector">{e['sector']}</span><h2>{e['title']}</h2>
-      <dl><div><dt>{T('Contesto', 'Context')}</dt><dd>{e['ctx']}</dd></div><div><dt>{T('Problema', 'Problem')}</dt><dd>{e['prob']}</dd></div>
-      <div><dt>{T('Intervento', 'What was done')}</dt><dd>{e['did']}</dd></div>{f'<div><dt>{T("Tecnologie", "Technologies")}</dt><dd>{e["tech"]}</dd></div>' if e.get('tech') else ''}<div><dt>{T('Risultato', 'Result')}</dt><dd>{e['res']}</dd></div></dl>
-      {f'<small>{e["note"]}</small>' if e['note'] else ''}</li>'''
-    body = band(T('Esperienze del team', 'Team experience'), T('Competenze già applicate sul <em>campo</em>.', 'Skills already applied in the <em>field</em>.'),
-                T('Progetti realizzati dalle persone del team, in automotive, archivi documentali, ricerca e sviluppo, sanità ed eventi.', 'Projects delivered by people on our team, across automotive, document archives, R&D, healthcare and events.'), cls='small')
+def page_lavori():
+    title = T('Lavori · prodotti ed esperienze · Cutting Knots', 'Work · products and experience · Cutting Knots')
+    names = ', '.join(lt(w['title']) for w in works('prodotto'))
+    desc = T(f'Prodotti di Cutting Knots ({names}) ed esperienze del team in manifattura, sanità, dati e AI: cosa fanno, a che punto sono, che risultati hanno dato.',
+             f'Cutting Knots products ({names}) and team experience in manufacturing, healthcare, data and AI: what they do, where they stand, what they achieved.')
+    items = works()
+    # filters: every type in use, then the topics shared by at least two works
+    counts = {}
+    for w in items:
+        for t in lt(w.get('tags')) or []:
+            counts[t] = counts.get(t, 0) + 1
+    btn = lambda f, label, n, on=False: f'<button type="button" data-f="{esc(f)}" aria-pressed="{str(on).lower()}">{esc(label)} <small>{n}</small></button>'
+    types = [k for k in TYPES if works(k)]
+    filters = (btn('*', T('Tutti', 'All'), len(items), True)
+               + ''.join(btn('type:' + k, T(*TYPES[k][1]), len(works(k))) for k in types)
+               + '<span class="wk-sep" aria-hidden="true"></span>'
+               + ''.join(btn('tag:' + t, t, n) for t, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])) if n >= 2))
+    body = band(T('Lavori', 'Our work'), T('Cosa abbiamo <em>costruito</em>.', 'What we have <em>built</em>.'),
+                T('I nostri prodotti e i progetti realizzati dalle persone del team. Ogni card mostra il lavoro in azione: aprila per tutti i dettagli.',
+                  'Our products and the projects delivered by people on our team. Each card shows the work in action: open it for the details.'), cls='small')
     body += f'''<section class="sec">
   <div class="wrap stack">
-    <p class="note">{T('Questi progetti sono stati realizzati in <strong>precedenti realtà lavorative</strong>: non sono clienti né progetti commissionati a Cutting Knots. Li mostriamo perché raccontano cosa sappiamo fare.',
-                       'These projects were delivered in <strong>previous roles</strong>: they are not Cutting Knots clients or commissions. We show them because they tell you what we can do.')}</p>
-    <ul class="xps">{cards}</ul>
-    <p class="subj">{T('Altre esperienze del team: automazione, test automatici, web app, AI multimodale.', 'Other team experience: automation, automated testing, web apps, multimodal AI.')}</p>
+    <div class="wk-filters" role="group" aria-label="{T('Filtra i lavori', 'Filter the work')}" hidden>{filters}</div>
+    <p class="sr" role="status" id="wk-count"></p>
+    {work_cards(items, 'h2')}
+    {f'<p class="subj">{team_note()}</p>' if works('team') else ''}
   </div>
 </section>
 '''
-    ld = {"@context": "https://schema.org", "@graph": webpage('esperienze', title, desc)}
-    return head('esperienze', title, desc, ld) + header('esperienze') + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
+    g = webpage('lavori', title, desc) + [{"@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "url": f"{SITE}{work_path(w)}", "name": lt(w['title'])} for i, w in enumerate(items, 1)]}]
+    ld = {"@context": "https://schema.org", "@graph": g}
+    return head('lavori', title, desc, ld) + header('lavori') + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
+
+def page_work(w):
+    name = lt(w['title'])
+    kind = type_label(w)
+    title = f"{name} · {T('Lavori', 'Work')} · Cutting Knots"
+    desc = lt(w.get('description')) or lt(w['summary'])
+    paths = (work_path(w, 'it'), work_path(w, 'en'))
+    cat = lt(w.get('category'))
+    tags = lt(w.get('tags')) or []
+    chips = f'<span class="wk-type t-{w["type"]}">{kind}</span>' + ''.join(f'<span>{esc(t)}</span>' for t in tags)
+    if w.get('logo'):
+        h2 = (f'<h2 class="wd-logo"><img src="{w["logo"]["light"]}" alt="" height="34" class="logo-ink"><img src="{w["logo"]["dark"]}" alt="" height="34" class="logo-ink-dark"><span class="sr">{esc(name)}</span></h2>')
+    else:
+        h2 = ''
+    parts = []
+    if w['type'] == 'prodotto':
+        stg = ''.join(f'<li{" aria-current=\"step\"" if i + 1 == w["status"] else ""}>{s[0]}</li>' for i, s in enumerate(stages()))
+        parts.append(f'<ol class="stages" aria-label="{T("Stato", "Status")}">{stg}</ol>')
+    if w.get('sections'):
+        parts.append('<dl>' + ''.join(f'<div><dt>{esc(lt(x["title"]))}</dt><dd>{esc(lt(x["text"]))}</dd></div>' for x in w['sections']) + '</dl>')
+    if w.get('today'):
+        parts.append(f'<div class="note"><strong>{T("Cosa puoi fare oggi", "What you can do today")}</strong> · {esc(lt(w["today"]))}</div>')
+    if w['type'] == 'team':
+        parts.append(f'<p class="subj">{team_note()}</p>')
+    cta = w.get('cta') or {}
+    subj = lt(cta.get('subject')) or f"{name} – {T('richiesta informazioni', 'information request')}"
+    acts = f'<a class="btn btn-ink" href="{mailto(subj)}">{esc(lt(cta.get("label")) or T("Chiedi informazioni", "Ask for information"))}</a>'
+    if cta.get('url'):
+        acts = f'<a class="btn btn-ink" href="{esc(cta["url"])}">{esc(lt(cta.get("label")))}</a>'
+    side = [work_media(w, big=True)]
+    if w.get('steps'):
+        side.append('<ol class="iflow">' + ''.join(f'<li><b>{esc(lt(x["title"]))}</b><span>{esc(lt(x["text"]))}</span></li>' for x in w['steps']) + '</ol>')
+    if w.get('metrics'):
+        side.append('<div class="metrics">' + ''.join(f'<div><b>{esc(lt(x["value"]))}</b><span>{esc(lt(x["label"]))}</span></div>' for x in w['metrics']) + '</div>'
+                    + (f'<p class="subj">{esc(lt(w["metrics_note"]))}</p>' if w.get('metrics_note') else ''))
+    for g in w.get('gallery', []):
+        side.append(f'<figure class="shot"><img src="{g["src"]}" alt="{esc(lt(g.get("caption")) or "")}" width="{g.get("width", 1200)}" height="{g.get("height", 800)}" loading="lazy"><figcaption>{esc(lt(g.get("caption")) or "")}</figcaption></figure>')
+    if w.get('note'):
+        side.append(f'<p class="subj">{esc(lt(w["note"]))}</p>')
+    # other work: same type first, then the rest, three in all
+    others = [x for x in works(w['type']) if x is not w] + [x for x in works() if x['type'] != w['type']]
+    back = f'<a href="{u("lavori")}">{T("Lavori", "Work")}</a>'
+    body = band(f'{back} · {kind}', esc(name), esc(lt(w['summary'])), cls='small')
+    body += f'''<section class="sec" style="padding-top:24px">
+  <div class="wrap">
+    <article class="pd wd">
+      <div class="stack" style="gap:14px">
+        <p class="wk-tags">{chips}</p>
+        {f'<p class="cat">{esc(cat)}</p>' if cat else ''}{h2}{f'<p class="former">{esc(lt(w["former"]))}</p>' if w.get('former') else ''}
+        {''.join(parts)}
+        <div class="acts">{acts}</div>
+      </div>
+      <div class="stack" style="gap:14px">{''.join(side)}</div>
+    </article>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="wrap stack">
+    <h2 class="kicker">{T('Altri lavori', 'More work')}</h2>
+    {work_cards(others[:3])}
+    {more(u('lavori'), T('Tutti i lavori', 'All our work'))}
+  </div>
+</section>
+'''
+    url = f"{SITE}{paths[0 if L == 'it' else 1]}"
+    g = [org(), {"@type": "WebPage", "@id": f"{url}#page", "url": url, "name": title, "description": desc, "inLanguage": L,
+                 "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{url}#work"}},
+         {"@type": "BreadcrumbList", "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": "Cutting Knots", "item": f"{SITE}{u('home')}"},
+             {"@type": "ListItem", "position": 2, "name": T('Lavori', 'Work'), "item": f"{SITE}{u('lavori')}"},
+             {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
+    item = {"@id": f"{url}#work", "name": name, "description": lt(w['summary']), "url": url}
+    if w['type'] == 'prodotto':
+        item.update({"@type": "SoftwareApplication", "applicationCategory": "BusinessApplication", "publisher": {"@id": f"{SITE}/#org"}})
+    else:
+        item.update({"@type": "CreativeWork", "creator": {"@id": f"{SITE}/#org"}})
+    m = w['media']
+    if m.get('poster'):
+        item['image'] = f"{SITE}{m['poster']}"
+    if m.get('video'):
+        item['video'] = {"@type": "VideoObject", "name": name, "description": lt(w['summary']), "contentUrl": f"{SITE}{m['video']}",
+                         "thumbnailUrl": f"{SITE}{m.get('poster') or '/og-image.png'}", "uploadDate": w.get('date', LASTMOD)}
+    g.append(item)
+    ld = {"@context": "https://schema.org", "@graph": g}
+    alt = paths[1 if L == 'it' else 0]
+    return head('lavori', title, desc, ld, paths=paths) + header('lavori', alt) + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
 
 SKILL_ICONS = ['<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
                '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/><path d="M9.5 9.5h5v5h-5z"/>',
@@ -719,7 +758,7 @@ def page_chi():
         <p class="skills-lead">{T('Quattro competenze nello stesso team, per seguire un progetto dall\'idea alla soluzione.', 'Four skills in the same team, to follow a project from idea to solution.')}</p></div>
       <ul class="skills">{''.join(f'<li>{ico(i)}<div><h4>{a}</h4><p>{b}</p></div></li>' for i, (a, b) in zip(SKILL_ICONS, skills))}</ul>
     </div>
-    {more(u('esperienze'), T('Vedi i progetti del team', "See the team's projects"))}
+    {more(u('lavori'), T('Vedi i lavori del team', "See the team's work"))}
   </div>
 </section>
 ''' + method_block('sec', T('Come lavoriamo', 'How we work'))
@@ -807,7 +846,7 @@ def cases_block(cls='sec'):
     C = [('sap-teamcenter', 'Automotive', T('10 giorni/uomo', '10 person-days'), T('al mese risparmiati', 'saved every month'), T('SAP e Teamcenter collegati, con scambio di dati automatico, nella gestione dei test e dei componenti per lo sviluppo dei veicoli.', 'SAP and Teamcenter connected with automatic data exchange, in managing tests and components for vehicle development.'), 'ERP · PLM'),
          ('archivi', T('Archivi documentali', 'Document archives'), T('~75.000 documenti', '~75,000 documents'), T('in una settimana', 'in one week'), T('Gestiti e analizzati con OCR, agenti AI e ricerca web, contro circa 7 anni di lavoro manuale di una persona.', 'Handled and analysed with OCR, AI agents and web search, against about 7 years of manual work for one person.'), T('AI sui documenti', 'AI on documents')),
          ('sql', T('Ricerca e sviluppo', 'Research and development'), T('Anche un junior', 'Even a junior'), T('lavora in autonomia', 'works independently'), T('Domande in linguaggio comune al database, risposte chiare: prima serviva un senior, ora le risposte sono molto più rapide.', 'Plain-language questions to the database, clear answers: it used to need a senior, now answers are much faster.'), T('AI sui dati', 'AI on data'))]
-    cards = ''.join(f'''<li class="case"><p class="tag">{s}</p><p class="big">{a}</p><p class="bigsub">{b}</p><p>{d}</p><p class="case-k">{k}</p><a class="more" href="{u('esperienze')}#{id}">{T('Il caso', 'The case')} {ARROW}</a></li>''' for id, s, a, b, d, k in C)
+    cards = ''.join(f'''<li class="case"><p class="tag">{s}</p><p class="big">{a}</p><p class="bigsub">{b}</p><p>{d}</p><p class="case-k">{k}</p><a class="more" href="{u('lavori')}/{id}">{T('Il caso', 'The case')} {ARROW}</a></li>''' for id, s, a, b, d, k in C)
     return f'''<section class="{cls}" id="casi">
   <div class="wrap stack">
     <p class="kicker">{T('Casi applicativi · esperienze del team', 'Use cases · team experience')}</p>
@@ -944,27 +983,35 @@ def page_academy():
     return head('academy', title, desc, ld) + header('academy') + '<main id="main" tabindex="-1">\n' + body + close(T('Quali competenze AI servono oggi alla tua <em>azienda</em>?', 'Which AI skills does your <em>company</em> need today?'), T('Raccontaci come lavorano i tuoi team: costruiamo insieme un percorso su misura per contenuti, formato e durata.', 'Tell us how your teams work: together we build a path tailored in content, format and length.'), T('AI Academy – percorso su misura', 'AI Academy – tailored path'), T('Costruiamo il tuo percorso', "Let's build your path")) + '</main>\n' + footer()
 
 PAGES = {'home': page_home, 'enterprise': page_enterprise, 'academy': page_academy, 'small': page_small,
-         'prodotti': page_prodotti, 'esperienze': page_esperienze, 'chi': page_chi, 'contatti': page_contatti}
+         'lavori': page_lavori, 'chi': page_chi, 'contatti': page_contatti}
 
 def out_file(path):
     if path == '/': return 'index.html'
     return path.strip('/') + '.html'
 
 def main():
-    global L
+    global L, _WORKS
+    _WORKS = load_works()
     for f in ('site.css', 'site.js'):
         shutil.copy(os.path.join(SRC, f), os.path.join(ROOT, f))
+    # detail pages are rebuilt from scratch, so a deleted work leaves no page behind
+    for d in ('lavori', 'work'):
+        shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
     for lang in ('it', 'en'):
         L = lang
         for key, fn in PAGES.items():
             p = os.path.join(ROOT, out_file(u(key)))
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, 'w').write(fn())
+        for w in works():
+            p = os.path.join(ROOT, out_file(work_path(w)))
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, 'w').write(page_work(w))
     open(os.path.join(ROOT, '404.html'), 'w').write(page_404())
     # sitemap with language alternates
     rows = []
-    for key in PAGES:
-        it, en = URL[key]
+    pairs = [URL[key] for key in PAGES] + [(work_path(w, 'it'), work_path(w, 'en')) for w in works()]
+    for it, en in pairs:
         alts = f'<xhtml:link rel="alternate" hreflang="it" href="{SITE}{it}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{it}"/>'
         for path in (it, en):
             rows.append(f'  <url><loc>{SITE}{path}</loc><lastmod>{LASTMOD}</lastmod>{alts}</url>')
@@ -976,7 +1023,9 @@ def llms():
     global L
     L = 'en'
     prods = '\n'.join(f"  - {p['name']} — {stages()[p['stage']-1][0].lower()}. {p['short']}" for p in products())
+    names_en = ', '.join(p['name'] for p in products())
     L = 'it'
+    names_it = names_en
     return f'''# Cutting Knots
 
 > Cutting Knots (two words; the domain is cuttingknots.com, so it is sometimes written "CuttingKnots") is an Italian company that acts as the external technology department for businesses: AI, software and training to improve the processes of every department, from idea to solution. Cutting Knots Enterprise delivers projects, software and AI: proprietary products, custom projects and technology expertise (consulting and R&D). Cutting Knots AI Academy trains people and teams to use artificial intelligence in daily work. Cutting Knots Essentials offers focused solutions for small businesses. The site is bilingual (Italian at /, English at /en). Contact: {EMAIL} (reply within two working days). LinkedIn: {LINKEDIN}
@@ -1000,8 +1049,7 @@ Key facts, stated as on the site:
 - [Enterprise](https://www.cuttingknots.com/en/enterprise): three ways to a solution, problem-led approach, products, custom project examples, team experience, method, working together
 - [AI Academy](https://www.cuttingknots.com/en/ai-academy): why now, obstacles, training method, the four paths, tailoring, what comes after
 - [Essentials](https://www.cuttingknots.com/en/essentials): focused solutions for small businesses
-- [Products](https://www.cuttingknots.com/products): VIGIL, FORMA Simplifier, AIDA and ORION with status and next step
-- [Experience](https://www.cuttingknots.com/experience): team projects with problem, approach, technologies and result
+- [Work](https://www.cuttingknots.com/work): products ({names_en}) and team experience, each with its own page at /work/<id>
 - [About](https://www.cuttingknots.com/about): the team, its skills, sectors and method
 - [Contact](https://www.cuttingknots.com/contact): email and what to write
 
@@ -1010,8 +1058,7 @@ Key facts, stated as on the site:
 - [Enterprise](https://www.cuttingknots.com/enterprise): tre modalità, si parte dal problema, prodotti, progetti su misura, competenze, metodo, collaborazione
 - [AI Academy](https://www.cuttingknots.com/ai-academy): perché ora, ostacoli, metodo formativo, i quattro percorsi, su misura, dopo la formazione
 - [Essentials](https://www.cuttingknots.com/essentials): soluzioni mirate per piccole imprese
-- [Prodotti](https://www.cuttingknots.com/prodotti): VIGIL, FORMA Simplifier, AIDA e ORION con stato e prossimo passo
-- [Esperienze](https://www.cuttingknots.com/esperienze): progetti del team con problema, intervento, tecnologie e risultato
+- [Lavori](https://www.cuttingknots.com/lavori): prodotti ({names_it}) ed esperienze del team, ognuno con la sua pagina in /lavori/<id>
 - [Chi siamo](https://www.cuttingknots.com/chi-siamo): il team, le competenze, i settori e il metodo
 - [Contatti](https://www.cuttingknots.com/contatti): email e cosa scrivere
 

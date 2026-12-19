@@ -1,0 +1,92 @@
+{
+  "id": "orion",
+  "order": 40,
+  "type": "prodotto",
+  "title": "ORION",
+  "status": 1,
+  "category": {
+    "it": "Commercial intelligence · relazioni professionali",
+    "en": "Commercial intelligence · professional relationships"
+  },
+  "tags": {
+    "it": [
+      "Commerciale",
+      "AI"
+    ],
+    "en": [
+      "Sales",
+      "AI"
+    ]
+  },
+  "summary": {
+    "it": "Organizza contatti e relazioni professionali e ne segue l'evoluzione.",
+    "en": "Organises contacts and professional relationships and follows how they evolve."
+  },
+  "media": {
+    "caption": {
+      "it": "In sviluppo",
+      "en": "In development"
+    },
+    "alt": {
+      "it": "Schema di ORION: persone, aziende e progetti collegati",
+      "en": "ORION diagram: people, companies and projects connected"
+    },
+    "art": "orion"
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "A chi serve",
+        "en": "Who it's for"
+      },
+      "text": {
+        "it": "Professionisti che vogliono tenere traccia della posizione lavorativa dei propri clienti e dei progetti svolti con loro.",
+        "en": "Professionals who want to keep track of their clients' roles and of the projects done with them."
+      }
+    },
+    {
+      "title": {
+        "it": "Il problema",
+        "en": "The problem"
+      },
+      "text": {
+        "it": "Un CRM registra contatti e trattative come schede statiche: se un contatto cambia ruolo o azienda, la relazione si perde.",
+        "en": "A CRM stores contacts and deals as static records: when a contact changes role or company, the relationship is lost."
+      }
+    },
+    {
+      "title": {
+        "it": "Cosa fa oggi",
+        "en": "What it does today"
+      },
+      "text": {
+        "it": "Una piattaforma per organizzare aziende, contatti e relazioni professionali, seguirne l'evoluzione nel tempo e far emergere possibili opportunità. Mette al centro le persone e la loro storia professionale: ruoli, aziende, progetti svolti insieme.",
+        "en": "A platform to organise companies, contacts and professional relationships, follow how they evolve and bring opportunities to light. It puts people and their professional history at the centre: roles, companies, projects done together."
+      }
+    },
+    {
+      "title": {
+        "it": "Prossimo passo",
+        "en": "Next step"
+      },
+      "text": {
+        "it": "Proseguire lo sviluppo.",
+        "en": "Continue development."
+      }
+    }
+  ],
+  "today": {
+    "it": "Scriverci se ti interessa: ti diciamo come procede lo sviluppo.",
+    "en": "Write to us if you're interested: we'll tell you how development is going."
+  },
+  "cta": {
+    "label": {
+      "it": "Chiedi informazioni",
+      "en": "Ask for information"
+    },
+    "subject": {
+      "it": "ORION – richiesta informazioni",
+      "en": "ORION – information request"
+    }
+  }
+}

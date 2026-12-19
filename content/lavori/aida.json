@@ -1,0 +1,111 @@
+{
+  "id": "aida",
+  "order": 30,
+  "type": "prodotto",
+  "title": "AIDA",
+  "status": 1,
+  "category": {
+    "it": "Produttività · assistente personale intelligente",
+    "en": "Productivity · intelligent personal assistant"
+  },
+  "tags": {
+    "it": [
+      "Produttività",
+      "AI"
+    ],
+    "en": [
+      "Productivity",
+      "AI"
+    ]
+  },
+  "summary": {
+    "it": "Trasforma email, appunti e impegni in un'agenda della giornata.",
+    "en": "Turns email, notes and appointments into a plan for the day."
+  },
+  "media": {
+    "caption": {
+      "it": "Versione in sviluppo",
+      "en": "Version in development"
+    },
+    "alt": {
+      "it": "Calendario settimanale organizzato da AIDA",
+      "en": "Weekly calendar organised by AIDA"
+    },
+    "poster": "/img/aida-calendar.jpg",
+    "width": 1200,
+    "height": 596,
+    "video": "/video/aida.mp4"
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "A chi serve",
+        "en": "Who it's for"
+      },
+      "text": {
+        "it": "Chi deve tenere insieme email, appunti, attività e scadenze, da solo o in un piccolo team.",
+        "en": "People who have to keep email, notes, tasks and deadlines together, alone or in a small team."
+      }
+    },
+    {
+      "title": {
+        "it": "Il problema",
+        "en": "The problem"
+      },
+      "text": {
+        "it": "Email, appunti, attività e scadenze sparsi tra strumenti diversi: organizzare la giornata diventa un lavoro a sé.",
+        "en": "Email, notes, tasks and deadlines spread across different tools: organising the day becomes a job in itself."
+      }
+    },
+    {
+      "title": {
+        "it": "Cosa fa oggi",
+        "en": "What it does today"
+      },
+      "text": {
+        "it": "Un assistente che trasforma email e appunti in attività e appuntamenti e organizza la giornata in una vista unica. Oggi organizza le attività, pianifica la giornata, controlla le scadenze, prepara i report e lavora con Outlook e Gmail.",
+        "en": "An assistant that turns email and notes into tasks and appointments and organises the day in a single view. Today it organises tasks, plans the day, tracks deadlines, prepares reports and works with Outlook and Gmail."
+      }
+    },
+    {
+      "title": {
+        "it": "Prossimo passo",
+        "en": "Next step"
+      },
+      "text": {
+        "it": "Proseguire lo sviluppo partendo dai risultati del primo test.",
+        "en": "Continue development from the results of the first test."
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "value": {
+        "it": "~63%",
+        "en": "~63%"
+      },
+      "label": {
+        "it": "attività a basso valore aggiunto in meno",
+        "en": "fewer low-value tasks"
+      }
+    }
+  ],
+  "metrics_note": {
+    "it": "Test di un mese con tre persone: migliore gestione delle attività giornaliere e condivisione delle informazioni, KPI calcolati sulle attività svolte nei progetti.",
+    "en": "One-month test with three people: better handling of daily tasks and information sharing, KPIs calculated on the tasks done in projects."
+  },
+  "today": {
+    "it": "Scriverci se ti interessa: ti diciamo come procede lo sviluppo.",
+    "en": "Write to us if you're interested: we'll tell you how development is going."
+  },
+  "cta": {
+    "label": {
+      "it": "Chiedi informazioni",
+      "en": "Ask for information"
+    },
+    "subject": {
+      "it": "AIDA – richiesta informazioni",
+      "en": "AIDA – information request"
+    }
+  }
+}

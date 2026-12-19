@@ -32,6 +32,36 @@
       var sel=function(){var el=document.querySelector('.mail');if(!el)return;var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done(EN?'Address selected':'Indirizzo selezionato')};
       try{navigator.clipboard.writeText(txt).then(function(){done(EN?'Copied':'Copiato')},sel)}catch(e){sel()}})});
 
+  /* work cards: a silent preview plays on mouse hover or keyboard focus, and on touch screens while the card sits in the
+     middle of the screen (one at a time). Nothing plays with reduced motion. */
+  var RMV=matchMedia('(prefers-reduced-motion: reduce)');
+  var wks=[].slice.call(document.querySelectorAll('.wk'));
+  function wkPlay(c){var v=c.querySelector('video');if(!v||RMV.matches)return;
+    if(!v.getAttribute('src')){v.src=v.getAttribute('data-src');v.addEventListener('playing',function(){if(c.__on)c.classList.add('vid-on')})}
+    c.__on=true;if(!v.paused&&v.currentTime>0)c.classList.add('vid-on');var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
+  function wkStop(c){var v=c.querySelector('video');if(!v)return;c.__on=false;c.classList.remove('vid-on');v.pause();try{if(v.readyState)v.currentTime=0}catch(e){}}
+  wks.forEach(function(c){if(!c.querySelector('video'))return;
+    c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')wkPlay(c)});
+    c.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')wkStop(c)});
+    c.addEventListener('focusin',function(){wkPlay(c)});
+    c.addEventListener('focusout',function(){wkStop(c)})});
+  if(wks.length&&!matchMedia('(hover: hover) and (pointer: fine)').matches&&'IntersectionObserver' in window){
+    var cur=null,io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){if(cur&&cur!==e.target)wkStop(cur);cur=e.target;wkPlay(cur)}else if(e.target===cur){wkStop(cur);cur=null}})},{rootMargin:'-40% 0px -40% 0px'});
+    wks.forEach(function(c){if(c.querySelector('video'))io.observe(c)})}
+  /* detail page video: plays muted on arrival unless reduced motion is on (controls stay available) */
+  document.querySelectorAll('video[data-autoplay]').forEach(function(v){if(!RMV.matches){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}});
+  /* Lavori filters: one choice at a time, by type or by topic */
+  var fl=document.querySelector('.wk-filters');
+  if(fl){fl.hidden=false;var cnt=document.getElementById('wk-count');
+    fl.addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(!b)return;var f=b.getAttribute('data-f'),n=0;
+      fl.querySelectorAll('button[data-f]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+      wks.forEach(function(c){var ok=f==='*'||(f.indexOf('type:')===0?c.getAttribute('data-type')===f.slice(5):(c.getAttribute('data-tags')||'').split('|').indexOf(f.slice(4))>=0);
+        c.hidden=!ok;if(ok)n++;else wkStop(c)});
+      if(cnt)cnt.textContent=n+(EN?(n===1?' item shown':' items shown'):(n===1?' lavoro mostrato':' lavori mostrati'))})}
+  /* old links such as /prodotti#forma arrive here as /lavori#forma: open that work's page */
+  if(fl&&location.hash.length>1){var hc=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(hc&&hc.classList.contains('wk'))location.replace(hc.querySelector('a').href)}
+
   /* the home scene: everything is driven by scroll position */
   if(!document.querySelector('.scene'))return;
   var scene=document.querySelector('.scene'),sym=document.getElementById('sym'),cutp=document.getElementById('cutp'),bar=document.getElementById('bar');

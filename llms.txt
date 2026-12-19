@@ -24,8 +24,7 @@ Key facts, stated as on the site:
 - [Enterprise](https://www.cuttingknots.com/en/enterprise): three ways to a solution, problem-led approach, products, custom project examples, team experience, method, working together
 - [AI Academy](https://www.cuttingknots.com/en/ai-academy): why now, obstacles, training method, the four paths, tailoring, what comes after
 - [Essentials](https://www.cuttingknots.com/en/essentials): focused solutions for small businesses
-- [Products](https://www.cuttingknots.com/products): VIGIL, FORMA Simplifier, AIDA and ORION with status and next step
-- [Experience](https://www.cuttingknots.com/experience): team projects with problem, approach, technologies and result
+- [Work](https://www.cuttingknots.com/work): products (VIGIL, FORMA Simplifier, AIDA, ORION) and team experience, each with its own page at /work/<id>
 - [About](https://www.cuttingknots.com/about): the team, its skills, sectors and method
 - [Contact](https://www.cuttingknots.com/contact): email and what to write
 
@@ -34,8 +33,7 @@ Key facts, stated as on the site:
 - [Enterprise](https://www.cuttingknots.com/enterprise): tre modalità, si parte dal problema, prodotti, progetti su misura, competenze, metodo, collaborazione
 - [AI Academy](https://www.cuttingknots.com/ai-academy): perché ora, ostacoli, metodo formativo, i quattro percorsi, su misura, dopo la formazione
 - [Essentials](https://www.cuttingknots.com/essentials): soluzioni mirate per piccole imprese
-- [Prodotti](https://www.cuttingknots.com/prodotti): VIGIL, FORMA Simplifier, AIDA e ORION con stato e prossimo passo
-- [Esperienze](https://www.cuttingknots.com/esperienze): progetti del team con problema, intervento, tecnologie e risultato
+- [Lavori](https://www.cuttingknots.com/lavori): prodotti (VIGIL, FORMA Simplifier, AIDA, ORION) ed esperienze del team, ognuno con la sua pagina in /lavori/<id>
 - [Chi siamo](https://www.cuttingknots.com/chi-siamo): il team, le competenze, i settori e il metodo
 - [Contatti](https://www.cuttingknots.com/contatti): email e cosa scrivere
 

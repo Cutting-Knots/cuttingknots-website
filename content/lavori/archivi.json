@@ -1,0 +1,91 @@
+{
+  "id": "archivi",
+  "order": 60,
+  "type": "team",
+  "title": {
+    "it": "Completare un archivio storico con l'AI",
+    "en": "Completing a historical archive with AI"
+  },
+  "category": {
+    "it": "Archivi documentali",
+    "en": "Document archives"
+  },
+  "tags": {
+    "it": [
+      "Documenti",
+      "AI"
+    ],
+    "en": [
+      "Documents",
+      "AI"
+    ]
+  },
+  "summary": {
+    "it": "Completarli a mano richiedeva in media 10 minuti a documento.",
+    "en": "Completing them by hand took 10 minutes per document on average."
+  },
+  "media": {
+    "metric": {
+      "value": {
+        "it": "~75.000",
+        "en": "~75,000"
+      },
+      "label": {
+        "it": "documenti in una settimana",
+        "en": "documents in one week"
+      }
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "Contesto",
+        "en": "Context"
+      },
+      "text": {
+        "it": "Documenti storici scansionati, con informazioni incomplete da completare con dati presi dal web.",
+        "en": "Scanned historical documents with incomplete information, to be completed with data from the web."
+      }
+    },
+    {
+      "title": {
+        "it": "Problema",
+        "en": "Problem"
+      },
+      "text": {
+        "it": "Completarli a mano richiedeva in media 10 minuti a documento.",
+        "en": "Completing them by hand took 10 minutes per document on average."
+      }
+    },
+    {
+      "title": {
+        "it": "Intervento",
+        "en": "What was done"
+      },
+      "text": {
+        "it": "Un sistema AI che legge i documenti scansionati, trova sul web quelli corrispondenti e ne recupera i dati.",
+        "en": "An AI system that reads the scanned documents, finds the matching ones on the web and retrieves their data."
+      }
+    },
+    {
+      "title": {
+        "it": "Tecnologie",
+        "en": "Technologies"
+      },
+      "text": {
+        "it": "OCR, agenti AI, ricerca web e acquisizione dei metadati.",
+        "en": "OCR, AI agents, web search and metadata acquisition."
+      }
+    },
+    {
+      "title": {
+        "it": "Risultato",
+        "en": "Result"
+      },
+      "text": {
+        "it": "~75.000 documenti gestiti e analizzati in una settimana, contro circa 7 anni di lavoro manuale di una persona.",
+        "en": "~75,000 documents handled and analysed in one week, against about 7 years of manual work for one person."
+      }
+    }
+  ]
+}

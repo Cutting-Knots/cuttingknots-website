@@ -1,0 +1,95 @@
+{
+  "id": "sql",
+  "order": 70,
+  "type": "team",
+  "title": {
+    "it": "Domande al database in linguaggio comune",
+    "en": "Asking a database in plain language"
+  },
+  "category": {
+    "it": "Ricerca e sviluppo",
+    "en": "Research and development"
+  },
+  "tags": {
+    "it": [
+      "Dati",
+      "AI"
+    ],
+    "en": [
+      "Data",
+      "AI"
+    ]
+  },
+  "summary": {
+    "it": "Per avere un dato dal database serviva un tecnico esperto, capace di scrivere codice SQL.",
+    "en": "Getting a figure out of the database needed an expert able to write SQL."
+  },
+  "media": {
+    "metric": {
+      "value": {
+        "it": "Junior",
+        "en": "Juniors"
+      },
+      "label": {
+        "it": "autonomi sul database",
+        "en": "independent on the database"
+      }
+    }
+  },
+  "sections": [
+    {
+      "title": {
+        "it": "Contesto",
+        "en": "Context"
+      },
+      "text": {
+        "it": "Un gruppo di ricerca e sviluppo che lavora ogni giorno su un database.",
+        "en": "A research and development group working on a database every day."
+      }
+    },
+    {
+      "title": {
+        "it": "Problema",
+        "en": "Problem"
+      },
+      "text": {
+        "it": "Per avere un dato dal database serviva un tecnico esperto, capace di scrivere codice SQL.",
+        "en": "Getting a figure out of the database needed an expert able to write SQL."
+      }
+    },
+    {
+      "title": {
+        "it": "Intervento",
+        "en": "What was done"
+      },
+      "text": {
+        "it": "Un assistente AI che riceve una domanda in linguaggio comune, interroga il database e dà una risposta chiara.",
+        "en": "An AI assistant that takes a question in plain language, queries the database and gives a clear answer."
+      }
+    },
+    {
+      "title": {
+        "it": "Tecnologie",
+        "en": "Technologies"
+      },
+      "text": {
+        "it": "LLM, SQL e database.",
+        "en": "LLMs, SQL and databases."
+      }
+    },
+    {
+      "title": {
+        "it": "Risultato",
+        "en": "Result"
+      },
+      "text": {
+        "it": "Prima serviva un senior: ora anche un junior lavora in autonomia, con risposte molto più rapide.",
+        "en": "It used to need a senior: now a junior works independently too, with much faster answers."
+      }
+    }
+  ],
+  "note": {
+    "it": "Per confronto: i migliori sistemi AI raggiungono l'83–91% di risposte corrette nei test pubblici BIRD e Spider.",
+    "en": "For comparison: the best AI systems reach 83–91% correct answers in the public BIRD and Spider benchmarks."
+  }
+}
