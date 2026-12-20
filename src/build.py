@@ -257,19 +257,17 @@ def header(key, alt=None):
     other = 'en' if L == 'it' else 'it'
     alt = alt or u(key, other)
     cur = lambda k: ' aria-current="page"' if k == key else ''
-    in_div = key in ('enterprise', 'academy', 'small')
+    in_div = key in ('enterprise', 'academy', 'small') or key in SERVICE_KEYS
     chev = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
-    panel = ''.join(f'<a href="{u(k)}"{cur(k)}><b><span>Cutting Knots</span> {n}</b><small>{d}</small></a>' for k, n, d in divisions())
+    sub = lambda k: ('<div class="dd-sub">' + ''.join(f'<a href="{u(x)}"{cur(x)}>{service_name(x)}</a>' for x in SERVICE_KEYS) + '</div>') if k == 'enterprise' else ''
+    panel = ''.join(f'<a href="{u(k)}"{cur(k)}><b><span>Cutting Knots</span> {n}</b><small>{d}</small></a>{sub(k)}' for k, n, d in divisions())
     dd = (f'<div class="dd"><button class="dd-btn{" on" if in_div else ""}" type="button" aria-expanded="false" aria-controls="dd-div">{T("Divisioni", "Divisions")} {chev}</button>'
           f'<div class="dd-panel" id="dd-div" hidden>{panel}</div></div>')
-    svc_panel = ''.join(f'<a href="{u(k)}"{cur(k)}><b>{service_name(k)}</b><small>{service_short(k)}</small></a>' for k in SERVICE_KEYS) + f'<a href="{u("academy")}"><b>{T("Formazione AI", "AI training")}</b><small>Cutting Knots AI Academy</small></a>'
-    dd += (f'<div class="dd"><button class="dd-btn{" on" if key in SERVICE_KEYS else ""}" type="button" aria-expanded="false" aria-controls="dd-svc">{T("Servizi", "Services")} {chev}</button>'
-           f'<div class="dd-panel" id="dd-svc" hidden>{svc_panel}</div></div>')
     links = dd + ''.join(f'<a href="{u(k)}"{cur(k)}>{n}</a>' for k, n in nav_items())
     big = (f'<p class="sheet-k">{T("Le nostre divisioni", "Our divisions")}</p>'
-           + ''.join(f'<a class="big div" href="{u(k)}"{cur(k)}>{n}<small>{d}</small></a>' for k, n, d in divisions())
-           + f'<p class="sheet-k">{T("Servizi", "Services")}</p>'
-           + ''.join(f'<a class="big div" href="{u(k)}"{cur(k)}>{service_name(k)}</a>' for k in SERVICE_KEYS)
+           + ''.join(f'<a class="big div" href="{u(k)}"{cur(k)}>{n}<small>{d}</small></a>'
+                     + (('<div class="sheet-sub">' + ''.join(f'<a href="{u(x)}"{cur(x)}>{service_name(x)}</a>' for x in SERVICE_KEYS) + '</div>') if k == 'enterprise' else '')
+                     for k, n, d in divisions())
            + '<p class="sheet-k">Cutting Knots</p>'
            + ''.join(f'<a class="big" href="{u(k)}"{cur(k)}>{n}</a>' for k, n in nav_items()))
     lang = (f'<b>IT</b> · <a href="{alt}" lang="en" hreflang="en">EN</a>' if L == 'it'
@@ -305,8 +303,8 @@ def footer():
     <div class="f-brand"><a href="{u('home')}" style="color:var(--fg);display:block;width:180px">{LOGO.replace('<svg ', '<svg style="width:100%;height:auto;display:block" ', 1)}</a>
       <p>{T('Cutting Knots: il tuo reparto tecnologico esterno. AI, software e formazione per le aziende.', 'Cutting Knots: your external technology department. AI, software and training for companies.')}</p></div>
     <div class="f-cols">
-      {col('Cutting Knots', [('Enterprise', u('enterprise'), ''), ('AI Academy', u('academy'), ''), ('Essentials', u('small'), '')])}
-      {col(T('Servizi', 'Services'), [(service_name(k), u(k), '') for k in SERVICE_KEYS])}
+      {col(T('Divisioni', 'Divisions'), [('Enterprise', u('enterprise'), ''), ('AI Academy', u('academy'), ''), ('Essentials', u('small'), '')])}
+      {col('Enterprise', [(service_name(k), u(k), '') for k in SERVICE_KEYS])}
       {col(T('Azienda', 'Company'), [(T('Lavori', 'Work'), u('lavori'), ''), (T('Chi siamo', 'About'), u('chi'), ''), (T('Richiedi il software', 'Request the software'), u('software'), '')])}
       {col(T('Contatti', 'Contact'), [(EMAIL, 'mailto:' + EMAIL, ''), ('LinkedIn', LINKEDIN, ' rel="noopener"'), (T('Scrivici', 'Write to us'), u('contatti'), '')])}
     </div>
@@ -439,7 +437,7 @@ def divisions_block():
     lk = lambda k, n: f'<a href="{u(k)}">{n}</a>'
     links = [lk('svc-ai', T('AI e automazione', 'AI and automation')),
              lk('svc-software', T('Sviluppo software', 'Software development')) + ' · ' + lk('svc-integrazione', T('Integrazione di sistemi', 'System integration')),
-             lk('academy', 'AI Academy') + ' · ' + lk('svc-consulenza', T('Consulenza e R&D', 'Consulting and R&D'))]
+             lk('academy', 'Cutting Knots AI Academy')]
     D = [('enterprise', 'Enterprise', T('Progetti, software e AI', 'Projects, software and AI'), T('Prodotti proprietari, progetti su misura e competenze tecnologiche per le esigenze delle aziende.', 'Proprietary products, custom projects and technology expertise for company needs.')),
          ('academy', 'AI Academy', T('Formazione', 'Training'), T("Percorsi pratici per usare l'intelligenza artificiale nel lavoro quotidiano, su misura per ogni team.", 'Hands-on paths to use artificial intelligence in daily work, tailored to each team.'))]
     cards = ''.join(f'''<li class="card div{" hl" if i == 0 else ""}"><p class="tag">{t}</p><h3><span>Cutting Knots</span>{n}</h3><p>{d}</p>{more(u(k), T('Scopri', 'Explore') + ' ' + n)}</li>''' for i, (k, n, t, d) in enumerate(D))
@@ -596,7 +594,7 @@ def page_enterprise():
     <p class="lead"><b style="color:var(--fg)">{T("L'AI è uno strumento, non l'obiettivo.", 'AI is a tool, not the goal.')}</b></p>
   </div>
 </section>
-''' + services_block('sec', heading=T('Quattro servizi, più la formazione con AI Academy.', 'Four services, plus training with AI Academy.')) + f'''<section class="sec ent" id="prodotti">
+''' + services_block('sec', heading=T('Quattro servizi per arrivare alla <em>soluzione</em>.', 'Four services to reach the <em>solution</em>.')) + f'''<section class="sec ent" id="prodotti">
   <div class="wrap stack">
     <p class="eyebrow">{T('Prodotti proprietari', 'Proprietary products')}</p>
     <h2 class="h2">{T('Quattro prodotti per quattro esigenze.', 'Four products for four needs.')}</h2>
@@ -612,7 +610,7 @@ def page_enterprise():
     <ul class="grid g3">{ccards}</ul>
   </div>
 </section>
-''' + cases_block('sec alt').replace(T('Casi applicativi · esperienze del team', 'Use cases · team experience'), T('Competenze tecnologiche · esperienze del team', 'Technology expertise · team experience'), 1) + method_block('sec') + collab_block('sec alt') + f'''<section class="sec">
+''' + cases_block('sec alt').replace(T('Casi applicativi · esperienze del team', 'Use cases · team experience'), T('Competenze tecnologiche · esperienze del team', 'Technology expertise · team experience'), 1) + method_block('sec') + collab_block('sec alt', training=False) + f'''<section class="sec">
   <div class="wrap stack">
     <p class="kicker">{T('Tecnologie su cui il team ha lavorato', 'Technologies our team has worked with')}</p>
     <ul class="chips">{''.join(f'<li>{t}</li>' for t in ['SAP', 'Teamcenter', 'Mendix', 'LLM', T('Agenti AI', 'AI agents'), 'RAG', 'OCR', 'Computer vision', 'SQL', 'API', 'MCP'])}</ul>
@@ -969,8 +967,8 @@ def service_data(key):
                       (T('Processi difficili da misurare', 'Processes that are hard to measure'), T('Computer vision, analisi dati, KPI', 'Computer vision, data analysis, KPIs'), T('Indicatori affidabili su cui prendere decisioni', 'Reliable indicators to base decisions on'))],
             depts=True,
             faq=[(T('Da dove si parte?', 'Where do we start?'), T("Dall'analisi delle attività e delle criticità del reparto: il primo risultato è una mappa delle opportunità, con le priorità.", "From an analysis of the department's tasks and pain points: the first result is a map of opportunities, with priorities.")),
-                 (T('Serve un team tecnico interno?', 'Do we need an in-house tech team?'), T('No. Possiamo intervenire su un singolo progetto o affiancarvi nel tempo. Se volete rendere il team autonomo, con AI Academy formiamo le persone partendo dalle loro attività reali.',
-                                                                                         'No. We can step in on a single project or stand beside you over time. If you want your team to become independent, AI Academy trains people starting from their real work.')),
+                 (T('Serve un team tecnico interno?', 'Do we need an in-house tech team?'), T('No. Possiamo intervenire su un singolo progetto o affiancarvi nel tempo, integrandoci con le persone e i sistemi già presenti.',
+                                                                                         'No. We can step in on a single project or stand beside you over time, working with the people and systems already in place.')),
                  eur, keep],
             subj=T('AI e automazione – richiesta', 'AI and automation – enquiry'))
     if key == 'svc-integrazione':
@@ -1001,7 +999,7 @@ def service_data(key):
                   (T("Un'idea da verificare prima di investire", 'An idea to test before investing'), T('Studio di fattibilità e prototipo', 'Feasibility study and prototype'), T('Decisioni basate su prove, non su supposizioni', 'Decisions based on evidence, not guesses')),
                   (T('Competenze tecniche interne limitate', 'Limited in-house technical skills'), T('Partnership continuativa di tecnologia, ricerca e sviluppo', 'Ongoing technology, research and development partnership'), T('Un reparto tecnologico esterno, senza assumerlo', 'An external technology department, without hiring one'))],
         faq=[(T('Possiamo partire con un solo progetto?', 'Can we start with a single project?'), T('Sì. Si parte da un progetto o da un pacchetto di consulenza con obiettivi e risultati definiti; se funziona, si cresce insieme.', 'Yes. You start with one project or a consulting package with defined goals and results; if it works, we grow together.')),
-             (T('Fate anche formazione?', 'Do you also train people?'), T('Sì, con Cutting Knots AI Academy: percorsi pratici sull\'intelligenza artificiale, standard o su misura, in presenza, online o in workshop.', 'Yes, through Cutting Knots AI Academy: hands-on AI paths, standard or tailored, on site, online or as workshops.')),
+             (T('Cosa resta in mano a noi?', 'What do we keep?'), T('A ogni fase un risultato concreto: la mappa delle opportunità, le soluzioni prioritarie, il piano di intervento, e poi i prototipi.', 'A concrete result at every phase: the map of opportunities, the priority solutions, the delivery plan, then the prototypes.')),
              eur],
         subj=T('Consulenza tecnologica – richiesta', 'Technology consulting – enquiry'))
 
@@ -1018,10 +1016,9 @@ def service_dept_examples():
 def services_block(cls='sec', exclude=None, heading=None):
     items = ''.join(f'<li class="card svc"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{SERVICE_ICONS[k]}</svg></span><h3>{service_name(k)}</h3><p>{service_short(k)}</p>{more(u(k), T("Scopri", "Explore"))}</li>'
                     for k in SERVICE_KEYS if k != exclude)
-    items += f'<li class="card svc"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span><h3>{T("Formazione AI", "AI training")}</h3><p>{T("Percorsi pratici per usare l\'intelligenza artificiale nel lavoro quotidiano, con Cutting Knots AI Academy.", "Hands-on paths to use artificial intelligence in daily work, with Cutting Knots AI Academy.")}</p>{more(u("academy"), "AI Academy")}</li>'
     return f'''<section class="{cls}" id="servizi">
   <div class="wrap stack">
-    <p class="kicker">{T('Servizi', 'Services')}</p>
+    <p class="kicker">{T('Cutting Knots Enterprise · servizi', 'Cutting Knots Enterprise · services')}</p>
     <h2 class="h2">{heading or T('Cosa possiamo fare per la vostra <em>azienda</em>.', 'What we can do for your <em>company</em>.')}</h2>
     <ul class="grid g3 svcs">{items}</ul>
   </div>
@@ -1214,10 +1211,11 @@ def cases_block(cls='sec'):
 </section>
 '''
 
-def collab_block(cls='sec'):
+def collab_block(cls='sec', training=True):
     start = [(T('Progetto singolo', 'Single project'), T('su preventivo', 'quoted')),
-             (T('Pacchetto di consulenza', 'Consulting package'), T('obiettivi e risultati definiti', 'defined goals and results')),
-             (T('Pacchetto di formazione', 'Training package'), T('standard o personalizzato', 'standard or tailored'))]
+             (T('Pacchetto di consulenza', 'Consulting package'), T('obiettivi e risultati definiti', 'defined goals and results'))]
+    if training:
+        start.append((T('Pacchetto di formazione', 'Training package'), T('standard o personalizzato', 'standard or tailored')))
     return f'''<section class="{cls}" id="collaborazione">
   <div class="wrap stack">
     <p class="kicker">{T('Come collaboriamo', 'How we work together')}</p>
