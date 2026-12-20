@@ -26,8 +26,8 @@
     ]
   },
   "summary": {
-    "it": "Scrivere e controllare i test a mano era lento, e non c'era modo di sapere se coprivano tutti i casi.",
-    "en": "Writing and checking tests by hand was slow, and there was no way to know whether they covered every case."
+    "it": "In un software medicale certificato i test si scrivevano a mano. Ora li scrive un'applicazione.",
+    "en": "In certified medical software, tests were written by hand. Now an application writes them."
   },
   "media": {
     "metric": {
@@ -44,8 +44,8 @@
   "sections": [
     {
       "title": {
-        "it": "Contesto",
-        "en": "Context"
+        "it": "Il contesto",
+        "en": "The context"
       },
       "text": {
         "it": "Un software medicale certificato va provato simulando quello che fa un utente. Questi test venivano scritti a mano.",
@@ -54,8 +54,8 @@
     },
     {
       "title": {
-        "it": "Problema",
-        "en": "Problem"
+        "it": "La sfida",
+        "en": "The challenge"
       },
       "text": {
         "it": "Scrivere e controllare i test a mano era lento, e non c'era modo di sapere se coprivano tutti i casi.",
@@ -64,7 +64,7 @@
     },
     {
       "title": {
-        "it": "Intervento",
+        "it": "Cosa è stato fatto",
         "en": "What was done"
       },
       "text": {
@@ -74,8 +74,8 @@
     },
     {
       "title": {
-        "it": "Risultato",
-        "en": "Result"
+        "it": "Il risultato",
+        "en": "The result"
       },
       "text": {
         "it": "Test generati in automatico, bug individuati, controllo dei casi mancanti e proposte di nuovi test.",

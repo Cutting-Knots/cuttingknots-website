@@ -25,8 +25,8 @@
     ]
   },
   "summary": {
-    "it": "Completarli a mano richiedeva in media 10 minuti a documento.",
-    "en": "Completing them by hand took 10 minutes per document on average."
+    "it": "Decine di migliaia di documenti storici incompleti, da completare uno a uno. Un sistema AI lo ha fatto in una settimana.",
+    "en": "Tens of thousands of incomplete historical documents, to be completed one by one. An AI system did it in a week."
   },
   "media": {
     "metric": {
@@ -43,8 +43,8 @@
   "sections": [
     {
       "title": {
-        "it": "Contesto",
-        "en": "Context"
+        "it": "Il contesto",
+        "en": "The context"
       },
       "text": {
         "it": "Documenti storici scansionati, con informazioni incomplete da completare con dati presi dal web.",
@@ -53,8 +53,8 @@
     },
     {
       "title": {
-        "it": "Problema",
-        "en": "Problem"
+        "it": "La sfida",
+        "en": "The challenge"
       },
       "text": {
         "it": "Completarli a mano richiedeva in media 10 minuti a documento.",
@@ -63,7 +63,7 @@
     },
     {
       "title": {
-        "it": "Intervento",
+        "it": "Cosa è stato fatto",
         "en": "What was done"
       },
       "text": {
@@ -83,8 +83,8 @@
     },
     {
       "title": {
-        "it": "Risultato",
-        "en": "Result"
+        "it": "Il risultato",
+        "en": "The result"
       },
       "text": {
         "it": "~75.000 documenti gestiti e analizzati in una settimana, contro circa 7 anni di lavoro manuale di una persona.",

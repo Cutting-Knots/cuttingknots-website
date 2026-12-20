@@ -25,8 +25,8 @@
     ]
   },
   "summary": {
-    "it": "Dati di ingegneria e gestionali su sistemi separati, da allineare a mano.",
-    "en": "Engineering and management data on separate systems, aligned by hand."
+    "it": "Ufficio tecnico e gestionale su due sistemi separati, riallineati a mano. Ora si scambiano i dati da soli.",
+    "en": "Engineering and management on two separate systems, realigned by hand. Now they exchange data on their own."
   },
   "media": {
     "metric": {
@@ -43,8 +43,8 @@
   "sections": [
     {
       "title": {
-        "it": "Contesto",
-        "en": "Context"
+        "it": "Il contesto",
+        "en": "The context"
       },
       "text": {
         "it": "In un'azienda automotive, ufficio tecnico e gestionale lavoravano su due sistemi separati: Teamcenter per i progetti, SAP per la gestione.",
@@ -53,8 +53,8 @@
     },
     {
       "title": {
-        "it": "Problema",
-        "en": "Problem"
+        "it": "La sfida",
+        "en": "The challenge"
       },
       "text": {
         "it": "Dati di ingegneria e gestionali su sistemi separati, da allineare a mano.",
@@ -63,7 +63,7 @@
     },
     {
       "title": {
-        "it": "Intervento",
+        "it": "Cosa è stato fatto",
         "en": "What was done"
       },
       "text": {
@@ -83,8 +83,8 @@
     },
     {
       "title": {
-        "it": "Risultato",
-        "en": "Result"
+        "it": "Il risultato",
+        "en": "The result"
       },
       "text": {
         "it": "10 giorni/uomo al mese risparmiati nella gestione dei test e dei componenti per lo sviluppo dei veicoli.",

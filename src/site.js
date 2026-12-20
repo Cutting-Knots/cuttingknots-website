@@ -77,14 +77,14 @@
     var err=document.getElementById('ct-err'),bad=null;
     ['name','company','message'].forEach(function(n){var f=ct[n],ok=!!f.value.trim();f.setAttribute('aria-invalid',String(!ok));if(!ok&&!bad)bad=f});
     var cs=ct.consent;cs.setAttribute('aria-invalid',String(!cs.checked));if(!cs.checked&&!bad)bad=cs;
-    if(bad){err.textContent=EN?'Please fill in the highlighted fields and accept the privacy notice.':'Compila i campi evidenziati e accetta l\'informativa privacy.';err.hidden=false;bad.focus();return}
+    if(bad){err.textContent=EN?'Please fill in the highlighted fields and accept the privacy notice.':'Compilate i campi evidenziati e accettate l\'informativa privacy.';err.hidden=false;bad.focus();return}
     err.hidden=true;var to=ct.getAttribute('data-email'),svc=ct.service.value;
     var subj=svc+' – '+ct.company.value.trim();
     var lines=[(EN?'Name: ':'Nome: ')+ct.name.value.trim(),(EN?'Company: ':'Azienda: ')+ct.company.value.trim(),(EN?'Topic: ':'Argomento: ')+svc,'',ct.message.value.trim()];
     ev('contact_form',{service:svc});
     location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
     var d=document.getElementById('ct-done');d.hidden=false;
-    d.textContent=EN?'Your email app should open with the message ready: press Send. If nothing opens, write to '+to+'.':'Si dovrebbe aprire la tua email con il messaggio pronto: premi Invia. Se non si apre nulla, scrivi a '+to+'.'})}
+    d.textContent=EN?'Your email app should open with the message ready: press Send. If nothing opens, write to '+to+'.':'Si dovrebbe aprire la vostra email con il messaggio pronto: premete Invia. Se non si apre nulla, scriveteci a '+to+'.'})}
 
   /* software request: builds the email from the form; nothing is sent by the site */
   var sw=document.getElementById('sw-form');
@@ -96,7 +96,7 @@
       var err=document.getElementById('sw-err'),bad=null;
       ['name','company','key'].forEach(function(n){var f=sw[n],ok=!f.required||f.value.trim();f.setAttribute('aria-invalid',String(!ok));if(!ok&&!bad)bad=f});
       var cs=sw.consent;if(cs){cs.setAttribute('aria-invalid',String(!cs.checked));if(!cs.checked&&!bad)bad=cs}
-      if(bad){err.textContent=EN?'Please fill in the highlighted fields and accept the privacy notice.':'Compila i campi evidenziati e accetta l\'informativa privacy.';err.hidden=false;bad.focus();return}
+      if(bad){err.textContent=EN?'Please fill in the highlighted fields and accept the privacy notice.':'Compilate i campi evidenziati e accettate l\'informativa privacy.';err.hidden=false;bad.focus();return}
       err.hidden=true;
       var lic=sw.querySelector('input[name=mode]:checked').value==='licence',prod=sw.product.options[sw.product.selectedIndex].text;
       var subj=(EN?'Software request: ':'Richiesta software: ')+prod+(lic?(EN?' (licence)':' (licenza)'):(EN?' (trial / info)':' (prova / informazioni)'));
@@ -107,7 +107,7 @@
       var to=sw.getAttribute('data-email');ev('software_request',{product:prod,licence:lic});
       location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
       var d=document.getElementById('sw-done');d.hidden=false;
-      d.textContent=EN?'Your email app should open with the request ready: press Send. If nothing opens, write to '+to+'.':'Si dovrebbe aprire la tua email con la richiesta pronta: premi Invia. Se non si apre nulla, scrivi a '+to+'.'})}
+      d.textContent=EN?'Your email app should open with the request ready: press Send. If nothing opens, write to '+to+'.':'Si dovrebbe aprire la vostra email con la richiesta pronta: premete Invia. Se non si apre nulla, scriveteci a '+to+'.'})}
 
   /* the home scene: everything is driven by scroll position */
   if(!document.querySelector('.scene'))return;

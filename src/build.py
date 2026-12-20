@@ -301,12 +301,12 @@ def footer():
     return f'''<footer class="site-foot">
   <div class="wrap">
     <div class="f-brand"><a href="{u('home')}" style="color:var(--fg);display:block;width:180px">{LOGO.replace('<svg ', '<svg style="width:100%;height:auto;display:block" ', 1)}</a>
-      <p>{T('Cutting Knots: il tuo reparto tecnologico esterno. AI, software e formazione per le aziende.', 'Cutting Knots: your external technology department. AI, software and training for companies.')}</p></div>
+      <p>{T('Cutting Knots: il vostro reparto tecnologico esterno. AI, software e formazione per le aziende.', 'Cutting Knots: your external technology department. AI, software and training for companies.')}</p></div>
     <div class="f-cols">
       {col(T('Divisioni', 'Divisions'), [('Enterprise', u('enterprise'), ''), ('AI Academy', u('academy'), ''), ('Essentials', u('small'), '')])}
       {col('Enterprise', [(service_name(k), u(k), '') for k in SERVICE_KEYS])}
       {col(T('Azienda', 'Company'), [(T('Lavori', 'Work'), u('lavori'), ''), (T('Chi siamo', 'About'), u('chi'), ''), (T('Richiedi il software', 'Request the software'), u('software'), '')])}
-      {col(T('Contatti', 'Contact'), [(EMAIL, 'mailto:' + EMAIL, ''), ('LinkedIn', LINKEDIN, ' rel="noopener"'), (T('Scrivici', 'Write to us'), u('contatti'), '')])}
+      {col(T('Contatti', 'Contact'), [(EMAIL, 'mailto:' + EMAIL, ''), ('LinkedIn', LINKEDIN, ' rel="noopener"'), (T('Scriveteci', 'Write to us'), u('contatti'), '')])}
     </div>
     <div class="f-bottom">
       <span>© 2026 Cutting Knots · <a href="{u('privacy')}">{T('Privacy', 'Privacy')}</a></span>
@@ -333,11 +333,11 @@ def band(eyebrow, h1, lead, acts='', cls=''):
 '''
 
 def close(title=None, text=None, subj=None, cta=None):
-    title = title or T('Individuiamo insieme la prossima <em>opportunità</em>.', "Let's find your next <em>opportunity</em> together.")
-    text = text or T("Partiamo da una sfida reale della tua azienda: ascoltiamo le esigenze, individuiamo un'opportunità tecnologica e valutiamo insieme il primo passo. Rispondiamo entro due giorni lavorativi.",
-                     "We start from a real challenge in your company: we listen to your needs, find a technology opportunity and work out the first step together. We reply within two working days.")
-    subj = subj or T('Primo incontro con Cutting Knots', 'First meeting with Cutting Knots')
-    cta = cta or T('Organizziamo un primo incontro', "Let's set up a first meeting")
+    title = title or T('Qual è il nodo che vi fa perdere più <em>tempo</em>?', 'Which knot is costing you the most <em>time</em>?')
+    text = text or T('Raccontatecelo in poche righe: cosa fate e dove il lavoro si inceppa. Vi rispondiamo entro due giorni lavorativi con una prima idea di come affrontarlo.',
+                     'Tell us in a few lines: what you do and where the work gets stuck. We reply within two working days with a first idea of how to tackle it.')
+    subj = subj or T('Il nostro nodo', 'Our knot')
+    cta = cta or T('Raccontateci il vostro nodo', 'Tell us about your knot')
     return f'''<section class="sec" style="padding-top:24px">
   <div class="wrap">
     <div class="close">
@@ -408,19 +408,20 @@ def method_block(cls='sec', kicker=None):
     return f'''<section class="{cls}" id="metodo">
   <div class="wrap stack">
     <p class="kicker">{kicker or T('Come lo facciamo', 'How we do it')}</p>
-    <h2 class="h2">{T("Dall'analisi all'evoluzione, costruito sull'<em>azienda</em>.", 'From analysis to evolution, built around <em>your company</em>.')}</h2>
+    <h2 class="h2">{T('Prima capiamo, poi <em>costruiamo</em>.', 'First we understand, then we <em>build</em>.')}</h2>
+    <p class="lead">{T('Sei passi, ognuno con un risultato che resta a voi. Il percorso si decide insieme e gli obiettivi si misurano.', 'Six steps, each with a result you keep. We decide the path together, and the goals are measurable.')}</p>
     {timeline(st, 't6')}
-    <h3 class="sub-k">{T('Tre principi', 'Three principles')}</h3>
+    <h3 class="sub-k">{T('Le regole che seguiamo', 'The rules we follow')}</h3>
     <ul class="principles">{''.join(f'<li><b>{a}</b> {b}</li>' for a, b in pr)}</ul>
   </div>
 </section>
 '''
 
 def why_block(cls='sec'):
-    pts = [(T('Il problema prima della tecnologia', 'The problem before the technology'), T("Partiamo da cosa non funziona nel processo. L'AI è uno strumento, non l'obiettivo: prima di sviluppare valutiamo se esiste già una soluzione adatta.", "We start from what isn't working in the process. AI is a tool, not the goal: before building, we check whether a suitable solution already exists.")),
-           (T("Un solo partner, dall'analisi all'evoluzione", 'One partner, from analysis to evolution'), T('Analisi, valutazione, progettazione, sviluppo, avviamento e miglioramento continuo: non dovete coordinare fornitori diversi.', "Analysis, assessment, design, development, go-live and continuous improvement: you don't have to coordinate several suppliers.")),
-           (T('Ci integriamo con quello che avete', 'We work with what you have'), T('Lavoriamo con le persone e i sistemi già presenti in azienda, su un singolo progetto o nel tempo.', 'We work with the people and systems already in your company, on a single project or over time.')),
-           (T('Costruiamo e formiamo', 'We build and we train'), T("Con AI Academy il vostro team impara a usare l'AI partendo dalle sue attività reali, e diventa più autonomo.", 'With AI Academy your team learns to use AI starting from its real work, and becomes more independent.'))]
+    pts = [(T('Prima il problema', 'The problem comes first'), T("Non vendiamo una tecnologia: partiamo da cosa non funziona e da quanto vi costa. L'AI è uno strumento, non l'obiettivo.", "We don't sell a technology: we start from what isn't working and what it costs you. AI is a tool, not the goal.")),
+           (T("Dall'analisi all'evoluzione", 'From analysis to evolution'), T('Lo stesso team capisce il problema, progetta, sviluppa, avvia e migliora nel tempo. Non dovete coordinare fornitori diversi.', "The same team understands the problem, designs, builds, launches and improves over time. You don't have to coordinate different suppliers.")),
+           (T('Con quello che avete già', 'With what you already have'), T('Non vi chiediamo di cambiare tutto: lavoriamo con le persone e i sistemi già presenti in azienda.', "We don't ask you to change everything: we work with the people and systems already in your company.")),
+           (T('Costruiamo e insegniamo', 'We build and we teach'), T("Oltre a realizzare, formiamo: così il vostro team diventa più autonomo, invece di dipendere da noi.", 'Besides building, we train: so your team becomes more independent, instead of depending on us.'))]
     return f'''<section class="{cls}" id="perche">
   <div class="wrap stack">
     <p class="kicker">{T('Perché Cutting Knots', 'Why Cutting Knots')}</p>
@@ -431,23 +432,23 @@ def why_block(cls='sec'):
 '''
 
 def divisions_block():
-    pillars = [(T('AI e automazione dei processi', 'AI and process automation'), T('Identificazione e sviluppo di applicazioni AI, automazione di attività e flussi di lavoro.', 'Identifying and building AI applications, automating tasks and workflows.')),
-               (T('Software e integrazione', 'Software and integration'), T('Sviluppo di applicazioni, piattaforme e collegamenti tra sistemi aziendali.', 'Building applications, platforms and links between business systems.')),
-               (T('Competenze e formazione', 'Skills and training'), T('Formazione e affiancamento per sviluppare autonomia tecnologica interna.', 'Training and coaching to build in-house technology independence.'))]
+    pillars = [(T('Automatizzare', 'Automate'), T("Togliamo alle persone il lavoro ripetitivo: documenti letti in automatico, assistenti AI che rispondono, attività che vanno avanti da sole.", 'We take repetitive work off people: documents read automatically, AI assistants that answer, tasks that move forward on their own.')),
+               (T('Costruire e collegare', 'Build and connect'), T('Software disegnato su come lavorate davvero, e sistemi che finalmente si scambiano i dati senza passaggi a mano.', 'Software designed around how you actually work, and systems that finally exchange data without manual steps.')),
+               (T('Formare', 'Train'), T("Persone che sanno usare l'intelligenza artificiale sul proprio lavoro, e riconoscono da sole dove può aiutarle.", 'People who can use artificial intelligence on their own work, and spot for themselves where it can help.'))]
     lk = lambda k, n: f'<a href="{u(k)}">{n}</a>'
     links = [lk('svc-ai', T('AI e automazione', 'AI and automation')),
              lk('svc-software', T('Sviluppo software', 'Software development')) + ' · ' + lk('svc-integrazione', T('Integrazione di sistemi', 'System integration')),
              lk('academy', 'Cutting Knots AI Academy')]
-    D = [('enterprise', 'Enterprise', T('Progetti, software e AI', 'Projects, software and AI'), T('Prodotti proprietari, progetti su misura e competenze tecnologiche per le esigenze delle aziende.', 'Proprietary products, custom projects and technology expertise for company needs.')),
-         ('academy', 'AI Academy', T('Formazione', 'Training'), T("Percorsi pratici per usare l'intelligenza artificiale nel lavoro quotidiano, su misura per ogni team.", 'Hands-on paths to use artificial intelligence in daily work, tailored to each team.'))]
+    D = [('enterprise', 'Enterprise', T('Progetti, software e AI', 'Projects, software and AI'), T('La divisione che progetta e realizza: software su misura, intelligenza artificiale, integrazioni, consulenza. E i nostri prodotti.', 'The division that designs and builds: custom software, artificial intelligence, integrations, consulting. And our own products.')),
+         ('academy', 'AI Academy', T('Formazione', 'Training'), T("La divisione che forma: percorsi pratici sull'intelligenza artificiale, costruiti sulle attività reali di ogni team.", "The division that trains: hands-on artificial intelligence paths, built on each team's real work."))]
     cards = ''.join(f'''<li class="card div{" hl" if i == 0 else ""}"><p class="tag">{t}</p><h3><span>Cutting Knots</span>{n}</h3><p>{d}</p>{more(u(k), T('Scopri', 'Explore') + ' ' + n)}</li>''' for i, (k, n, t, d) in enumerate(D))
     return f'''<section class="sec alt" id="divisioni">
   <div class="wrap stack">
-    <p class="kicker">{T('Chi siamo', 'Who we are')}</p>
-    <h2 class="h2">{T("Il tuo reparto tecnologico esterno. Dall'idea alla <em>soluzione</em>.", 'Your external technology department. From idea to <em>solution</em>.')}</h2>
+    <p class="kicker">{T('Cosa facciamo', 'What we do')}</p>
+    <h2 class="h2">{T('Tre modi per sciogliere un <em>nodo</em>.', 'Three ways to untie a <em>knot</em>.')}</h2>
     <ol class="pillars num">{''.join(f'<li><span>{i:02d}</span><h3>{a}</h3><p>{b}</p><p class="pl-links">{l}</p></li>' for i, ((a, b), l) in enumerate(zip(pillars, links), 1))}</ol>
     <ul class="grid g2" style="margin-top:28px">{cards}</ul>
-    <p class="lead">{T("Un partner che può intervenire su un singolo progetto o affiancare l'azienda nel tempo, integrandosi con le risorse e i sistemi già presenti.", 'A partner that can step in on a single project or stand beside the company over time, working with the people and systems already in place.')}</p>
+    <p class="lead">{T("Possiamo intervenire su un singolo progetto o diventare, nel tempo, il vostro reparto tecnologico esterno.", 'We can step in on a single project or, over time, become your external technology department.')}</p>
   </div>
 </section>
 '''
@@ -460,29 +461,29 @@ def more(href, text): return f'<a class="more" href="{href}">{text} {ARROW}</a>'
 def home_faq():
     return [
         (T('Cosa fa Cutting Knots?', 'What does Cutting Knots do?'),
-         T("Cutting Knots è il reparto tecnologico esterno delle aziende: AI, software e formazione per migliorare i processi di ogni reparto. Con Cutting Knots Enterprise realizziamo prodotti proprietari, progetti su misura e consulenza tecnologica; con Cutting Knots AI Academy formiamo le persone a usare l'intelligenza artificiale nel lavoro quotidiano.",
-           'Cutting Knots is the external technology department for companies: AI, software and training to improve the processes of every department. With Cutting Knots Enterprise we deliver proprietary products, custom projects and technology consulting; with Cutting Knots AI Academy we train people to use artificial intelligence in their daily work.')),
+         T("Aiutiamo le aziende a togliere i colli di bottiglia dai loro processi: sviluppiamo software su misura, introduciamo l'intelligenza artificiale dove fa risparmiare tempo, colleghiamo i sistemi e formiamo le persone. Lo facciamo con due divisioni: Cutting Knots Enterprise, che progetta e realizza, e Cutting Knots AI Academy, che forma.",
+           'We help companies remove the bottlenecks from their processes: we build custom software, bring in artificial intelligence where it saves time, connect systems and train people. We do it through two divisions: Cutting Knots Enterprise, which designs and builds, and Cutting Knots AI Academy, which trains.')),
         (T("Che differenza c'è tra Enterprise e AI Academy?", "What's the difference between Enterprise and AI Academy?"),
-         T("Enterprise costruisce: prodotti, progetti su misura, consulenza e R&D. AI Academy forma: percorsi pratici per le persone e i team. Si parte dal bisogno: spesso la formazione fa emergere opportunità che diventano progetti con Enterprise.",
-           'Enterprise builds: products, custom projects, consulting and R&D. AI Academy trains: hands-on paths for people and teams. We start from the need: training often brings out opportunities that become projects with Enterprise.')),
+         T("Enterprise costruisce: software su misura, AI, integrazioni, consulenza e i nostri prodotti. AI Academy forma: percorsi pratici per persone e team. Si sceglie in base al bisogno, e si possono usare anche separatamente.",
+           'Enterprise builds: custom software, AI, integrations, consulting and our own products. AI Academy trains: hands-on paths for people and teams. You choose based on what you need, and you can use either on its own.')),
         (T('I vostri prodotti si possono già usare?', 'Can I already use your products?'),
          T('Dipende dal prodotto: FORMA Simplifier è in fase pilota, VIGIL è un prototipo che usa dati simulati, AIDA e ORION sono in sviluppo. Per ognuno indichiamo lo stato reale e cosa si può fare oggi.',
            'It depends on the product: FORMA Simplifier is in pilot, VIGIL is a prototype using simulated data, AIDA and ORION are in development. For each one we state its real status and what can be done today.')),
         (T("Che corsi sull'intelligenza artificiale fate?", 'What AI courses do you run?'),
-         T("Quattro percorsi di AI Academy: AI Awareness, AI Productivity, AI Development e AI Department Development. Ogni percorso è costruito sulle attività reali dei tuoi reparti, in presenza, online o in workshop pratico.",
+         T("Quattro percorsi di AI Academy: AI Awareness, AI Productivity, AI Development e AI Department Development. Ogni percorso è costruito sulle attività reali dei vostri reparti, in presenza, online o in workshop pratico.",
            "Four AI Academy paths: AI Awareness, AI Productivity, AI Development and AI Department Development. Each one is built on your departments' real work, in person, online or as a hands-on workshop.")),
         (T('Lavorate anche con le piccole imprese?', 'Do you work with small businesses too?'),
          T('Sì, con Cutting Knots Essentials: siti web, e-commerce e piccoli gestionali su misura per negozi, studi professionali, associazioni e artigiani, con tempi e investimenti contenuti.',
            'Yes, with Cutting Knots Essentials: websites, online shops and small custom management tools for shops, professional practices, clubs and craft businesses, with limited time and investment.')),
         (T('Come si comincia?', 'How do we start?'),
-         T('Da una sfida reale della tua azienda. Ascoltiamo esigenze e criticità, individuiamo una possibile opportunità tecnologica e valutiamo insieme il primo passo. Rispondiamo entro due giorni lavorativi.',
-           'From a real challenge in your company. We listen to your needs and pain points, find a possible technology opportunity and work out the first step together. We reply within two working days.')),
+         T('Da un problema concreto. Ci scrivete cosa fate e dove il lavoro si inceppa, ne parliamo insieme e vi proponiamo un primo passo. Rispondiamo entro due giorni lavorativi.',
+           "From a real problem. You tell us what you do and where the work gets stuck, we talk it through and propose a first step. We reply within two working days.")),
     ]
 
 def page_home():
-    title = T('Cutting Knots · AI, software e formazione', 'Cutting Knots · AI, software and training')
-    desc = T('Cutting Knots è il tuo reparto tecnologico esterno: AI, software e formazione per migliorare i processi di ogni reparto, con Enterprise e AI Academy.',
-             'Cutting Knots is your external technology department: AI, software and training to improve the processes of every department, with Enterprise and AI Academy.')
+    title = T('Cutting Knots · Software, AI e formazione per le aziende', 'Cutting Knots · Software, AI and training for companies')
+    desc = T('Il vostro reparto tecnologico esterno: troviamo dove il lavoro si inceppa e lo risolviamo con software su misura, intelligenza artificiale, integrazioni e formazione.',
+             'Your external technology department: we find where work gets stuck and fix it with custom software, artificial intelligence, system integration and training.')
     faq = home_faq()
     ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Cutting Knots", "alternateName": ["CuttingKnots", "cuttingknots.com"], "inLanguage": ["it", "en"], "publisher": {"@id": f"{SITE}/#org"}}]
           + webpage('home', title, desc) + [faq_ld(faq, 'home')]}
@@ -492,9 +493,9 @@ def page_home():
   <div class="pin">
     {picture('/img/horizon-1200.jpg', '', 1200, 675, ' class="sky" fetchpriority="high"', [('/img/horizon-1200.jpg', 1200), ('/img/horizon-2400.jpg', 2400)], '100vw')}
     <div class="wrap copy">
-      <p class="eyebrow">{T('Cutting Knots · il tuo reparto tecnologico esterno', 'Cutting Knots · your external technology department')}</p>
+      <p class="eyebrow">{T('Cutting Knots · il vostro reparto tecnologico esterno', 'Cutting Knots · your external technology department')}</p>
       <h1>{T('Tagliamo nodi. Costruiamo soluzioni.', 'We cut knots. We build solutions.')}</h1>
-      <p class="sub">{T('AI, software e formazione per migliorare i processi di ogni reparto.', 'AI, software and training to improve the processes of every department.')}</p>
+      <p class="sub">{T('Troviamo i punti in cui il lavoro della vostra azienda si inceppa e li sciogliamo: con software su misura, intelligenza artificiale e persone formate a usarla.', "We find the places where your company's work gets stuck, and untangle them: with custom software, artificial intelligence and people trained to use it.")}</p>
     </div>
     <svg class="sym" id="sym" role="img" aria-label="{T('Il nodo di Cutting Knots, tagliato dalla sua barra arancione', 'The Cutting Knots knot, cut by its orange bar')}" viewBox="-12 -12 330 284">
       <defs>
@@ -529,21 +530,12 @@ def page_home():
   </div>
 </section>
 ''' + depts_block() + divisions_block() + f'''
-<section id="enterprise" class="sec ent">
-  <div class="wrap stack">
-    <p class="eyebrow">{T('Cutting Knots Enterprise · prodotti proprietari', 'Cutting Knots Enterprise · proprietary products')}</p>
-    <h2 class="h2">{T('Oltre ai progetti su misura, sviluppiamo soluzioni proprietarie.', 'Beyond custom projects, we build our own solutions.')}</h2>
-    <p class="lead">{T('Quattro prodotti per quattro esigenze, ognuno con il suo stato reale.', 'Four products for four needs, each with its real status.')}</p>
-    {prod_cards()}
-    <div class="acts" style="margin-top:8px"><a class="btn btn-white" href="{u('enterprise')}">{T('Scopri Cutting Knots Enterprise', 'Explore Cutting Knots Enterprise')}</a><a class="btn btn-ghost" href="{u('lavori')}">{T('Tutti i lavori', 'All our work')}</a></div>
-  </div>
-</section>
-
 <section id="academy" class="sec">
   <div class="wrap stack">
     <p class="eyebrow" style="color:var(--accent-text)">Cutting Knots AI Academy</p>
-    <h2 class="h2">{T('Formiamo partendo dai processi, non dagli <em>strumenti</em>.', 'We train from your processes, not from the <em>tools</em>.')}</h2>
-    <p class="lead">{T("Quattro percorsi pratici per usare l'intelligenza artificiale nel lavoro quotidiano. Non è una scala obbligata: si parte da dove serve.", "Four hands-on paths to use artificial intelligence in daily work. It isn't a fixed ladder: you start where you need to.")}</p>
+    <h2 class="h2">{T("L'AI serve davvero quando la sanno usare le <em>persone</em>.", 'AI only pays off when your <em>people</em> know how to use it.')}</h2>
+    <p class="lead">{T("Quattro percorsi pratici, costruiti sulle offerte, le email e i report che il vostro team prepara ogni giorno. Non c'è una scala obbligata: si parte da dove serve.",
+                       "Four hands-on paths, built on the quotes, emails and reports your team produces every day. There's no fixed ladder: you start where you need to.")}</p>
     {path_cards(compact=True)}
     <div class="acts" style="margin-top:8px">
       <a class="btn btn-ink" href="{u('academy')}">{T('Scopri AI Academy', 'Explore AI Academy')}</a>
@@ -551,22 +543,33 @@ def page_home():
     </div>
   </div>
 </section>
+
+<section id="enterprise" class="sec ent">
+  <div class="wrap stack">
+    <p class="eyebrow">{T('Cutting Knots Enterprise · i nostri prodotti', 'Cutting Knots Enterprise · our products')}</p>
+    <h2 class="h2">{T('Software nostro, con lo stato <em>dichiarato</em>.', 'Our own software, with its status <em>stated</em>.')}</h2>
+    <p class="lead">{T('Oltre ai progetti su misura sviluppiamo prodotti nostri. Per ognuno diciamo a che punto è davvero: cosa fa già e cosa manca. Preferiamo un prototipo dichiarato a una promessa.',
+                       "Alongside custom projects we build our own products. For each one we say where it really stands: what it already does and what is still missing. We'd rather show an honest prototype than make a promise.")}</p>
+    {prod_cards()}
+    <div class="acts" style="margin-top:8px"><a class="btn btn-white" href="{u('enterprise')}">{T('Scopri Cutting Knots Enterprise', 'Explore Cutting Knots Enterprise')}</a><a class="btn btn-ghost" href="{u('lavori')}">{T('Tutti i lavori', 'All our work')}</a></div>
+  </div>
+</section>
 ''' + cases_block('sec alt') + why_block('sec') + method_block('sec alt') + collab_block('sec') + f'''
 <section id="essentials"><div class="wrap"><p class="small"><span aria-hidden="true"></span>{T('Per le piccole imprese: siti web, e-commerce e piccoli gestionali su misura con', 'For small businesses: websites, online shops and small custom management tools with')}&nbsp;<a href="{u('small')}" style="font-weight:600">Cutting Knots Essentials</a></p></div></section>
 '''
-    return head('home', title, desc, ld, pre) + header('home') + body + faq_block(faq, T('Domande', 'Questions')) + close() + '</main>\n' + footer()
+    return head('home', title, desc, ld, pre) + header('home') + body + faq_block(faq, T('Domande frequenti', 'Frequently asked questions')) + close() + '</main>\n' + footer()
 
 def steps(items):
     return '<ol class="steps">' + ''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in items) + '</ol>'
 
 def page_enterprise():
-    title = T('Cutting Knots Enterprise · Progetti, software e AI', 'Cutting Knots Enterprise · Projects, software and AI')
-    desc = T('Prodotti proprietari, progetti su misura e competenze tecnologiche: soluzioni software, AI e automazione per le esigenze delle aziende.',
-             'Proprietary products, custom projects and technology expertise: software, AI and automation solutions for company needs.')
-    modes = [(T('Prodotti proprietari', 'Proprietary products'), T('Software sviluppati da Cutting Knots.', 'Software built by Cutting Knots.'), T('Il prodotto, con configurazione.', 'The product, configured.'), T('Demo, pilota, adozione.', 'Demo, pilot, adoption.'), '#prodotti'),
-             (T('Progetti su misura', 'Custom projects'), T('Soluzioni progettate ad hoc per il cliente.', 'Solutions designed for the client.'), T('Un progetto, su preventivo.', 'A project, quoted.'), T('Analisi, sviluppo, integrazione.', 'Analysis, development, integration.'), '#progetti'),
-             (T('Competenze tecnologiche', 'Technology expertise'), T('Tecnologie, sistemi e piattaforme conosciuti.', 'Technologies, systems and platforms we know.'), T('Consulenza e affiancamento.', 'Consulting and coaching.'), T('Consulting, R&D.', 'Consulting, R&D.'), '#casi')]
-    mcards = ''.join(f'''<li class="card mode{" hl" if i == 0 else ""}"><p class="pnum">{i:02d}</p><h3>{a}</h3><dl><div><dt>{T('Cosa comprende', 'What it includes')}</dt><dd>{b}</dd></div><div><dt>{T('Cosa acquista il cliente', 'What the client buys')}</dt><dd>{c}</dd></div><div><dt>{T('Modalità', 'How')}</dt><dd>{d}</dd></div></dl><a class="more" href="{h}">{T('Vedi', 'See')} {ARROW}</a></li>''' for i, (a, b, c, d, h) in enumerate(modes, 1))
+    title = T('Cutting Knots Enterprise · Software su misura, AI e integrazioni', 'Cutting Knots Enterprise · Custom software, AI and integration')
+    desc = T('Software su misura, intelligenza artificiale, integrazioni tra sistemi e consulenza tecnologica per le aziende, più i nostri prodotti: si parte dal problema, non dalla tecnologia.',
+             'Custom software, artificial intelligence, system integration and technology consulting for companies, plus our own products: we start from the problem, not the technology.')
+    modes = [(T('Un nostro prodotto', 'One of our products'), T('Software che abbiamo già sviluppato, configurato sulla vostra realtà.', 'Software we have already built, configured for your setting.'), T('Il prodotto, configurato.', 'The product, configured.'), T('Demo, pilota, adozione.', 'Demo, pilot, adoption.'), '#prodotti'),
+             (T('Un progetto su misura', 'A custom project'), T('Una soluzione progettata intorno al vostro problema.', 'A solution designed around your problem.'), T('Un progetto, con il suo preventivo.', 'A project, with its quote.'), T('Analisi, sviluppo, integrazione.', 'Analysis, development, integration.'), '#progetti'),
+             (T('Le nostre competenze', 'Our expertise'), T('Le tecnologie, i sistemi e le piattaforme che conosciamo, al vostro fianco.', 'The technologies, systems and platforms we know, working alongside you.'), T('Consulenza e affiancamento.', 'Consulting and hands-on support.'), T('Consulenza, ricerca e sviluppo.', 'Consulting, research and development.'), '#casi')]
+    mcards = ''.join(f'''<li class="card mode{" hl" if i == 0 else ""}"><p class="pnum">{i:02d}</p><h3>{a}</h3><dl><div><dt>{T("Cos'è", 'What it is')}</dt><dd>{b}</dd></div><div><dt>{T('Cosa ottenete', 'What you get')}</dt><dd>{c}</dd></div><div><dt>{T('Come si procede', 'How it works')}</dt><dd>{d}</dd></div></dl><a class="more" href="{h}">{T('Vedi', 'See')} {ARROW}</a></li>''' for i, (a, b, c, d, h) in enumerate(modes, 1))
     probs = [(T('Informazioni disperse e documenti difficili da gestire', 'Scattered information and hard-to-manage documents'), T('Knowledge base, analisi documentale, interrogazione dei dati', 'Knowledge base, document analysis, data querying'), T('Informazioni trovate in pochi secondi, meno tempo perso a cercare', 'Information found in seconds, less time lost searching')),
              (T('Attività manuali e ripetitive', 'Manual, repetitive work'), T('Workflow, automazioni e agenti AI', 'Workflows, automations and AI agents'), T('Meno lavoro manuale, processi più efficienti', 'Less manual work, more efficient processes')),
              (T('Sistemi che non dialogano', "Systems that don't talk"), T('Integrazione e centralizzazione dei dati (ERP, PLM, API)', 'Data integration and centralisation (ERP, PLM, APIs)'), T('Dati allineati e nessuna discrepanza tra i sistemi', 'Aligned data and no mismatches between systems')),
@@ -576,13 +579,15 @@ def page_enterprise():
               (T('Integrazione tra sistemi', 'Systems integration'), T('ERP, PLM e gestionali che non si parlano.', "ERP, PLM and business systems that don't talk."), T('Integrazione e flussi di dati automatici tra i sistemi.', 'Integration and automatic data flows between systems.'), T('Dati allineati, niente doppi inserimenti.', 'Aligned data, no double entry.')),
               (T('Applicazioni AI per attività operative', 'AI applications for operations'), T('Richieste interne, offerte e controlli che richiedono tempo.', 'Internal requests, quotes and checks that take time.'), T('Assistenti e agenti AI su misura per il reparto.', 'Assistants and AI agents built for the department.'), T('Risposte più rapide, persone su attività di valore.', 'Faster answers, people on valuable work.'))]
     ccards = ''.join(f'<li class="card"><h3>{a}</h3><dl><div><dt>{T("Problema", "Problem")}</dt><dd>{b}</dd></div><div><dt>{T("Soluzione", "Solution")}</dt><dd>{c}</dd></div><div><dt>{T("Beneficio atteso", "Expected benefit")}</dt><dd>{d}</dd></div></dl></li>' for a, b, c, d in custom)
-    body = band('Cutting Knots Enterprise', T('Dai bisogni a soluzioni che <em>funzionano</em>.', 'From needs to solutions that <em>work</em>.'),
-                T('Soluzioni software, AI e automazione per le esigenze delle aziende: prodotti proprietari, progetti su misura e competenze tecnologiche.', 'Software, AI and automation solutions for company needs: proprietary products, custom projects and technology expertise.'),
+    body = band('Cutting Knots Enterprise', T('Software e AI che entrano davvero nei vostri <em>processi</em>.', 'Software and AI that actually make it into your <em>processes</em>.'),
+                T('Enterprise è la divisione che progetta e realizza: software su misura, intelligenza artificiale, integrazioni tra sistemi e consulenza tecnologica, oltre ai nostri prodotti. Per chi vuole risolvere un problema preciso, non comprare una tecnologia.',
+                  'Enterprise is the division that designs and builds: custom software, artificial intelligence, system integration and technology consulting, plus our own products. For companies that want to solve a specific problem, not buy a technology.'),
                 f'<a class="btn btn-white" href="{mailto(T("Cutting Knots Enterprise – nuovo progetto", "Cutting Knots Enterprise – new project"))}">{T("Parliamo del vostro progetto", "Let’s talk about your project")}</a><a class="btn btn-ghost" href="#prodotti">{T("Vedi i prodotti", "See the products")}</a>')
     body += f'''<section class="sec">
   <div class="wrap stack">
-    <p class="kicker">{T('Come arrivare alla soluzione', 'How to reach the solution')}</p>
-    <h2 class="h2">{T('Tre modalità, un unico <em>interlocutore</em>.', 'Three ways, one <em>point of contact</em>.')}</h2>
+    <p class="kicker">{T('Tre strade', 'Three routes')}</p>
+    <h2 class="h2">{T('Un prodotto pronto, un progetto su misura o le nostre <em>competenze</em>.', 'A ready product, a custom project or our <em>expertise</em>.')}</h2>
+    <p class="lead">{T('Tre modi di arrivare alla soluzione, con un unico interlocutore. Spesso si parte da uno e si arriva agli altri.', 'Three ways to reach the solution, with one point of contact. Often you start with one and end up using the others.')}</p>
     <ul class="grid g3">{mcards}</ul>
   </div>
 </section>
@@ -590,23 +595,25 @@ def page_enterprise():
   <div class="wrap stack">
     <p class="kicker">{T('Da dove partiamo', 'Where we start')}</p>
     <h2 class="h2">{T('Partiamo dal problema, non dalla <em>tecnologia</em>.', 'We start from the problem, not the <em>technology</em>.')}</h2>
+    <p class="lead">{T('Quattro situazioni che incontriamo spesso, e il modo in cui si possono affrontare.', 'Four situations we see often, and how they can be tackled.')}</p>
     <ul class="ptable">{rows}</ul>
     <p class="lead"><b style="color:var(--fg)">{T("L'AI è uno strumento, non l'obiettivo.", 'AI is a tool, not the goal.')}</b></p>
   </div>
 </section>
 ''' + services_block('sec', heading=T('Quattro servizi per arrivare alla <em>soluzione</em>.', 'Four services to reach the <em>solution</em>.')) + f'''<section class="sec ent" id="prodotti">
   <div class="wrap stack">
-    <p class="eyebrow">{T('Prodotti proprietari', 'Proprietary products')}</p>
-    <h2 class="h2">{T('Quattro prodotti per quattro esigenze.', 'Four products for four needs.')}</h2>
-    <p class="lead">{T('Per ognuno diciamo a che punto è e cosa si può fare oggi.', 'For each one we say where it stands and what can be done today.')}</p>
+    <p class="eyebrow">{T('I nostri prodotti', 'Our products')}</p>
+    <h2 class="h2">{T('Quattro prodotti, quattro esigenze <em>precise</em>.', 'Four products, four <em>specific</em> needs.')}</h2>
+    <p class="lead">{T('Per ognuno diciamo a che punto è davvero e cosa si può fare già oggi.', 'For each one we say where it really stands and what can already be done today.')}</p>
     {prod_cards()}
     {more(u('lavori'), T('Prodotti ed esperienze del team', 'Products and team experience'))}
   </div>
 </section>
 <section class="sec" id="progetti">
   <div class="wrap stack">
-    <p class="kicker">{T('Progetti su misura · esempi', 'Custom projects · examples')}</p>
-    <h2 class="h2">{T('Tre esempi di soluzioni <em>su misura</em>.', 'Three examples of <em>custom</em> solutions.')}</h2>
+    <p class="kicker">{T('Progetti su misura', 'Custom projects')}</p>
+    <h2 class="h2">{T('Che forma può avere un progetto su <em>misura</em>.', 'What a custom project can look <em>like</em>.')}</h2>
+    <p class="lead">{T('Tre problemi che si incontrano in molte aziende, e un modo per risolverli.', 'Three problems many companies share, and one way to solve each.')}</p>
     <ul class="grid g3">{ccards}</ul>
   </div>
 </section>
@@ -618,7 +625,7 @@ def page_enterprise():
 </section>
 '''
     ld = {"@context": "https://schema.org", "@graph": webpage('enterprise', title, desc)}
-    return head('enterprise', title, desc, ld) + header('enterprise') + '<main id="main" tabindex="-1">\n' + body + close(T('Hai un problema da <em>risolvere</em>?', 'Got a problem to <em>solve</em>?'), T('Raccontaci la tua esigenza. Valutiamo insieme se una delle nostre soluzioni può rispondere al tuo bisogno oppure se serve un progetto su misura.', 'Tell us what you need. We assess together whether one of our solutions fits or a custom project is needed.'), T('Cutting Knots Enterprise – nuovo progetto', 'Cutting Knots Enterprise – new project'), T('Raccontaci la tua esigenza', 'Tell us what you need')) + '</main>\n' + footer()
+    return head('enterprise', title, desc, ld) + header('enterprise') + '<main id="main" tabindex="-1">\n' + body + close(T('Avete un problema da <em>risolvere</em>?', 'Got a problem to <em>solve</em>?'), T('Raccontateci di cosa avete bisogno: valutiamo insieme se basta uno dei nostri prodotti o se serve un progetto su misura. Rispondiamo entro due giorni lavorativi.', 'Tell us what you need: together we work out whether one of our products is enough or a custom project is needed. We reply within two working days.'), T('Cutting Knots Enterprise – nuovo progetto', 'Cutting Knots Enterprise – new project'), T("Raccontateci l'esigenza", 'Tell us what you need')) + '</main>\n' + footer()
 
 def small_faq():
     return [(T('Quanto costa?', 'How much does it cost?'), T('Dipende da cosa vi serve. Dopo una prima chiacchierata vi mandiamo un preventivo chiaro: cosa facciamo, in quanto tempo e a che prezzo, prima di cominciare.',
@@ -656,7 +663,7 @@ def page_small():
               (T('Realizziamo', 'We build it'), T('Con lo stesso metodo di Enterprise, in proporzione al progetto.', 'With the same method as Enterprise, sized to the project.')),
               (T('Siete autonomi', "You're independent"), T('Vi lasciamo in grado di aggiornare contenuti e dati da soli.', 'We leave you able to update content and data yourselves.'))]
     subj = 'Cutting Knots Essentials – ' + T('richiesta di preventivo', 'quote request')
-    body = band('Cutting Knots Essentials', T('Soluzioni <em>mirate</em> per piccole imprese.', '<em>Focused</em> solutions for small businesses.'),
+    body = band('Cutting Knots Essentials', T('Il sito e gli strumenti giusti, anche per le <em>piccole</em> imprese.', 'The right website and tools, for <em>small</em> businesses too.'),
                 T('Siti web, e-commerce e piccoli gestionali su misura, con tempi e investimenti contenuti: per togliere il nodo che vi fa perdere più tempo.',
                   'Websites, online shops and small custom management tools, with limited time and investment: to remove the knot that costs you the most time.'),
                 f'<a class="btn btn-white" href="{u("contatti")}?s=essentials" data-ev="cta_essentials">{T("Chiedi un preventivo", "Ask for a quote")}</a><a class="btn btn-ghost" href="#per-chi">{T("Per chi è", "Who it is for")}</a>', 'small')
@@ -717,8 +724,8 @@ def page_lavori():
                + '<span class="wk-sep" aria-hidden="true"></span>'
                + ''.join(btn('svc:' + sk, service_name(SERVICE_OF[sk]), n) for sk, n in svc_counts))
     body = band(T('Lavori', 'Our work'), T('Cosa abbiamo <em>costruito</em>.', 'What we have <em>built</em>.'),
-                T('I nostri prodotti e i progetti realizzati dalle persone del team. Ogni card mostra il lavoro in azione: aprila per tutti i dettagli.',
-                  'Our products and the projects delivered by people on our team. Each card shows the work in action: open it for the details.'), cls='small')
+                T('I nostri prodotti e i progetti che le persone del team hanno realizzato, raccontati per quello che sono: il problema, cosa è stato fatto, il risultato. Aprite una card per la storia completa.',
+                  'Our products and the projects people on our team have delivered, told as they are: the problem, what was done, the result. Open a card for the full story.'), cls='small')
     body += f'''<section class="sec">
   <div class="wrap stack">
     <div class="wk-filters" role="group" aria-label="{T('Filtra i lavori', 'Filter the work')}" hidden>{filters}</div>
@@ -834,43 +841,56 @@ SKILL_ICONS = ['<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
 
 def page_chi():
     title = T('Chi siamo · Cutting Knots', 'About · Cutting Knots')
-    desc = T("Cutting Knots è il reparto tecnologico esterno delle aziende: AI, software e formazione, dall'idea alla soluzione, con un unico team.",
-             'Cutting Knots is the external technology department for companies: AI, software and training, from idea to solution, with one team.')
-    facts = [(T('Cosa facciamo', 'What we do'), T('AI e automazione, software e integrazione, competenze e formazione', 'AI and automation, software and integration, skills and training')),
+    desc = T('Cutting Knots è un team di sviluppatori, AI engineer, solution architect e ricercatori: troviamo i nodi nei processi delle aziende e li sciogliamo con software, AI e formazione.',
+             'Cutting Knots is a team of developers, AI engineers, solution architects and researchers: we find the knots in company processes and untie them with software, AI and training.')
+    facts = [(T('Cosa facciamo', 'What we do'), T('Software su misura, intelligenza artificiale, integrazioni tra sistemi e formazione', 'Custom software, artificial intelligence, system integration and training')),
              (T('Dove ha lavorato il team', 'Where our team has worked'), T('Automotive, automazione industriale, industria 4.0 e 5.0, sanità, eventi, ricerca, banca, finanza, servizi B2B e B2C', 'Automotive, industrial automation, Industry 4.0 and 5.0, healthcare, events, research, banking, finance, B2B and B2C services')),
-             (T('Come', 'How'), T("Su un singolo progetto o al fianco dell'azienda nel tempo", 'On a single project or alongside the company over time'))]
+             (T('Come lavoriamo', 'How we work'), T('Su un singolo progetto, o al vostro fianco nel tempo', 'On a single project, or alongside you over time'))]
     skills = [(T('Sviluppo software e low-code', 'Software and low-code development'), T('Applicazioni web, piattaforme e sviluppo low-code con Mendix.', 'Web applications, platforms and low-code development with Mendix.')),
               (T('Intelligenza artificiale', 'Artificial intelligence'), T('Agenti AI, LLM e RAG, analisi documentale, OCR e computer vision.', 'AI agents, LLMs and RAG, document analysis, OCR and computer vision.')),
               (T('Integrazione di sistemi', 'Systems integration'), T('Integrazione di ERP, PLM e sistemi aziendali, anche via API.', 'Integrating ERP, PLM and business systems, including via APIs.')),
-              (T('Formazione', 'Training'), T("Percorsi AI Academy per usare l'AI nel lavoro di ogni giorno.", 'AI Academy paths to use AI in daily work.'))]
-    origins = [(T('Specialisti', 'Specialists'), T('Senior developer, AI engineer, solution architect e ricercatori con competenze complementari.', 'Senior developers, AI engineers, solution architects and researchers with complementary skills.')),
-               (T('Competenze', 'Skills'), T('Software, AI, integrazione e formazione in un unico team.', 'Software, AI, integration and training in one team.')),
-               (T('Esperienza', 'Experience'), T('Esperienze maturate su progetti concreti in diversi settori.', 'Experience built on real projects across many sectors.')),
-               (T('Coordinamento', 'Coordination'), T("Un referente unico, dall'idea alla soluzione.", 'One point of contact, from idea to solution.'))]
-    body = band(T('Chi siamo', 'About'), T('Il tuo reparto tecnologico <em>esterno</em>.', 'Your external technology <em>department</em>.'),
-                T("AI, software e formazione per migliorare i processi di ogni reparto. Dall'idea alla soluzione.", 'AI, software and training to improve the processes of every department. From idea to solution.'), cls='small')
-    body += f'''<section class="sec">
+              (T('Formazione', 'Training'), T("Percorsi pratici per usare l'AI nel lavoro di ogni giorno.", 'Hands-on paths to use AI in everyday work.'))]
+    team = [(T('Profili che si completano', 'Profiles that fit together'), T('Senior developer, AI engineer, solution architect e ricercatori: chi progetta, chi sviluppa e chi studia le soluzioni lavora nello stesso team.', 'Senior developers, AI engineers, solution architects and researchers: the people who design, build and research solutions work in the same team.')),
+            (T('Esperienza sul campo', 'Field experience'), T('Progetti concreti in settori molto diversi, dalla fabbrica al pronto soccorso, dalla ricerca alla banca.', 'Real projects in very different sectors, from the factory floor to the emergency room, from research to banking.')),
+            (T('Un unico interlocutore', 'One point of contact'), T("Chi vi segue resta lo stesso dall'idea alla soluzione: niente passaggi di mano tra fornitori.", 'The person following you stays the same from idea to solution: no hand-offs between suppliers.'))]
+    values = [(T('Prima il problema', 'The problem comes first'), T('Partiamo da cosa non funziona, non dalla tecnologia. Se esiste già una soluzione adatta, ve lo diciamo prima di sviluppare.', 'We start from what is not working, not from the technology. If a suitable solution already exists, we tell you before building anything.')),
+              (T('Dire le cose come stanno', 'Saying how things are'), T('Per ogni prodotto dichiariamo lo stato reale, e ogni risultato lo riportiamo con il suo contesto.', 'For every product we state its real status, and every result comes with its context.')),
+              (T('Lasciare autonomia', 'Leaving you independent'), T('Formiamo le persone e consegniamo strumenti che sapete gestire, invece di creare dipendenza.', 'We train people and hand over tools you can run yourselves, instead of creating dependence.')),
+              (T('Misurare', 'Measuring'), T("Gli obiettivi si concordano all'inizio, e si misurano.", 'Goals are agreed at the start, and they are measured.'))]
+    body = band(T('Chi siamo', 'About'), T('Il vostro reparto tecnologico <em>esterno</em>.', 'Your external technology <em>department</em>.'),
+                T('Un team di sviluppatori, AI engineer, solution architect e ricercatori, al servizio delle aziende che vogliono lavorare meglio con la tecnologia, senza doversi costruire un reparto da zero.',
+                  'A team of developers, AI engineers, solution architects and researchers, working for companies that want to work better with technology without building a department from scratch.'), cls='small')
+    body += f"""<section class="sec">
   <div class="wrap stack">
-    <h2 class="h2">{T('Tagliamo nodi. Costruiamo <em>soluzioni</em>.', 'We cut knots. We build <em>solutions</em>.')}</h2>
-    <p class="lead">{T('Cutting Knots vuol dire «tagliare i nodi». Siamo il reparto tecnologico esterno delle aziende, con Cutting Knots Enterprise per progetti, software e AI, Cutting Knots AI Academy per la formazione e Cutting Knots Essentials per le piccole imprese.', 'Cutting Knots is the external technology department for companies, with Cutting Knots Enterprise for projects, software and AI, Cutting Knots AI Academy for training and Cutting Knots Essentials for small businesses.')}</p>
-    <p class="lead">{T("Ogni reparto ha processi da migliorare: un'attività fatta a mano da anni, due sistemi che non si parlano, dati sparsi in troppi posti. Partiamo dal problema, non dalla tecnologia, e prima di sviluppare valutiamo se esiste già una soluzione adatta.", "Every department has processes to improve: a task done by hand for years, two systems that don't talk, data spread across too many places. We start from the problem, not the technology, and before building we check whether a suitable solution already exists.")}</p>
+    <p class="kicker">{T('Perché «Cutting Knots»', 'Why “Cutting Knots”')}</p>
+    <h2 class="h2">{T('Il nome dice cosa <em>facciamo</em>.', 'The name says what we <em>do</em>.')}</h2>
+    <p class="lead">{T("In ogni azienda ci sono dei nodi: un'attività fatta a mano da anni, due sistemi che non si parlano, dati sparsi in troppi posti. Il lavoro va avanti lo stesso, ma più lento e con più errori. Noi li cerchiamo e li tagliamo: con il software, con l'intelligenza artificiale e insegnando alle persone a usarla.",
+                       "Every company has its knots: a task done by hand for years, two systems that don't talk, data scattered across too many places. Work still gets done, but more slowly and with more mistakes. We find those knots and cut them: with software, with artificial intelligence, and by teaching people to use it.")}</p>
+    <p class="lead">{T('Lo facciamo con tre divisioni:', 'We do it through three divisions:')} <a href="{u('enterprise')}">Cutting Knots Enterprise</a> {T('progetta e realizza', 'designs and builds')}, <a href="{u('academy')}">Cutting Knots AI Academy</a> {T('forma', 'trains')}, <a href="{u('small')}">Cutting Knots Essentials</a> {T('segue le piccole imprese.', 'looks after small businesses.')}</p>
     <ul class="grid g3" style="margin-top:12px">{''.join(f'<li class="card"><p class="kicker">{a}</p><h3>{b}</h3></li>' for a, b in facts)}</ul>
   </div>
 </section>
 <section class="sec alt">
   <div class="wrap stack">
-    <p class="kicker">{T('Le nostre origini', 'Our origins')}</p>
-    <h2 class="h2">{T('Competenze diverse, un <em>unico team</em>.', 'Different skills, <em>one team</em>.')}</h2>
-    <ul class="pillars">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in origins)}</ul>
+    <p class="kicker">{T('Il team', 'The team')}</p>
+    <h2 class="h2">{T('Competenze diverse, un unico <em>team</em>.', 'Different skills, <em>one team</em>.')}</h2>
+    <ul class="pillars three">{''.join(f'<li><h3>{a}</h3><p>{b}</p></li>' for a, b in team)}</ul>
     <div class="skills-wrap">
       <div><h3 class="sub-k" style="margin-top:0">{T('Cosa sappiamo fare', 'What we can do')}</h3>
-        <p class="skills-lead">{T('Quattro competenze nello stesso team, per seguire un progetto dall\'idea alla soluzione.', 'Four skills in the same team, to follow a project from idea to solution.')}</p></div>
+        <p class="skills-lead">{T("Quattro competenze nello stesso team, per seguire un progetto dall'idea alla soluzione.", 'Four skills in the same team, to take a project from idea to solution.')}</p></div>
       <ul class="skills">{''.join(f'<li>{ico(i)}<div><h4>{a}</h4><p>{b}</p></div></li>' for i, (a, b) in zip(SKILL_ICONS, skills))}</ul>
     </div>
     {more(u('lavori'), T('Vedi i lavori del team', "See the team's work"))}
   </div>
 </section>
-''' + method_block('sec', T('Come lavoriamo', 'How we work'))
+<section class="sec">
+  <div class="wrap stack">
+    <p class="kicker">{T('Cosa ci guida', 'What guides us')}</p>
+    <h2 class="h2">{T('Quattro regole che non <em>cambiamo</em>.', "Four rules we don't <em>bend</em>.")}</h2>
+    <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in values)}</ul>
+  </div>
+</section>
+"""
     ld = {"@context": "https://schema.org", "@graph": webpage('chi', title, desc)}
     return head('chi', title, desc, ld) + header('chi') + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
 
@@ -907,35 +927,23 @@ def contact_form(options):
 
 def page_contatti():
     title = T('Contatti · Cutting Knots', 'Contact · Cutting Knots')
-    desc = T('Scrivete a info@cuttingknots.com per un progetto, un percorso di formazione AI o uno dei nostri prodotti. Rispondiamo entro due giorni lavorativi.',
-             'Write to info@cuttingknots.com about a project, an AI training path or one of our products. We reply within two working days.')
-    topics = [('Cutting Knots Enterprise', T('Cutting Knots Enterprise – nuovo progetto', 'Cutting Knots Enterprise – new project'), T('Un progetto su misura, una consulenza, R&D o una partnership continuativa', 'A custom project, consulting, R&D or an ongoing partnership')),
-              ('Cutting Knots AI Academy', T('AI Academy – percorso su misura', 'AI Academy – tailored path'), T('Un percorso di formazione AI per i tuoi team', 'An AI training path for your teams')),
-              ('Cutting Knots Essentials', 'Cutting Knots Essentials – ' + T('richiesta', 'enquiry'), T('Una soluzione mirata per una piccola impresa', 'A focused solution for a small business'))]
-    topics += [(p['name'], p['subj'], stages()[p['stage'] - 1][0]) for p in products()]
-    tl = ''.join(f'<li class="card" style="padding:18px 20px;gap:4px"><a class="more" style="min-height:0" href="{mailto(s)}">{n} {ARROW}</a><p style="font-size:14px">{d}</p></li>' for n, s, d in topics)
+    desc = T('Scriveteci per un progetto, un percorso di formazione AI, un sito per la vostra piccola impresa o uno dei nostri prodotti: info@cuttingknots.com. Rispondiamo entro due giorni lavorativi.',
+             'Write to us about a project, an AI training path, a website for your small business or one of our products: info@cuttingknots.com. We reply within two working days.')
     svc_opts = ([(k[4:], service_name(k)) for k in SERVICE_KEYS] + [('academy', T('Formazione AI (AI Academy)', 'AI training (AI Academy)')), ('essentials', T('Piccola impresa: sito web o gestionale (Essentials)', 'Small business: website or management tool (Essentials)'))]
                 + [(p['id'], p['name']) for p in products()] + [('altro', T('Altro', 'Other'))])
     what = [(T('Cosa fate', 'What you do'), T('Il settore, il reparto e quante persone sono coinvolte.', 'Your sector, the department and how many people are involved.')),
             (T("Dov'è il nodo", 'Where the knot is'), T('Il passaggio che richiede più tempo o crea più errori.', 'The step that takes the most time or causes the most errors.')),
             (T('Cosa vorreste', "What you'd like"), T('Come sarebbe la giornata se il problema non ci fosse più.', 'What the day would look like without the problem.'))]
-    body = band(T('Contatti', 'Contact'), T('Individuiamo insieme la prossima <em>opportunità</em>.', "Let's find your next <em>opportunity</em> together."),
-                T('Partiamo da una sfida reale della tua azienda. Rispondiamo entro due giorni lavorativi.', 'We start from a real challenge in your company. We reply within two working days.'), cls='small')
+    body = band(T('Contatti', 'Contact'), T('Partiamo dal vostro <em>nodo</em>.', "Let's start from your <em>knot</em>."),
+                T('Raccontateci cosa fate e dove il lavoro si inceppa. Una persona del team vi risponde entro due giorni lavorativi.', 'Tell us what you do and where the work gets stuck. Someone from the team replies within two working days.'), cls='small')
     body += contact_form(svc_opts)
-    body += f'''<section class="sec alt">
+    body += f'''<section class="sec">
   <div class="wrap stack">
-    <p class="kicker">{T("L'oggetto dell'email è già pronto", 'The email subject is ready')}</p>
-    <h2 class="h2">{T('Di cosa volete parlarci?', 'What would you like to talk about?')}</h2>
-    <ul class="grid g3">{tl}</ul>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap stack">
-    <p class="kicker">{T('Il primo passo', 'The first step')}</p>
-    <h2 class="h2">{T('Tre righe bastano.', 'Three lines are enough.')}</h2>
+    <p class="kicker">{T('Cosa scriverci', 'What to tell us')}</p>
+    <h2 class="h2">{T('Tre righe <em>bastano</em>.', 'Three lines are <em>enough</em>.')}</h2>
     <ul class="grid g3">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in what)}</ul>
     <p class="kicker" style="margin-top:20px">{T('Cosa succede dopo', 'What happens next')}</p>
-    {timeline([(T('Ascoltiamo', 'We listen'), T('Le esigenze e le criticità.', 'To your needs and pain points.'), ''), (T('Individuiamo', 'We identify'), T('Una possibile opportunità tecnologica.', 'A possible technology opportunity.'), ''), (T('Valutiamo insieme', 'We assess together'), T('Il primo passo da compiere.', 'The first step to take.'), '')], 't3')}
+    {timeline([(T('Ne parliamo', 'We talk'), T('Capiamo il problema e come lavorate oggi.', 'We understand the problem and how you work today.'), ''), (T('Cerchiamo la strada', 'We look for the way'), T('Una possibile soluzione, anche se è già sul mercato.', "A possible solution, even if it's already on the market."), ''), (T('Decidiamo insieme', 'We decide together'), T('Il primo passo, con obiettivi chiari.', 'The first step, with clear goals.'), '')], 't3')}
     <p>{T('Ci trovate anche su', 'You can also find us on')} <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>.</p>
   </div>
 </section>
@@ -973,7 +981,8 @@ def service_data(key):
                                                                                                      'No. We work alongside the people and systems you already have.')
     if key == 'svc-software':
         return dict(
-            h1=T('Software costruito sui vostri <em>processi</em>.', 'Software built around your <em>processes</em>.'),
+            h1=T('Software costruito su come lavorate <em>davvero</em>.', 'Software built around the way you <em>actually</em> work.'),
+            ph=T('Quando gli strumenti non stanno al <em>passo</em>.', "When your tools can't keep <em>up</em>."),
             lead=T("Applicazioni web, piattaforme e strumenti interni progettati intorno a come lavora l'azienda, e collegati ai sistemi che usate già.",
                    'Web applications, platforms and internal tools designed around how your company works, and connected to the systems you already use.'),
             what=T("Sviluppiamo applicazioni, piattaforme e strumenti per i reparti, dall'analisi dei processi fino all'avviamento e all'evoluzione. Prima di sviluppare valutiamo se esiste già una soluzione adatta: il software su misura ha senso quando gli strumenti pronti costringono a cambiare il modo di lavorare, o non si collegano al resto.",
@@ -991,7 +1000,8 @@ def service_data(key):
             subj=T('Sviluppo software su misura – richiesta', 'Custom software development – enquiry'))
     if key == 'svc-ai':
         return dict(
-            h1=T("L'AI dove fa <em>risparmiare tempo</em>.", 'AI where it <em>saves time</em>.'),
+            h1=T("L'intelligenza artificiale, dove fa risparmiare <em>tempo</em>.", 'Artificial intelligence, where it saves <em>time</em>.'),
+            ph=T('Dove si perde <em>tempo</em> oggi.', 'Where time gets <em>lost</em> today.'),
             lead=T('Documenti letti in automatico, assistenti e agenti AI per i reparti, dati interrogabili in linguaggio comune. Partendo dal problema, non dalla tecnologia.',
                    'Documents read automatically, AI assistants and agents for each department, data you can query in plain language. Starting from the problem, not the technology.'),
             what=T("Individuiamo le attività ripetitive o lente e sviluppiamo applicazioni AI e automazioni per alleggerirle: lettura automatica di documenti, assistenti che rispondono su regole interne, agenti che svolgono passaggi al posto delle persone, telecamere che misurano la produzione. L'AI è uno strumento, non l'obiettivo.",
@@ -1011,7 +1021,8 @@ def service_data(key):
             subj=T('AI e automazione – richiesta', 'AI and automation – enquiry'))
     if key == 'svc-integrazione':
         return dict(
-            h1=T('Sistemi che finalmente si <em>parlano</em>.', 'Systems that finally <em>talk</em>.'),
+            h1=T('Fate lavorare insieme i vostri <em>sistemi</em>.', 'Make your business systems work <em>together</em>.'),
+            ph=T('I segnali che i sistemi non si <em>parlano</em>.', "Signs your systems aren't <em>talking</em>."),
             lead=T('Colleghiamo ERP, PLM, gestionali e applicazioni con flussi di dati automatici: niente più doppi inserimenti né dati disallineati.',
                    'We connect ERP, PLM, business systems and applications with automatic data flows: no more double entry or mismatched data.'),
             what=T("Quando i dati vivono in sistemi separati, qualcuno li riallinea a mano. Progettiamo collegamenti tra i sistemi, tramite API e scambi di dati automatici, e centralizziamo i dati perché ogni informazione si inserisca una volta sola e arrivi dove serve. Il team lo ha già fatto collegando SAP e Teamcenter in ambito automotive.",
@@ -1026,7 +1037,8 @@ def service_data(key):
                  keep, eur],
             subj=T('Integrazione di sistemi – richiesta', 'System integration – enquiry'))
     return dict(
-        h1=T('Decidere cosa fare, <em>prima</em> di farlo.', 'Decide what to do <em>before</em> doing it.'),
+        h1=T('Decidere cosa fare, <em>prima</em> di farlo.', 'Decide what to do <em>before</em> you do it.'),
+        ph=T('Quando serve uno sguardo <em>esterno</em>.', 'When you need an <em>outside</em> view.'),
         lead=T('Valutazione delle opportunità, studi di fattibilità, prototipi e supporto tecnico: per un singolo progetto o come partnership continuativa.',
                'Opportunity assessment, feasibility studies, prototypes and technical support: for a single project or as an ongoing partnership.'),
         what=T("Vi aiutiamo a capire dove la tecnologia porta valore e in che ordine intervenire. Si può partire da un pacchetto di consulenza con obiettivi e risultati definiti; nel tempo Cutting Knots può diventare un'estensione delle vostre capacità tecnologiche interne, con valutazione delle opportunità, studi di fattibilità, prototipi e supporto tecnico.",
@@ -1082,7 +1094,7 @@ def page_service(key):
 <section class="sec alt">
   <div class="wrap stack">
     <p class="kicker">{T('Problemi che risolve', 'Problems it solves')}</p>
-    <h2 class="h2">{T('Partiamo dal problema, non dalla <em>tecnologia</em>.', 'We start from the problem, not the <em>technology</em>.')}</h2>
+    <h2 class="h2">{d['ph']}</h2>
     <ul class="ptable">{rows}</ul>
   </div>
 </section>
@@ -1101,7 +1113,7 @@ def page_service(key):
         body += f'''<section class="sec{'' if d.get('depts') else ''}" id="esempi">
   <div class="wrap stack">
     <p class="kicker">{T('Esempi', 'Examples')}</p>
-    <h2 class="h2">{T('Lo abbiamo già <em>fatto</em>.', 'We have already <em>done</em> it.')}</h2>
+    <h2 class="h2">{T('Esempi dai nostri <em>lavori</em>.', 'Examples from our <em>work</em>.')}</h2>
     {work_cards(examples)}
     <p class="subj">{T('I prodotti sono di Cutting Knots; le esperienze del team sono progetti realizzati dalle persone del team in precedenti realtà lavorative.', 'Products belong to Cutting Knots; team experience entries are projects delivered by people on our team in previous roles.')}</p>
   </div>
@@ -1127,24 +1139,24 @@ def requestable():
 def page_software():
     title = T('Richiedi il software · Cutting Knots', 'Request the software · Cutting Knots')
     names = ', '.join(lt(w['title']) for w in requestable())
-    desc = T(f'Richiedi {names}: se hai una licenza ti mandiamo il programma, altrimenti organizziamo una prova. Rispondiamo entro due giorni lavorativi.',
+    desc = T(f'Richiedete {names}: con una licenza vi mandiamo il programma, altrimenti organizziamo una prova. Rispondiamo entro due giorni lavorativi.',
              f'Request {names}: with a licence we send you the program, otherwise we set up a trial. We reply within two working days.')
     opts = ''.join(f'<option value="{w["id"]}">{esc(lt(w["title"]))}</option>' for w in requestable())
-    steps = [(T('Compili il modulo', 'Fill in the form'), T('Si apre la tua email già scritta: la invii tu.', 'Your email opens already written: you send it.'), ''),
-             (T('Controlliamo', 'We check'), T('Con una licenza verifichiamo che sia attiva; senza, capiamo cosa ti serve.', 'With a licence we check it is active; without one, we find out what you need.'), ''),
-             (T('Ti rispondiamo', 'We reply'), T('Entro due giorni lavorativi, con il programma o con una proposta di prova.', 'Within two working days, with the program or a trial proposal.'), '')]
-    body = band(T('Software', 'Software'), T('Richiedi il <em>software</em>.', 'Request the <em>software</em>.'),
-                T('Non mettiamo i programmi in download libero: li mandiamo a chi ha una licenza, oppure organizziamo una prova se vuoi capire se fa per te.',
+    steps = [(T('Compilate il modulo', 'Fill in the form'), T('Si apre la vostra email già scritta: la inviate voi.', 'Your email opens already written: you send it.'), ''),
+             (T('Controlliamo', 'We check'), T('Con una licenza verifichiamo che sia attiva; senza, capiamo cosa vi serve.', 'With a licence we check it is active; without one, we find out what you need.'), ''),
+             (T('Vi rispondiamo', 'We reply'), T('Entro due giorni lavorativi, con il programma o con una proposta di prova.', 'Within two working days, with the program or a trial proposal.'), '')]
+    body = band(T('Software', 'Software'), T('Richiedete il <em>software</em>.', 'Request the <em>software</em>.'),
+                T('Non mettiamo i programmi in download libero: li mandiamo a chi ha una licenza, oppure organizziamo una prova se volete capire se fa per voi.',
                   "We don't offer our programs as open downloads: we send them to licence holders, or set up a trial if you want to see whether it fits."), cls='small')
     body += f'''<section class="sec">
   <div class="wrap sw">
     <form class="sw-form" id="sw-form" novalidate data-email="{EMAIL}">
       <div class="sw-f"><label for="sw-p">{T('Prodotto', 'Product')}</label><select id="sw-p" name="product" required>{opts}</select></div>
-      <fieldset class="sw-f"><legend>{T('Cosa ti serve', 'What you need')}</legend>
+      <fieldset class="sw-f"><legend>{T('Cosa vi serve', 'What you need')}</legend>
         <label class="sw-r"><input type="radio" name="mode" value="licence" checked> {T('Ho già una licenza', 'I already have a licence')}</label>
         <label class="sw-r"><input type="radio" name="mode" value="trial"> {T('Vorrei provarlo o saperne di più', "I'd like to try it or know more")}</label></fieldset>
       <div class="sw-f" id="sw-key-f"><label for="sw-key">{T('Codice di licenza', 'Licence key')}</label><input id="sw-key" name="key" autocomplete="off" spellcheck="false" required>
-        <small>{T("Lo trovi nell'email con cui ti abbiamo mandato la licenza.", 'You will find it in the email we sent with the licence.')}</small></div>
+        <small>{T("Lo trovate nell'email con cui vi abbiamo mandato la licenza.", 'You will find it in the email we sent with the licence.')}</small></div>
       <div class="sw-row"><div class="sw-f"><label for="sw-n">{T('Nome e cognome', 'Full name')}</label><input id="sw-n" name="name" autocomplete="name" required></div>
         <div class="sw-f"><label for="sw-c">{T('Azienda', 'Company')}</label><input id="sw-c" name="company" autocomplete="organization" required></div></div>
       <div class="sw-f"><label for="sw-m">{T('Note', 'Notes')} <small>({T('facoltative', 'optional')})</small></label><textarea id="sw-m" name="notes" rows="4" placeholder="{T('Per esempio: quante postazioni, che file usate, quando vi serve.', 'For example: how many seats, which files you use, when you need it.')}"></textarea></div>
@@ -1152,12 +1164,12 @@ def page_software():
       <p class="sw-err" id="sw-err" role="alert" hidden></p>
       <div class="acts"><button class="btn btn-ink" type="submit">{T('Prepara la richiesta', 'Prepare the request')} {ARROW}</button></div>
       <p class="sw-done" id="sw-done" role="status" hidden></p>
-      <noscript><p>{T('Scrivici a', 'Write to')} <a href="mailto:{EMAIL}">{EMAIL}</a> {T("con prodotto, codice di licenza (se ce l'hai), nome e azienda.", 'with the product, your licence key (if you have one), name and company.')}</p></noscript>
+      <noscript><p>{T('Scriveteci a', 'Write to')} <a href="mailto:{EMAIL}">{EMAIL}</a> {T("con prodotto, codice di licenza (se lo avete), nome e azienda.", 'with the product, your licence key (if you have one), name and company.')}</p></noscript>
     </form>
     <div class="stack" style="gap:16px">
       <p class="kicker">{T('Come funziona', 'How it works')}</p>
       <ol class="sw-steps">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b, _ in steps)}</ol>
-      <p class="subj">{T('Non salviamo nulla sul sito: la richiesta parte dalla tua email e arriva a', 'Nothing is stored on the site: the request leaves from your email and reaches')} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+      <p class="subj">{T('Non salviamo nulla sul sito: la richiesta parte dalla vostra email e arriva a', 'Nothing is stored on the site: the request leaves from your email and reaches')} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
     </div>
   </div>
 </section>
@@ -1226,25 +1238,26 @@ def depts_block(cls='sec'):
     cards = ''.join(f'<li class="dept"><h3>{a}</h3><ul class="ticks"><li>{b}</li><li>{c}</li></ul></li>' for a, b, c in D)
     return f'''<section class="{cls}" id="reparti">
   <div class="wrap stack">
-    <p class="kicker">{T('Dove interveniamo', 'Where we step in')}</p>
-    <h2 class="h2">{T('Ogni reparto ha processi da <em>migliorare</em>.', 'Every department has processes to <em>improve</em>.')}</h2>
-    <p class="lead">{T('Esempi di ciò che possiamo costruire su misura: soluzioni da progettare insieme, non prodotti a catalogo.', "Examples of what we can build for you: solutions designed together, not catalogue products.")}</p>
+    <p class="kicker">{T('I nodi', 'The knots')}</p>
+    <h2 class="h2">{T('Ogni azienda ha i suoi <em>nodi</em>.', 'Every company has its <em>knots</em>.')}</h2>
+    <p class="lead">{T("Un'attività fatta a mano da anni. Due sistemi che non si parlano. Informazioni che esistono, ma che nessuno trova quando servono. È lì che il lavoro rallenta, ed è lì che interveniamo. Qualche esempio, reparto per reparto: soluzioni da progettare con voi, non prodotti a catalogo.",
+                       "A task done by hand for years. Two systems that don't talk to each other. Information that exists but that nobody can find when it's needed. That's where work slows down, and that's where we step in. A few examples, department by department: solutions designed with you, not catalogue products.")}</p>
     <ul class="depts">{cards}</ul>
   </div>
 </section>
 '''
 
 def cases_block(cls='sec'):
-    C = [('sap-teamcenter', 'Automotive', T('10 giorni/uomo', '10 person-days'), T('al mese risparmiati', 'saved every month'), T('SAP e Teamcenter collegati, con scambio di dati automatico, nella gestione dei test e dei componenti per lo sviluppo dei veicoli.', 'SAP and Teamcenter connected with automatic data exchange, in managing tests and components for vehicle development.'), 'ERP · PLM'),
-         ('archivi', T('Archivi documentali', 'Document archives'), T('~75.000 documenti', '~75,000 documents'), T('in una settimana', 'in one week'), T('Gestiti e analizzati con OCR, agenti AI e ricerca web, contro circa 7 anni di lavoro manuale di una persona.', 'Handled and analysed with OCR, AI agents and web search, against about 7 years of manual work for one person.'), T('AI sui documenti', 'AI on documents')),
-         ('sql', T('Ricerca e sviluppo', 'Research and development'), T('Anche un junior', 'Even a junior'), T('lavora in autonomia', 'works independently'), T('Domande in linguaggio comune al database, risposte chiare: prima serviva un senior, ora le risposte sono molto più rapide.', 'Plain-language questions to the database, clear answers: it used to need a senior, now answers are much faster.'), T('AI sui dati', 'AI on data'))]
-    cards = ''.join(f'''<li class="case"><p class="tag">{s}</p><p class="big">{a}</p><p class="bigsub">{b}</p><p>{d}</p><p class="case-k">{k}</p><a class="more" href="{u('lavori')}/{id}">{T('Il caso', 'The case')} {ARROW}</a></li>''' for id, s, a, b, d, k in C)
+    C = [('sap-teamcenter', 'Automotive', T('10 giorni/uomo', '10 person-days'), T('risparmiati ogni mese', 'saved every month'), T('Ufficio tecnico e gestionale lavoravano su due sistemi, riallineati a mano. Ora SAP e Teamcenter si scambiano i dati da soli.', 'Engineering and management worked in two systems, realigned by hand. Now SAP and Teamcenter exchange data on their own.'), T('Integrazione ERP · PLM', 'ERP · PLM integration')),
+         ('archivi', T('Archivi documentali', 'Document archives'), T('~75.000 documenti', '~75,000 documents'), T('completati in una settimana', 'completed in one week'), T('Documenti storici incompleti, circa 10 minuti di lavoro ciascuno. Un sistema AI li ha letti e completati: a mano sarebbero serviti circa 7 anni.', 'Incomplete historical documents, about 10 minutes of work each. An AI system read and completed them: by hand it would have taken about 7 years.'), T('AI sui documenti', 'AI on documents')),
+         ('sql', T('Ricerca e sviluppo', 'Research and development'), T('Anche un junior', 'Even a junior'), T('lavora in autonomia', 'works independently'), T("Per avere un dato serviva qualcuno che sapesse scrivere SQL. Ora basta fare una domanda in italiano all'assistente.", 'Getting a figure used to need someone who could write SQL. Now you just ask the assistant a question in plain language.'), T('AI sui dati', 'AI on data'))]
+    cards = ''.join(f'''<li class="case"><p class="tag">{s}</p><p class="big">{a}</p><p class="bigsub">{b}</p><p>{d}</p><p class="case-k">{k}</p><a class="more" href="{u('lavori')}/{id}">{T('Leggi la storia', 'Read the story')} {ARROW}</a></li>''' for id, s, a, b, d, k in C)
     return f'''<section class="{cls}" id="casi">
   <div class="wrap stack">
-    <p class="kicker">{T('Casi applicativi · esperienze del team', 'Use cases · team experience')}</p>
-    <h2 class="h2">{T('Competenze già applicate in contesti <em>complessi</em>.', 'Skills already applied in <em>complex</em> settings.')}</h2>
+    <p class="kicker">{T('Esperienza · progetti del team', 'Experience · team projects')}</p>
+    <h2 class="h2">{T("Nodi che abbiamo già <em>sciolto</em>.", "Knots we've already <em>untied</em>.")}</h2>
     <ul class="cases">{cards}</ul>
-    <p class="subj">{T('Progetti realizzati dal team in precedenti realtà lavorative. Altre esperienze: sanità e software medicale, eventi, automazione, test automatici, web app, AI multimodale.', 'Projects delivered by the team in previous roles. Other experience: healthcare and medical software, events, automation, automated testing, web apps, multimodal AI.')}</p>
+    <p class="subj">{T('Progetti realizzati dalle persone del team in precedenti realtà lavorative, non per clienti di Cutting Knots. Il team ha lavorato anche su sanità e software medicale, eventi, automazione, test automatici, web app e AI multimodale.', 'Projects delivered by people on our team in previous roles, not for Cutting Knots clients. The team has also worked on healthcare and medical software, events, automation, automated testing, web apps and multimodal AI.')}</p>
   </div>
 </section>
 '''
@@ -1257,14 +1270,14 @@ def collab_block(cls='sec', training=True):
     return f'''<section class="{cls}" id="collaborazione">
   <div class="wrap stack">
     <p class="kicker">{T('Come collaboriamo', 'How we work together')}</p>
-    <h2 class="h2">{T('Si parte da un progetto. Poi si <em>cresce insieme</em>.', 'It starts with a project. Then we <em>grow together</em>.')}</h2>
+    <h2 class="h2">{T('Si comincia da un problema. Se funziona, si <em>cresce</em>.', 'We start with one problem. If it works, we <em>grow</em>.')}</h2>
     <div class="collab">
-      <div class="card"><p class="tag">{T('Punto di partenza', 'Starting point')}</p><h3>{T('Un primo progetto, su un problema concreto', 'A first project, on a concrete problem')}</h3>
+      <div class="card"><p class="tag">{T('Punto di partenza', 'Starting point')}</p><h3>{T('Un primo progetto, su un problema concreto', 'A first project, on a real problem')}</h3>
         <p>{T('Obiettivi, perimetro e risultati si concordano prima di iniziare.', 'Goals, scope and results are agreed before we start.')}</p>
         <ul class="starts">{''.join(f'<li><b>{a}</b> · {b}</li>' for a, b in start)}</ul></div>
       <div class="collab-arrow" aria-hidden="true">{ARROW}</div>
       <div class="card hl"><p class="tag">{T("L'evoluzione naturale", 'The natural next step')}</p><h3>{T('Partnership continuativa di tecnologia, ricerca e sviluppo', 'Ongoing technology, research and development partnership')}</h3>
-        <p>{T("Cutting Knots diventa un'estensione delle capacità tecnologiche interne: valutazione delle opportunità, studi di fattibilità, prototipi, supporto tecnico.", "Cutting Knots becomes an extension of your in-house technology capacity: assessing opportunities, feasibility studies, prototypes, technical support.")}</p>
+        <p>{T("Quando il primo progetto funziona, possiamo diventare il vostro reparto tecnologico esterno: valutiamo le opportunità, facciamo studi di fattibilità e prototipi, diamo supporto tecnico.", "When the first project works, we can become your external technology department: we assess opportunities, run feasibility studies and prototypes, and give technical support.")}</p>
         <p>{T('Perimetro, attività e risorse si concordano con ciascun cliente.', 'Scope, activities and resources are agreed with each client.')}</p></div>
     </div>
   </div>
@@ -1280,7 +1293,7 @@ def academy_paths():
              T("Meno tempo sul lavoro ripetitivo, con istruzioni per l'AI pronte da riusare.", 'Less time on repetitive work, with reusable AI instructions.'), False),
             ('03', 'AI Development', T('Sviluppare e integrare soluzioni AI.', 'Build and integrate AI solutions.'), T('IT, sviluppatori, specialisti tecnici e team di trasformazione digitale.', 'IT, developers, technical specialists and digital transformation teams.'),
              [T('Modelli linguistici (LLM), API e agenti AI', 'Language models (LLMs), APIs and AI agents'), T('Assistenti che rispondono dai documenti aziendali (RAG)', 'Assistants that answer from company documents (RAG)'), T('Integrazione nei sistemi, test e messa in funzione', 'Integration into systems, testing and go-live')],
-             T('Le prime soluzioni AI sviluppate dal tuo team tecnico.', 'The first AI solutions built by your own technical team.'), False),
+             T('Le prime soluzioni AI sviluppate dal vostro team tecnico.', 'The first AI solutions built by your own technical team.'), False),
             ('04', 'AI Department Development', T('Formazione e consulenza per costruire un team AI interno.', 'Training and consulting to build an in-house AI team.'), T('Direzione, IT e innovation manager, team tecnici selezionati.', 'Leadership, IT and innovation managers, selected technical teams.'),
              [T('Competenze: valutazione, selezione e formazione delle persone', 'Skills: assessing, selecting and training people'), T('Strategia: visione AI e priorità dei progetti', 'Strategy: AI vision and project priorities'), T('Architettura: impostazione tecnica delle soluzioni', 'Architecture: technical set-up of the solutions'), T('Sviluppo: accompagnamento nelle prime applicazioni', 'Development: support on the first applications'), T('Gestione: metodi, regole di utilizzo e supporto continuo', 'Management: methods, usage rules and ongoing support')],
              T('Un team AI interno, con persone, metodo e strumenti.', 'An in-house AI team, with people, method and tools.'), True)]
@@ -1295,9 +1308,9 @@ def path_cards(compact=False):
     return f'<ul class="paths">{out}</ul>'
 
 def page_academy():
-    title = T('Cutting Knots AI Academy · Formazione AI su misura', 'Cutting Knots AI Academy · Tailored AI training')
-    desc = T("Percorsi pratici per usare l'intelligenza artificiale nel lavoro quotidiano: AI Awareness, AI Productivity, AI Development e AI Department Development.",
-             'Hands-on paths to use artificial intelligence in daily work: AI Awareness, AI Productivity, AI Development and AI Department Development.')
+    title = T('Cutting Knots AI Academy · Formazione AI per aziende', 'Cutting Knots AI Academy · AI training for companies')
+    desc = T("Formazione sull'intelligenza artificiale per aziende, costruita sul lavoro reale dei vostri team: quattro percorsi, dall'uso quotidiano dell'AI fino a un team AI interno.",
+             "Artificial intelligence training for companies, built on your teams' real work: four paths, from everyday use of AI to an in-house AI team.")
     why = [(T('Le tecnologie avanzano rapidamente', 'Technology moves fast'), T('AI, automazione e software aprono nuove opportunità a imprese di ogni settore e dimensione.', 'AI, automation and software open new opportunities for companies of every sector and size.')),
            (T('Le organizzazioni si adattano più lentamente', 'Organisations adapt more slowly'), T('Capire quali tecnologie contano e come inserirle nei processi richiede competenze specifiche.', 'Understanding which technologies matter and how to fit them into processes takes specific skills.')),
            (T('Il divario si colma con le persone', 'People close the gap'), T('Non basta acquistare strumenti: servono persone capaci di valutarli, usarli e integrarli.', "Buying tools isn't enough: you need people able to assess, use and integrate them."))]
@@ -1312,24 +1325,25 @@ def page_academy():
             (T('Applicare', 'Apply'), T('Trasformiamo gli esercizi in modalità operative riutilizzabili.', 'We turn the exercises into reusable ways of working.'), T("Istruzioni per l'AI e procedure pronte per il lavoro quotidiano.", 'AI instructions and procedures ready for daily work.')),
             (T('Consolidare', 'Consolidate'), T('Verifichiamo quanto appreso e individuiamo gli sviluppi successivi.', 'We check what was learnt and identify the next steps.'), T("Una lista delle prossime attività da affrontare con l'AI.", 'A list of the next tasks to tackle with AI.'))]
     flow = [T('Formazione', 'Training'), T('Sperimentazione', 'Experimentation'), T('Studio di fattibilità', 'Feasibility study'), T('Sviluppo', 'Development'), T('Affiancamento', 'Coaching')]
-    body = band('Cutting Knots AI Academy', T("Dalle competenze AI all'applicazione in <em>azienda</em>.", 'From AI skills to real use in the <em>company</em>.'),
-                T("Percorsi pratici per aiutare persone e organizzazioni a utilizzare l'intelligenza artificiale nel lavoro quotidiano.", 'Hands-on paths that help people and organisations use artificial intelligence in their daily work.'),
+    body = band('Cutting Knots AI Academy', T("Avere l'AI è facile. Saperla usare è un'altra <em>cosa</em>.", 'Having AI is easy. Knowing how to use it is another <em>matter</em>.'),
+                T("Percorsi pratici che insegnano alle persone a usare l'intelligenza artificiale sul proprio lavoro: le offerte, le email, i report di ogni giorno. Non su esempi da manuale.",
+                  'Hands-on paths that teach people to use artificial intelligence on their own work: the quotes, emails and reports of every day. Not on textbook examples.'),
                 f'<a class="btn btn-white" href="{mailto(T("AI Academy – percorso su misura", "AI Academy – tailored path"))}">{T("Chiedi un percorso su misura", "Ask for a tailored path")}</a><a class="btn btn-ghost" href="#percorsi">{T("Vedi i percorsi", "See the paths")}</a>')
     body += f'''<section class="sec">
   <div class="wrap stack">
     <p class="kicker">{T('Perché ora', 'Why now')}</p>
-    <h2 class="h2">{T("Avere accesso all'AI non significa saperla <em>utilizzare</em>.", "Having access to AI doesn't mean knowing how to <em>use</em> it.")}</h2>
+    <h2 class="h2">{T('La tecnologia corre. Le aziende fanno più <em>fatica</em>.', 'Technology races ahead. Companies struggle to <em>keep up</em>.')}</h2>
     <div class="why">
       <ol class="pillars num three">{''.join(f'<li><span>{i:02d}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(why, 1))}</ol>
       <div class="card today"><p class="tag">{T('Cosa succede oggi', 'What happens today')}</p><ul class="ticks">{''.join(f'<li>{t}</li>' for t in today)}</ul>
-        <p><b>{T('Chi si muove prima avanza più velocemente dei concorrenti.', 'Those who move first get ahead of competitors faster.')}</b></p></div>
+        <p><b>{T('Chi impara a usarla prima, prende vantaggio.', 'Those who learn to use it first get ahead.')}</b></p></div>
     </div>
   </div>
 </section>
 <section class="sec alt">
   <div class="wrap stack">
     <p class="kicker">{T("Dove si ferma l'adozione", 'Where adoption stalls')}</p>
-    <h2 class="h2">{T("Tre ostacoli frenano l'AI in <em>azienda</em>.", 'Three obstacles hold AI back in the <em>company</em>.')}</h2>
+    <h2 class="h2">{T("Perché l'AI spesso resta un <em>esperimento</em>.", 'Why AI so often stays an <em>experiment</em>.')}</h2>
     <ul class="grid g3">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p><p class="conseq"><span>{T("Conseguenza", "Consequence")}</span>{c}</p></li>' for a, b, c in obst)}</ul>
     <p class="lead"><b style="color:var(--fg)">{T('La formazione funziona quando parte dalle attività reali delle persone.', "Training works when it starts from people's real work.")}</b></p>
   </div>
@@ -1337,7 +1351,8 @@ def page_academy():
 <section class="sec">
   <div class="wrap stack">
     <p class="kicker">{T('Il nostro metodo formativo', 'Our training method')}</p>
-    <h2 class="h2">{T('Formiamo partendo dai processi, non dagli <em>strumenti</em>.', 'We train from your processes, not from the <em>tools</em>.')}</h2>
+    <h2 class="h2">{T('Si impara sul proprio <em>lavoro</em>.', 'People learn on their own <em>work</em>.')}</h2>
+    <p class="lead">{T("Partiamo dai processi, non dagli strumenti: ogni fase lascia qualcosa che il team usa già dal giorno dopo.", 'We start from processes, not tools: every phase leaves something the team can use the very next day.')}</p>
     {timeline(meth).replace(T('Risultato', 'Result'), T('Esempio di risultato', 'Example result'))}
   </div>
 </section>
@@ -1354,10 +1369,10 @@ def page_academy():
 <section class="sec">
   <div class="wrap stack">
     <p class="kicker">{T('Su misura', 'Tailored')}</p>
-    <h2 class="h2">{T('Ogni percorso è costruito su <em>misura</em>.', 'Every path is <em>tailored</em>.')}</h2>
+    <h2 class="h2">{T('Contenuti, formato e durata: li decidiamo <em>insieme</em>.', 'Content, format and length: we decide them <em>together</em>.')}</h2>
     <div class="tailor">
-      <ul class="defs">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in [(T('Contenuti', 'Content'), T('Costruiti sulle attività reali dei tuoi reparti.', "Built on your departments' real work.")), (T('Formato', 'Format'), T('In presenza, online o in workshop pratico.', 'In person, online or as a hands-on workshop.')), (T('Durata e gruppo', 'Length and group'), T('Decisi insieme, in base agli obiettivi.', 'Decided together, based on the goals.'))])}
-        <li class="defs-note">{T('Si parte da un incontro: capiamo come lavorano i tuoi team e proponiamo il percorso.', 'It starts with a meeting: we learn how your teams work and propose the path.')}</li></ul>
+      <ul class="defs">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in [(T('Contenuti', 'Content'), T('Costruiti sulle attività reali dei vostri reparti.', "Built on your departments' real work.")), (T('Formato', 'Format'), T('In presenza, online o in workshop pratico.', 'In person, online or as a hands-on workshop.')), (T('Durata e gruppo', 'Length and group'), T('Decisi insieme, in base agli obiettivi.', 'Decided together, based on the goals.'))])}
+        <li class="defs-note">{T('Si parte da un incontro: capiamo come lavorano i vostri team e vi proponiamo il percorso.', 'It starts with a meeting: we learn how your teams work and propose the path.')}</li></ul>
       <div class="card example"><p class="tag">{T('Un esempio di percorso', 'An example path')}</p><h3>{T('Ufficio amministrativo e commerciale', 'Administration and sales office')}</h3>
         <dl>{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [(T("L'esigenza", 'The need'), T("Troppo tempo su offerte, solleciti e report. Ognuno usa l'AI a modo suo.", 'Too much time on quotes, reminders and reports. Everyone uses AI their own way.')), (T('Il percorso', 'The path'), T('AI Awareness per tutto l\'ufficio, poi AI Productivity sulle attività scelte insieme.', 'AI Awareness for the whole office, then AI Productivity on tasks chosen together.')), (T('In aula', 'In class'), T('Si lavora su offerte, email e report veri dell\'ufficio, non su esempi generici.', "Work on the office's real quotes, email and reports, not generic examples.")), (T('Cosa resta', 'What stays'), T("Istruzioni per l'AI pronte da riusare, regole sui dati e una lista delle prossime attività da affrontare.", 'Reusable AI instructions, data rules and a list of the next tasks to tackle.'))])}</dl></div>
     </div>
@@ -1366,14 +1381,14 @@ def page_academy():
 <section class="sec alt">
   <div class="wrap stack">
     <p class="kicker">{T('Dopo la formazione', 'After the training')}</p>
-    <h2 class="h2">{T('Le competenze crescono. Le opportunità diventano <em>progetti</em>.', 'Skills grow. Opportunities become <em>projects</em>.')}</h2>
+    <h2 class="h2">{T('Dopo il corso, le idee diventano <em>progetti</em>.', 'After the course, ideas become <em>projects</em>.')}</h2>
     <ol class="flow">{''.join(f'<li>{f}</li>' for f in flow)}</ol>
-    <p class="lead">{T("Si inizia dalla formazione. Dal percorso esce una lista di attività da affrontare con l'AI: le più complesse diventano progetti, e lì ti affianca", "It starts with training. The path produces a list of tasks to tackle with AI: the most complex become projects, and that's where")} <a href="{u('enterprise')}">Cutting Knots Enterprise</a>{T('.', ' steps in.')}</p>
+    <p class="lead">{T("Ogni percorso si chiude con una lista di attività da affrontare con l'AI. Molte il team le gestisce da solo; le più complesse possono diventare progetti, con", "Every path ends with a list of tasks to tackle with AI. Your team handles many on its own; the most complex can become projects, with")} <a href="{u('enterprise')}">Cutting Knots Enterprise</a>.</p>
   </div>
 </section>
 '''
     ld = {"@context": "https://schema.org", "@graph": webpage('academy', title, desc)}
-    return head('academy', title, desc, ld) + header('academy') + '<main id="main" tabindex="-1">\n' + body + close(T('Quali competenze AI servono oggi alla tua <em>azienda</em>?', 'Which AI skills does your <em>company</em> need today?'), T('Raccontaci come lavorano i tuoi team: costruiamo insieme un percorso su misura per contenuti, formato e durata.', 'Tell us how your teams work: together we build a path tailored in content, format and length.'), T('AI Academy – percorso su misura', 'AI Academy – tailored path'), T('Costruiamo il tuo percorso', "Let's build your path")) + '</main>\n' + footer()
+    return head('academy', title, desc, ld) + header('academy') + '<main id="main" tabindex="-1">\n' + body + close(T('Quali competenze AI servono oggi al vostro <em>team</em>?', 'Which AI skills does your <em>team</em> need today?'), T('Raccontateci come lavorano le vostre persone: costruiamo insieme un percorso su misura per contenuti, formato e durata.', 'Tell us how your people work: together we build a path tailored in content, format and length.'), T('AI Academy – percorso su misura', 'AI Academy – tailored path'), T('Costruiamo il vostro percorso', "Let's build your path")) + '</main>\n' + footer()
 
 PAGES = {'home': page_home, 'enterprise': page_enterprise, 'academy': page_academy, 'small': page_small,
          'lavori': page_lavori, 'software': page_software, 'chi': page_chi, 'contatti': page_contatti, 'privacy': page_privacy,

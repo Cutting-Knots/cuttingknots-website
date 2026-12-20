@@ -26,8 +26,8 @@
     ]
   },
   "summary": {
-    "it": "Bisognava abbinare termini in italiano a oltre 2 milioni di voci dello standard.",
-    "en": "Italian terms had to be matched to more than 2 million entries in the standard."
+    "it": "Anni di dati di pronto soccorso da portare in uno standard internazionale con oltre 2 milioni di voci.",
+    "en": "Years of emergency-room data to bring into an international standard with over 2 million entries."
   },
   "media": {
     "metric": {
@@ -44,8 +44,8 @@
   "sections": [
     {
       "title": {
-        "it": "Contesto",
-        "en": "Context"
+        "it": "Il contesto",
+        "en": "The context"
       },
       "text": {
         "it": "Le prestazioni di un pronto soccorso, registrate dal 2008 con codici interni, andavano convertite nello standard internazionale OMOP.",
@@ -54,8 +54,8 @@
     },
     {
       "title": {
-        "it": "Problema",
-        "en": "Problem"
+        "it": "La sfida",
+        "en": "The challenge"
       },
       "text": {
         "it": "Bisognava abbinare termini in italiano a oltre 2 milioni di voci dello standard.",
@@ -64,7 +64,7 @@
     },
     {
       "title": {
-        "it": "Intervento",
+        "it": "Cosa è stato fatto",
         "en": "What was done"
       },
       "text": {
@@ -74,8 +74,8 @@
     },
     {
       "title": {
-        "it": "Risultato",
-        "en": "Result"
+        "it": "Il risultato",
+        "en": "The result"
       },
       "text": {
         "it": "Nel test del progetto la voce corretta è tra le prime 5 proposte in circa il 97% dei casi; per i software tradizionali il materiale di progetto indica il 67%.",

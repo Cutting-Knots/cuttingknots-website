@@ -25,8 +25,8 @@
     ]
   },
   "summary": {
-    "it": "Programma, attività e materiali erano sparsi tra le aree, e ognuno doveva poter modificare solo la propria parte.",
-    "en": "Schedule, activities and materials were scattered across areas, and everyone had to edit only their own part."
+    "it": "Un evento con tante aree e ruoli diversi: un'app per tenere programma, attività e materiali in un posto solo.",
+    "en": "An event with many areas and roles: an app to keep schedule, tasks and materials in one place."
   },
   "media": {
     "metric": {
@@ -43,8 +43,8 @@
   "sections": [
     {
       "title": {
-        "it": "Contesto",
-        "en": "Context"
+        "it": "Il contesto",
+        "en": "The context"
       },
       "text": {
         "it": "Un evento con molte aree e ruoli diversi: amministratori, organizzatori, responsabili di area e persone che devono solo consultare.",
@@ -53,8 +53,8 @@
     },
     {
       "title": {
-        "it": "Problema",
-        "en": "Problem"
+        "it": "La sfida",
+        "en": "The challenge"
       },
       "text": {
         "it": "Programma, attività e materiali erano sparsi tra le aree, e ognuno doveva poter modificare solo la propria parte.",
@@ -63,7 +63,7 @@
     },
     {
       "title": {
-        "it": "Intervento",
+        "it": "Cosa è stato fatto",
         "en": "What was done"
       },
       "text": {
@@ -73,8 +73,8 @@
     },
     {
       "title": {
-        "it": "Risultato",
-        "en": "Result"
+        "it": "Il risultato",
+        "en": "The result"
       },
       "text": {
         "it": "Un'unica dashboard: ognuno vede quello che gli serve e modifica solo la propria area.",

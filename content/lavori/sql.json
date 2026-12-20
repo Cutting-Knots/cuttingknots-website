@@ -25,8 +25,8 @@
     ]
   },
   "summary": {
-    "it": "Per avere un dato dal database serviva un tecnico esperto, capace di scrivere codice SQL.",
-    "en": "Getting a figure out of the database needed an expert able to write SQL."
+    "it": "Per avere un dato serviva qualcuno che sapesse scrivere SQL. Ora basta una domanda in linguaggio comune.",
+    "en": "Getting a figure used to need someone who could write SQL. Now a plain-language question is enough."
   },
   "media": {
     "metric": {
@@ -43,8 +43,8 @@
   "sections": [
     {
       "title": {
-        "it": "Contesto",
-        "en": "Context"
+        "it": "Il contesto",
+        "en": "The context"
       },
       "text": {
         "it": "Un gruppo di ricerca e sviluppo che lavora ogni giorno su un database.",
@@ -53,8 +53,8 @@
     },
     {
       "title": {
-        "it": "Problema",
-        "en": "Problem"
+        "it": "La sfida",
+        "en": "The challenge"
       },
       "text": {
         "it": "Per avere un dato dal database serviva un tecnico esperto, capace di scrivere codice SQL.",
@@ -63,7 +63,7 @@
     },
     {
       "title": {
-        "it": "Intervento",
+        "it": "Cosa è stato fatto",
         "en": "What was done"
       },
       "text": {
@@ -83,8 +83,8 @@
     },
     {
       "title": {
-        "it": "Risultato",
-        "en": "Result"
+        "it": "Il risultato",
+        "en": "The result"
       },
       "text": {
         "it": "Prima serviva un senior: ora anche un junior lavora in autonomia, con risposte molto più rapide.",
