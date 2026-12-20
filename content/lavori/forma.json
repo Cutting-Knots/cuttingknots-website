@@ -126,5 +126,6 @@
       "it": "FORMA Simplifier – richiesta informazioni",
       "en": "FORMA Simplifier – information request"
     }
-  }
+  },
+  "request": true
 }

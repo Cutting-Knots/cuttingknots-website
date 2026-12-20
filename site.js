@@ -62,6 +62,28 @@
   /* old links such as /prodotti#forma arrive here as /lavori#forma: open that work's page */
   if(fl&&location.hash.length>1){var hc=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(hc&&hc.classList.contains('wk'))location.replace(hc.querySelector('a').href)}
 
+  /* software request: builds the email from the form; nothing is sent by the site */
+  var sw=document.getElementById('sw-form');
+  if(sw){var q=new URLSearchParams(location.search).get('p');if(q&&sw.product.querySelector('option[value="'+q+'"]'))sw.product.value=q;
+    var keyF=document.getElementById('sw-key-f');
+    function mode(){var lic=sw.querySelector('input[name=mode]:checked').value==='licence';keyF.hidden=!lic;sw.key.required=lic}
+    sw.addEventListener('change',function(e){if(e.target.name==='mode')mode()});mode();
+    sw.addEventListener('submit',function(e){e.preventDefault();
+      var err=document.getElementById('sw-err'),bad=null;
+      ['name','company','key'].forEach(function(n){var f=sw[n],ok=!f.required||f.value.trim();f.setAttribute('aria-invalid',String(!ok));if(!ok&&!bad)bad=f});
+      if(bad){err.textContent=EN?'Please fill in the highlighted fields.':'Compila i campi evidenziati.';err.hidden=false;bad.focus();return}
+      err.hidden=true;
+      var lic=sw.querySelector('input[name=mode]:checked').value==='licence',prod=sw.product.options[sw.product.selectedIndex].text;
+      var subj=(EN?'Software request: ':'Richiesta software: ')+prod+(lic?(EN?' (licence)':' (licenza)'):(EN?' (trial / info)':' (prova / informazioni)'));
+      var lines=[(EN?'Product: ':'Prodotto: ')+prod,(EN?'Request: ':'Richiesta: ')+(lic?(EN?'I already have a licence':'Ho già una licenza'):(EN?"I'd like to try it or know more":'Vorrei provarlo o saperne di più'))];
+      if(lic)lines.push((EN?'Licence key: ':'Codice di licenza: ')+sw.key.value.trim().toUpperCase());
+      lines.push((EN?'Name: ':'Nome: ')+sw.name.value.trim(),(EN?'Company: ':'Azienda: ')+sw.company.value.trim());
+      if(sw.notes.value.trim())lines.push('',(EN?'Notes: ':'Note: ')+sw.notes.value.trim());
+      var to=sw.getAttribute('data-email');
+      location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+      var d=document.getElementById('sw-done');d.hidden=false;
+      d.textContent=EN?'Your email app should open with the request ready: press Send. If nothing opens, write to '+to+'.':'Si dovrebbe aprire la tua email con la richiesta pronta: premi Invia. Se non si apre nulla, scrivi a '+to+'.'})}
+
   /* the home scene: everything is driven by scroll position */
   if(!document.querySelector('.scene'))return;
   var scene=document.querySelector('.scene'),sym=document.getElementById('sym'),cutp=document.getElementById('cutp'),bar=document.getElementById('bar');

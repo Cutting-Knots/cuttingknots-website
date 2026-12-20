@@ -20,6 +20,7 @@ Text fields hold both languages: `{"it": "…", "en": "…"}`. A plain string is
 | `category` | no | Short line above the name on the detail page |
 | `tags` | no | Topics, e.g. `{"it": ["Manifattura", "AI"], "en": ["Manufacturing", "AI"]}`. Topics used by two or more works become filters |
 | `status` | products | 1 in development, 2 prototype, 3 pilot, 4 in use |
+| `request` | no | `true` on a product customers can ask for: it appears on `/richiedi-software` and its page gets a "Richiedi il software" button |
 | `logo` | no | `{"light": "/img/x-colore.svg", "dark": "/img/x-negativo.svg"}` shown on the detail page |
 | `media` | yes | See below |
 | `sections` | no | List of `{"title": …, "text": …}`: the body of the detail page (e.g. A chi serve, Il problema, Cosa fa oggi) |

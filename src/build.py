@@ -25,6 +25,7 @@ URL = {
     'academy': ('/ai-academy', '/en/ai-academy'),
     'small': ('/essentials', '/en/essentials'),
     'lavori': ('/lavori', '/work'),
+    'software': ('/richiedi-software', '/request-software'),
     'chi': ('/chi-siamo', '/about'),
     'contatti': ('/contatti', '/contact'),
     'villaggio': ('/villaggio', '/village'),
@@ -261,7 +262,7 @@ def footer():
       <p>{T('Cutting Knots: il tuo reparto tecnologico esterno. AI, software e formazione per le aziende.', 'Cutting Knots: your external technology department. AI, software and training for companies.')}</p></div>
     <div class="f-cols">
       {col('Cutting Knots', [('Enterprise', u('enterprise'), ''), ('AI Academy', u('academy'), ''), ('Essentials', u('small'), '')])}
-      {col(T('Azienda', 'Company'), [(T('Lavori', 'Work'), u('lavori'), ''), (T('Chi siamo', 'About'), u('chi'), '')])}
+      {col(T('Azienda', 'Company'), [(T('Lavori', 'Work'), u('lavori'), ''), (T('Chi siamo', 'About'), u('chi'), ''), (T('Richiedi il software', 'Request the software'), u('software'), '')])}
       {col(T('Contatti', 'Contact'), [(EMAIL, 'mailto:' + EMAIL, ''), ('LinkedIn', LINKEDIN, ' rel="noopener"'), (T('Scrivici', 'Write to us'), u('contatti'), '')])}
     </div>
     <div class="f-bottom">
@@ -660,6 +661,8 @@ def page_work(w):
     acts = f'<a class="btn btn-ink" href="{mailto(subj)}">{esc(lt(cta.get("label")) or T("Chiedi informazioni", "Ask for information"))}</a>'
     if cta.get('url'):
         acts = f'<a class="btn btn-ink" href="{esc(cta["url"])}">{esc(lt(cta.get("label")))}</a>'
+    if w.get('request'):
+        acts = f'<a class="btn btn-ink" href="{u("software")}?p={w["id"]}">{T("Richiedi il software", "Request the software")} {ARROW}</a>' + acts.replace('btn-ink', 'btn-soft')
     side = [work_media(w, big=True)]
     if w.get('steps'):
         side.append('<ol class="iflow">' + ''.join(f'<li><b>{esc(lt(x["title"]))}</b><span>{esc(lt(x["text"]))}</span></li>' for x in w['steps']) + '</ol>')
@@ -800,6 +803,49 @@ def page_contatti():
 '''
     ld = {"@context": "https://schema.org", "@graph": webpage('contatti', title, desc)}
     return head('contatti', title, desc, ld) + header('contatti') + '<main id="main" tabindex="-1">\n' + body + '</main>\n' + footer()
+
+def requestable():
+    return [w for w in works('prodotto') if w.get('request')] or works('prodotto')
+
+def page_software():
+    title = T('Richiedi il software · Cutting Knots', 'Request the software · Cutting Knots')
+    names = ', '.join(lt(w['title']) for w in requestable())
+    desc = T(f'Richiedi {names}: se hai una licenza ti mandiamo il programma, altrimenti organizziamo una prova. Rispondiamo entro due giorni lavorativi.',
+             f'Request {names}: with a licence we send you the program, otherwise we set up a trial. We reply within two working days.')
+    opts = ''.join(f'<option value="{w["id"]}">{esc(lt(w["title"]))}</option>' for w in requestable())
+    steps = [(T('Compili il modulo', 'Fill in the form'), T('Si apre la tua email già scritta: la invii tu.', 'Your email opens already written: you send it.'), ''),
+             (T('Controlliamo', 'We check'), T('Con una licenza verifichiamo che sia attiva; senza, capiamo cosa ti serve.', 'With a licence we check it is active; without one, we find out what you need.'), ''),
+             (T('Ti rispondiamo', 'We reply'), T('Entro due giorni lavorativi, con il programma o con una proposta di prova.', 'Within two working days, with the program or a trial proposal.'), '')]
+    body = band(T('Software', 'Software'), T('Richiedi il <em>software</em>.', 'Request the <em>software</em>.'),
+                T('Non mettiamo i programmi in download libero: li mandiamo a chi ha una licenza, oppure organizziamo una prova se vuoi capire se fa per te.',
+                  "We don't offer our programs as open downloads: we send them to licence holders, or set up a trial if you want to see whether it fits."), cls='small')
+    body += f'''<section class="sec">
+  <div class="wrap sw">
+    <form class="sw-form" id="sw-form" novalidate data-email="{EMAIL}">
+      <div class="sw-f"><label for="sw-p">{T('Prodotto', 'Product')}</label><select id="sw-p" name="product" required>{opts}</select></div>
+      <fieldset class="sw-f"><legend>{T('Cosa ti serve', 'What you need')}</legend>
+        <label class="sw-r"><input type="radio" name="mode" value="licence" checked> {T('Ho già una licenza', 'I already have a licence')}</label>
+        <label class="sw-r"><input type="radio" name="mode" value="trial"> {T('Vorrei provarlo o saperne di più', "I'd like to try it or know more")}</label></fieldset>
+      <div class="sw-f" id="sw-key-f"><label for="sw-key">{T('Codice di licenza', 'Licence key')}</label><input id="sw-key" name="key" autocomplete="off" spellcheck="false" required>
+        <small>{T("Lo trovi nell'email con cui ti abbiamo mandato la licenza.", 'You will find it in the email we sent with the licence.')}</small></div>
+      <div class="sw-row"><div class="sw-f"><label for="sw-n">{T('Nome e cognome', 'Full name')}</label><input id="sw-n" name="name" autocomplete="name" required></div>
+        <div class="sw-f"><label for="sw-c">{T('Azienda', 'Company')}</label><input id="sw-c" name="company" autocomplete="organization" required></div></div>
+      <div class="sw-f"><label for="sw-m">{T('Note', 'Notes')} <small>({T('facoltative', 'optional')})</small></label><textarea id="sw-m" name="notes" rows="4" placeholder="{T('Per esempio: quante postazioni, che file usate, quando vi serve.', 'For example: how many seats, which files you use, when you need it.')}"></textarea></div>
+      <p class="sw-err" id="sw-err" role="alert" hidden></p>
+      <div class="acts"><button class="btn btn-ink" type="submit">{T('Prepara la richiesta', 'Prepare the request')} {ARROW}</button></div>
+      <p class="sw-done" id="sw-done" role="status" hidden></p>
+      <noscript><p>{T('Scrivici a', 'Write to')} <a href="mailto:{EMAIL}">{EMAIL}</a> {T("con prodotto, codice di licenza (se ce l'hai), nome e azienda.", 'with the product, your licence key (if you have one), name and company.')}</p></noscript>
+    </form>
+    <div class="stack" style="gap:16px">
+      <p class="kicker">{T('Come funziona', 'How it works')}</p>
+      <ol class="sw-steps">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b, _ in steps)}</ol>
+      <p class="subj">{T('Non salviamo nulla sul sito: la richiesta parte dalla tua email e arriva a', 'Nothing is stored on the site: the request leaves from your email and reaches')} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    </div>
+  </div>
+</section>
+'''
+    ld = {"@context": "https://schema.org", "@graph": webpage('software', title, desc)}
+    return head('software', title, desc, ld) + header('software') + '<main id="main" tabindex="-1">\n' + body + '</main>\n' + footer()
 
 def page_404():
     global L
@@ -983,7 +1029,7 @@ def page_academy():
     return head('academy', title, desc, ld) + header('academy') + '<main id="main" tabindex="-1">\n' + body + close(T('Quali competenze AI servono oggi alla tua <em>azienda</em>?', 'Which AI skills does your <em>company</em> need today?'), T('Raccontaci come lavorano i tuoi team: costruiamo insieme un percorso su misura per contenuti, formato e durata.', 'Tell us how your teams work: together we build a path tailored in content, format and length.'), T('AI Academy – percorso su misura', 'AI Academy – tailored path'), T('Costruiamo il tuo percorso', "Let's build your path")) + '</main>\n' + footer()
 
 PAGES = {'home': page_home, 'enterprise': page_enterprise, 'academy': page_academy, 'small': page_small,
-         'lavori': page_lavori, 'chi': page_chi, 'contatti': page_contatti}
+         'lavori': page_lavori, 'software': page_software, 'chi': page_chi, 'contatti': page_contatti}
 
 def out_file(path):
     if path == '/': return 'index.html'
