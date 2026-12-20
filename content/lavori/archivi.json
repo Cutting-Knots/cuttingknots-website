@@ -2,6 +2,10 @@
   "id": "archivi",
   "order": 60,
   "type": "team",
+  "visibility": "anonimo",
+  "services": [
+    "ai"
+  ],
   "title": {
     "it": "Completare un archivio storico con l'AI",
     "en": "Completing a historical archive with AI"

@@ -2,6 +2,11 @@
   "id": "aida",
   "order": 30,
   "type": "prodotto",
+  "visibility": "pubblico",
+  "services": [
+    "ai",
+    "software"
+  ],
   "title": "AIDA",
   "status": 1,
   "category": {

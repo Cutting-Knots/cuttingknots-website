@@ -2,6 +2,10 @@
   "id": "orion",
   "order": 40,
   "type": "prodotto",
+  "visibility": "pubblico",
+  "services": [
+    "software"
+  ],
   "title": "ORION",
   "status": 1,
   "category": {

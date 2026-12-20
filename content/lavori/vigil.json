@@ -2,6 +2,10 @@
   "id": "vigil",
   "order": 10,
   "type": "prodotto",
+  "visibility": "pubblico",
+  "services": [
+    "ai"
+  ],
   "title": "VIGIL",
   "status": 2,
   "category": {

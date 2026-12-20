@@ -22,15 +22,17 @@ Key facts, stated as on the site:
 ## Pages (English)
 - [Home](https://www.cuttingknots.com/en): where we step in, divisions, products, AI Academy, use cases, method, FAQ and contact
 - [Enterprise](https://www.cuttingknots.com/en/enterprise): three ways to a solution, problem-led approach, products, custom project examples, team experience, method, working together
+- Services: [Custom software development](https://www.cuttingknots.com/en/enterprise/software-development), [AI and process automation](https://www.cuttingknots.com/en/enterprise/ai-automation), [System integration](https://www.cuttingknots.com/en/enterprise/system-integration), [Technology consulting and R&D](https://www.cuttingknots.com/en/enterprise/consulting): problems solved, deliverables, examples, FAQ
 - [AI Academy](https://www.cuttingknots.com/en/ai-academy): why now, obstacles, training method, the four paths, tailoring, what comes after
 - [Essentials](https://www.cuttingknots.com/en/essentials): focused solutions for small businesses
-- [Work](https://www.cuttingknots.com/work): products (VIGIL, FORMA Simplifier, AIDA, ORION) and team experience, each with its own page at /work/<id>
-- [About](https://www.cuttingknots.com/about): the team, its skills, sectors and method
-- [Contact](https://www.cuttingknots.com/contact): email and what to write
+- [Work](https://www.cuttingknots.com/en/work): products (VIGIL, FORMA Simplifier, AIDA, ORION) and team experience, each with its own page at /en/work/<id>
+- [About](https://www.cuttingknots.com/en/about): the team, its skills, sectors and method
+- [Contact](https://www.cuttingknots.com/en/contact): email and what to write
 
 ## Pagine (italiano)
 - [Home](https://www.cuttingknots.com/): dove interveniamo, le divisioni, i prodotti, AI Academy, casi, metodo, domande e contatti
 - [Enterprise](https://www.cuttingknots.com/enterprise): tre modalità, si parte dal problema, prodotti, progetti su misura, competenze, metodo, collaborazione
+- Servizi: [Sviluppo software su misura](https://www.cuttingknots.com/enterprise/sviluppo-software), [AI e automazione dei processi](https://www.cuttingknots.com/enterprise/ai-automazione), [Integrazione di sistemi](https://www.cuttingknots.com/enterprise/integrazione-sistemi), [Consulenza tecnologica e R&D](https://www.cuttingknots.com/enterprise/consulenza): problemi, cosa realizziamo, esempi, domande frequenti
 - [AI Academy](https://www.cuttingknots.com/ai-academy): perché ora, ostacoli, metodo formativo, i quattro percorsi, su misura, dopo la formazione
 - [Essentials](https://www.cuttingknots.com/essentials): soluzioni mirate per piccole imprese
 - [Lavori](https://www.cuttingknots.com/lavori): prodotti (VIGIL, FORMA Simplifier, AIDA, ORION) ed esperienze del team, ognuno con la sua pagina in /lavori/<id>

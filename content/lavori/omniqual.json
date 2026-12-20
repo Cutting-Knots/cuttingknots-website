@@ -2,6 +2,11 @@
   "id": "omniqual",
   "order": 80,
   "type": "team",
+  "visibility": "anonimo",
+  "services": [
+    "ai",
+    "software"
+  ],
   "title": {
     "it": "OmniQual Engine: l'IA che scrive i test",
     "en": "OmniQual Engine: the AI that writes tests"

@@ -2,6 +2,10 @@
   "id": "forma",
   "order": 20,
   "type": "prodotto",
+  "visibility": "pubblico",
+  "services": [
+    "software"
+  ],
   "title": "FORMA Simplifier",
   "status": 3,
   "category": {

@@ -14,7 +14,7 @@ SRC = os.path.join(ROOT, 'src')
 SITE = 'https://www.cuttingknots.com'
 EMAIL = 'info@cuttingknots.com'
 LINKEDIN = 'https://www.linkedin.com/company/cutting-knots'
-LASTMOD = '2026-12-11'
+LASTMOD = '2026-12-20'
 KN = json.load(open(os.path.join(SRC, 'knot.json')))
 LOGO = open(os.path.join(SRC, 'logo.svg')).read()
 
@@ -24,11 +24,16 @@ URL = {
     'enterprise': ('/enterprise', '/en/enterprise'),
     'academy': ('/ai-academy', '/en/ai-academy'),
     'small': ('/essentials', '/en/essentials'),
-    'lavori': ('/lavori', '/work'),
-    'software': ('/richiedi-software', '/request-software'),
-    'chi': ('/chi-siamo', '/about'),
-    'contatti': ('/contatti', '/contact'),
-    'villaggio': ('/villaggio', '/village'),
+    'lavori': ('/lavori', '/en/work'),
+    'software': ('/richiedi-software', '/en/request-software'),
+    'svc-software': ('/enterprise/sviluppo-software', '/en/enterprise/software-development'),
+    'svc-ai': ('/enterprise/ai-automazione', '/en/enterprise/ai-automation'),
+    'svc-integrazione': ('/enterprise/integrazione-sistemi', '/en/enterprise/system-integration'),
+    'svc-consulenza': ('/enterprise/consulenza', '/en/enterprise/consulting'),
+    'chi': ('/chi-siamo', '/en/about'),
+    'privacy': ('/privacy', '/en/privacy'),
+    'contatti': ('/contatti', '/en/contact'),
+    'villaggio': ('/villaggio', '/en/village'),
 }
 L = 'it'
 def T(it, en): return it if L == 'it' else en
@@ -41,6 +46,31 @@ ARROW = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill
 PLUS = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'
 SUN = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
 MARK = f'<svg class="mark" aria-hidden="true" viewBox="0 0 310 260"><path class="k" d="{KN["REST"]}{KN["MID"]}"/><path class="c" d="{KN["CUT"]}"/></svg>'
+
+# ------------------------------------------------------------------ images
+def modern_images():
+    """Writes an AVIF and a WebP copy next to every JPEG in img/ and video/ when missing or older than the JPEG."""
+    from PIL import Image
+    for d in ('img', 'video'):
+        for f in sorted(os.listdir(os.path.join(ROOT, d))):
+            if not f.endswith('.jpg'):
+                continue
+            src = os.path.join(ROOT, d, f)
+            for ext, opts in (('.avif', dict(quality=55, speed=6)), ('.webp', dict(quality=80, method=6))):
+                out = src[:-4] + ext
+                if not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(src):
+                    Image.open(src).convert('RGB').save(out, **opts)
+
+def picture(src, alt, width, height, attrs='', srcset=None, sizes=None):
+    """A JPEG with AVIF and WebP alternatives. srcset: list of (path, width) for responsive sizes."""
+    def ss(ext):
+        if not srcset:
+            return src[:-4] + ext
+        return ', '.join(f'{p[:-4] + ext} {w}w' for p, w in srcset)
+    sz = f' sizes="{sizes}"' if sizes else ''
+    jpg = f' srcset="{ss(".jpg")}"' if srcset else ''
+    return (f'<picture><source type="image/avif" srcset="{ss(".avif")}"{sz}><source type="image/webp" srcset="{ss(".webp")}"{sz}>'
+            f'<img src="{src}"{jpg}{sz} alt="{alt}" width="{width}" height="{height}"{attrs}></picture>')
 
 # ------------------------------------------------------------------ shared data
 # Products and projects live in content/lavori/<id>.json (one file each, Italian and English side by side):
@@ -77,6 +107,8 @@ def load_works():
             need(isinstance(v, str) and v or isinstance(v, dict) and v.get('it') and v.get('en'), f'"{k}" needs Italian and English text')
         need(isinstance(w.get('media'), dict), '"media" is missing')
         need(w['type'] != 'prodotto' or w.get('status') in (1, 2, 3, 4), 'a product needs "status" from 1 to 4')
+        need(w.get('visibility', 'pubblico') in ('pubblico', 'anonimo', 'riservato'), '"visibility" must be pubblico, anonimo or riservato')
+        need(all(x in ('software', 'ai', 'integrazione', 'consulenza') for x in w.get('services', [])), '"services" may hold software, ai, integrazione, consulenza')
         m = w['media']
         for k in ('poster', 'video'):
             if m.get(k):
@@ -122,7 +154,7 @@ def work_media(w, big=False):
         cls = ' art'
     elif m.get('poster'):
         alt = esc(lt(m.get('alt')) or '')
-        inner = f'<img src="{m["poster"]}" alt="{alt}" width="{m.get("width", 1280)}" height="{m.get("height", 720)}" loading="lazy">'
+        inner = picture(m['poster'], alt, m.get('width', 1280), m.get('height', 720), ' loading="lazy"')
         if m.get('video'):
             if big:  # detail page: the whole clip with controls; JS starts it unless reduced motion is on
                 inner = (f'<video src="{m["video"]}" poster="{m["poster"]}" muted loop playsinline controls preload="metadata" data-autoplay '
@@ -145,10 +177,13 @@ def status_badge(w):
 def work_card(w, heading='h3'):
     tags = lt(w.get('tags')) or []
     chips = f'<span class="wk-type t-{w["type"]}">{type_label(w)}</span>' + ''.join(f'<span>{esc(t)}</span>' for t in tags)
-    return f'''<li class="wk" id="{w['id']}" data-type="{w['type']}" data-tags="{esc('|'.join(tags))}"><a href="{work_path(w)}">
+    linked = w.get('visibility') != 'riservato'
+    tagname = 'a' if linked else 'div'
+    href = f' href="{work_path(w)}"' if linked else ''
+    return f'''<li class="wk" id="{w['id']}" data-type="{w['type']}" data-tags="{esc('|'.join(tags))}" data-services="{'|'.join(w.get('services', []))}"><{tagname} class="wk-a"{href}>
   {work_media(w)}
   <div class="wk-b"><p class="wk-tags">{chips}</p><{heading}>{esc(lt(w['title']))}</{heading}><p>{esc(lt(w['summary']))}</p>
-  <div class="wk-foot">{status_badge(w) if w['type'] == 'prodotto' else ''}<span class="more">{T('Scopri', 'Explore')} {ARROW}</span></div></div></a></li>'''
+  <div class="wk-foot">{status_badge(w) if w['type'] == 'prodotto' else ''}{f'<span class="more">{T("Scopri", "Explore")} {ARROW}</span>' if linked else f'<span class="wk-conf">{T("Dettagli riservati", "Details confidential")}</span>'}</div></div></{tagname}></li>'''
 
 def work_cards(items, heading='h3'):
     return '<ul class="wks">' + ''.join(work_card(w, heading) for w in items) + '</ul>'
@@ -160,6 +195,8 @@ def stages():
             (T('In uso', 'In use'), T('Disponibile e in uso.', 'Available and in use.'))]
 
 # ------------------------------------------------------------------ layout
+FONTS_V = hsh(os.path.join(ROOT, 'fonts', 'fonts.css'))
+
 def head(key, title, desc, jsonld, extra='', paths=None):
     it, en = paths or URL[key]
     path = it if L == 'it' else en
@@ -171,11 +208,13 @@ def head(key, title, desc, jsonld, extra='', paths=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
+<link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v={FONTS_V}">
 <link rel="stylesheet" href="{css}">
 <script>try{{var t=localStorage.getItem("ck-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{path}">
 <link rel="alternate" hreflang="it" href="{SITE}{it}">
@@ -223,9 +262,14 @@ def header(key, alt=None):
     panel = ''.join(f'<a href="{u(k)}"{cur(k)}><b><span>Cutting Knots</span> {n}</b><small>{d}</small></a>' for k, n, d in divisions())
     dd = (f'<div class="dd"><button class="dd-btn{" on" if in_div else ""}" type="button" aria-expanded="false" aria-controls="dd-div">{T("Divisioni", "Divisions")} {chev}</button>'
           f'<div class="dd-panel" id="dd-div" hidden>{panel}</div></div>')
+    svc_panel = ''.join(f'<a href="{u(k)}"{cur(k)}><b>{service_name(k)}</b><small>{service_short(k)}</small></a>' for k in SERVICE_KEYS) + f'<a href="{u("academy")}"><b>{T("Formazione AI", "AI training")}</b><small>Cutting Knots AI Academy</small></a>'
+    dd += (f'<div class="dd"><button class="dd-btn{" on" if key in SERVICE_KEYS else ""}" type="button" aria-expanded="false" aria-controls="dd-svc">{T("Servizi", "Services")} {chev}</button>'
+           f'<div class="dd-panel" id="dd-svc" hidden>{svc_panel}</div></div>')
     links = dd + ''.join(f'<a href="{u(k)}"{cur(k)}>{n}</a>' for k, n in nav_items())
     big = (f'<p class="sheet-k">{T("Le nostre divisioni", "Our divisions")}</p>'
            + ''.join(f'<a class="big div" href="{u(k)}"{cur(k)}>{n}<small>{d}</small></a>' for k, n, d in divisions())
+           + f'<p class="sheet-k">{T("Servizi", "Services")}</p>'
+           + ''.join(f'<a class="big div" href="{u(k)}"{cur(k)}>{service_name(k)}</a>' for k in SERVICE_KEYS)
            + '<p class="sheet-k">Cutting Knots</p>'
            + ''.join(f'<a class="big" href="{u(k)}"{cur(k)}>{n}</a>' for k, n in nav_items()))
     lang = (f'<b>IT</b> · <a href="{alt}" lang="en" hreflang="en">EN</a>' if L == 'it'
@@ -262,11 +306,12 @@ def footer():
       <p>{T('Cutting Knots: il tuo reparto tecnologico esterno. AI, software e formazione per le aziende.', 'Cutting Knots: your external technology department. AI, software and training for companies.')}</p></div>
     <div class="f-cols">
       {col('Cutting Knots', [('Enterprise', u('enterprise'), ''), ('AI Academy', u('academy'), ''), ('Essentials', u('small'), '')])}
+      {col(T('Servizi', 'Services'), [(service_name(k), u(k), '') for k in SERVICE_KEYS])}
       {col(T('Azienda', 'Company'), [(T('Lavori', 'Work'), u('lavori'), ''), (T('Chi siamo', 'About'), u('chi'), ''), (T('Richiedi il software', 'Request the software'), u('software'), '')])}
       {col(T('Contatti', 'Contact'), [(EMAIL, 'mailto:' + EMAIL, ''), ('LinkedIn', LINKEDIN, ' rel="noopener"'), (T('Scrivici', 'Write to us'), u('contatti'), '')])}
     </div>
     <div class="f-bottom">
-      <span>© 2026 Cutting Knots</span>
+      <span>© 2026 Cutting Knots · <a href="{u('privacy')}">{T('Privacy', 'Privacy')}</a></span>
       <div class="themes" role="group" aria-label="{T('Tema', 'Theme')}"><button type="button" data-theme-set="auto" aria-pressed="true">{T('Automatico', 'Auto')}</button><button type="button" data-theme-set="light" aria-pressed="false">{T('Chiaro', 'Light')}</button><button type="button" data-theme-set="dark" aria-pressed="false">{T('Scuro', 'Dark')}</button></div>
       <a class="egg" href="{u('villaggio')}">▶ {T('PREMI START', 'PRESS START')}</a>
     </div>
@@ -373,10 +418,28 @@ def method_block(cls='sec', kicker=None):
 </section>
 '''
 
+def why_block(cls='sec'):
+    pts = [(T('Il problema prima della tecnologia', 'The problem before the technology'), T("Partiamo da cosa non funziona nel processo. L'AI è uno strumento, non l'obiettivo: prima di sviluppare valutiamo se esiste già una soluzione adatta.", "We start from what isn't working in the process. AI is a tool, not the goal: before building, we check whether a suitable solution already exists.")),
+           (T("Un solo partner, dall'analisi all'evoluzione", 'One partner, from analysis to evolution'), T('Analisi, valutazione, progettazione, sviluppo, avviamento e miglioramento continuo: non dovete coordinare fornitori diversi.', "Analysis, assessment, design, development, go-live and continuous improvement: you don't have to coordinate several suppliers.")),
+           (T('Ci integriamo con quello che avete', 'We work with what you have'), T('Lavoriamo con le persone e i sistemi già presenti in azienda, su un singolo progetto o nel tempo.', 'We work with the people and systems already in your company, on a single project or over time.')),
+           (T('Costruiamo e formiamo', 'We build and we train'), T("Con AI Academy il vostro team impara a usare l'AI partendo dalle sue attività reali, e diventa più autonomo.", 'With AI Academy your team learns to use AI starting from its real work, and becomes more independent.'))]
+    return f'''<section class="{cls}" id="perche">
+  <div class="wrap stack">
+    <p class="kicker">{T('Perché Cutting Knots', 'Why Cutting Knots')}</p>
+    <h2 class="h2">{T('Problemi complessi, soluzioni <em>chiare</em>.', 'Complex problems, clear <em>solutions</em>.')}</h2>
+    <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in pts)}</ul>
+  </div>
+</section>
+'''
+
 def divisions_block():
     pillars = [(T('AI e automazione dei processi', 'AI and process automation'), T('Identificazione e sviluppo di applicazioni AI, automazione di attività e flussi di lavoro.', 'Identifying and building AI applications, automating tasks and workflows.')),
                (T('Software e integrazione', 'Software and integration'), T('Sviluppo di applicazioni, piattaforme e collegamenti tra sistemi aziendali.', 'Building applications, platforms and links between business systems.')),
                (T('Competenze e formazione', 'Skills and training'), T('Formazione e affiancamento per sviluppare autonomia tecnologica interna.', 'Training and coaching to build in-house technology independence.'))]
+    lk = lambda k, n: f'<a href="{u(k)}">{n}</a>'
+    links = [lk('svc-ai', T('AI e automazione', 'AI and automation')),
+             lk('svc-software', T('Sviluppo software', 'Software development')) + ' · ' + lk('svc-integrazione', T('Integrazione di sistemi', 'System integration')),
+             lk('academy', 'AI Academy') + ' · ' + lk('svc-consulenza', T('Consulenza e R&D', 'Consulting and R&D'))]
     D = [('enterprise', 'Enterprise', T('Progetti, software e AI', 'Projects, software and AI'), T('Prodotti proprietari, progetti su misura e competenze tecnologiche per le esigenze delle aziende.', 'Proprietary products, custom projects and technology expertise for company needs.')),
          ('academy', 'AI Academy', T('Formazione', 'Training'), T("Percorsi pratici per usare l'intelligenza artificiale nel lavoro quotidiano, su misura per ogni team.", 'Hands-on paths to use artificial intelligence in daily work, tailored to each team.'))]
     cards = ''.join(f'''<li class="card div{" hl" if i == 0 else ""}"><p class="tag">{t}</p><h3><span>Cutting Knots</span>{n}</h3><p>{d}</p>{more(u(k), T('Scopri', 'Explore') + ' ' + n)}</li>''' for i, (k, n, t, d) in enumerate(D))
@@ -384,7 +447,7 @@ def divisions_block():
   <div class="wrap stack">
     <p class="kicker">{T('Chi siamo', 'Who we are')}</p>
     <h2 class="h2">{T("Il tuo reparto tecnologico esterno. Dall'idea alla <em>soluzione</em>.", 'Your external technology department. From idea to <em>solution</em>.')}</h2>
-    <ol class="pillars num">{''.join(f'<li><span>{i:02d}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(pillars, 1))}</ol>
+    <ol class="pillars num">{''.join(f'<li><span>{i:02d}</span><h3>{a}</h3><p>{b}</p><p class="pl-links">{l}</p></li>' for i, ((a, b), l) in enumerate(zip(pillars, links), 1))}</ol>
     <ul class="grid g2" style="margin-top:28px">{cards}</ul>
     <p class="lead">{T("Un partner che può intervenire su un singolo progetto o affiancare l'azienda nel tempo, integrandosi con le risorse e i sistemi già presenti.", 'A partner that can step in on a single project or stand beside the company over time, working with the people and systems already in place.')}</p>
   </div>
@@ -425,11 +488,11 @@ def page_home():
     faq = home_faq()
     ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Cutting Knots", "alternateName": ["CuttingKnots", "cuttingknots.com"], "inLanguage": ["it", "en"], "publisher": {"@id": f"{SITE}/#org"}}]
           + webpage('home', title, desc) + [faq_ld(faq, 'home')]}
-    pre = '<link rel="preload" as="image" href="/img/horizon-1200.jpg" imagesrcset="/img/horizon-1200.jpg 1200w, /img/horizon-2400.jpg 2400w" imagesizes="100vw" fetchpriority="high">\n'
+    pre = '<link rel="preload" as="image" type="image/avif" href="/img/horizon-1200.avif" imagesrcset="/img/horizon-1200.avif 1200w, /img/horizon-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">\n'
     body = f'''<main id="main" tabindex="-1">
 <section class="scene" id="top" aria-label="{T('Introduzione', 'Introduction')}">
   <div class="pin">
-    <img class="sky" src="/img/horizon-1200.jpg" srcset="/img/horizon-1200.jpg 1200w, /img/horizon-2400.jpg 2400w" sizes="100vw" alt="" fetchpriority="high">
+    {picture('/img/horizon-1200.jpg', '', 1200, 675, ' class="sky" fetchpriority="high"', [('/img/horizon-1200.jpg', 1200), ('/img/horizon-2400.jpg', 2400)], '100vw')}
     <div class="wrap copy">
       <p class="eyebrow">{T('Cutting Knots · il tuo reparto tecnologico esterno', 'Cutting Knots · your external technology department')}</p>
       <h1>{T('Tagliamo nodi. Costruiamo soluzioni.', 'We cut knots. We build solutions.')}</h1>
@@ -490,7 +553,7 @@ def page_home():
     </div>
   </div>
 </section>
-''' + cases_block('sec alt') + method_block('sec') + collab_block('sec alt') + f'''
+''' + cases_block('sec alt') + why_block('sec') + method_block('sec alt') + collab_block('sec') + f'''
 <section id="essentials"><div class="wrap"><p class="small"><span aria-hidden="true"></span>{T('Per le piccole imprese: progetti mirati, gestionali su misura e automazioni essenziali con', 'For small businesses: focused projects, custom management tools and essential automations with')}&nbsp;<a href="{u('small')}" style="font-weight:600">Cutting Knots Essentials</a></p></div></section>
 '''
     return head('home', title, desc, ld, pre) + header('home') + body + faq_block(faq, T('Domande', 'Questions')) + close() + '</main>\n' + footer()
@@ -533,7 +596,7 @@ def page_enterprise():
     <p class="lead"><b style="color:var(--fg)">{T("L'AI è uno strumento, non l'obiettivo.", 'AI is a tool, not the goal.')}</b></p>
   </div>
 </section>
-<section class="sec ent" id="prodotti">
+''' + services_block('sec', heading=T('Quattro servizi, più la formazione con AI Academy.', 'Four services, plus training with AI Academy.')) + f'''<section class="sec ent" id="prodotti">
   <div class="wrap stack">
     <p class="eyebrow">{T('Prodotti proprietari', 'Proprietary products')}</p>
     <h2 class="h2">{T('Quattro prodotti per quattro esigenze.', 'Four products for four needs.')}</h2>
@@ -610,12 +673,14 @@ def page_lavori():
     for w in items:
         for t in lt(w.get('tags')) or []:
             counts[t] = counts.get(t, 0) + 1
+    svc_counts = [(sk, sum(sk in w.get('services', []) for w in items)) for sk in SERVICE_OF]
+    svc_counts = [(sk, n) for sk, n in svc_counts if n]
     btn = lambda f, label, n, on=False: f'<button type="button" data-f="{esc(f)}" aria-pressed="{str(on).lower()}">{esc(label)} <small>{n}</small></button>'
     types = [k for k in TYPES if works(k)]
     filters = (btn('*', T('Tutti', 'All'), len(items), True)
                + ''.join(btn('type:' + k, T(*TYPES[k][1]), len(works(k))) for k in types)
                + '<span class="wk-sep" aria-hidden="true"></span>'
-               + ''.join(btn('tag:' + t, t, n) for t, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])) if n >= 2))
+               + ''.join(btn('svc:' + sk, service_name(SERVICE_OF[sk]), n) for sk, n in svc_counts))
     body = band(T('Lavori', 'Our work'), T('Cosa abbiamo <em>costruito</em>.', 'What we have <em>built</em>.'),
                 T('I nostri prodotti e i progetti realizzati dalle persone del team. Ogni card mostra il lavoro in azione: aprila per tutti i dettagli.',
                   'Our products and the projects delivered by people on our team. Each card shows the work in action: open it for the details.'), cls='small')
@@ -654,6 +719,12 @@ def page_work(w):
         parts.append('<dl>' + ''.join(f'<div><dt>{esc(lt(x["title"]))}</dt><dd>{esc(lt(x["text"]))}</dd></div>' for x in w['sections']) + '</dl>')
     if w.get('today'):
         parts.append(f'<div class="note"><strong>{T("Cosa puoi fare oggi", "What you can do today")}</strong> · {esc(lt(w["today"]))}</div>')
+    if w.get('technologies'):
+        parts.append(f'<div><p class="kicker" style="margin-bottom:8px">{T("Tecnologie", "Technologies")}</p><p class="wk-tags">' + ''.join(f'<span>{esc(lt(t))}</span>' for t in w['technologies']) + '</p></div>')
+    if w.get('services'):
+        parts.append(f'<p class="wd-svc">{T("Servizi collegati", "Related services")}: ' + ' · '.join(f'<a href="{u(SERVICE_OF[x])}">{service_name(SERVICE_OF[x])}</a>' for x in w['services']) + '</p>')
+    if w.get('visibility') == 'anonimo':
+        parts.append(f'<p class="subj">{T("Progetto descritto in forma anonima: cliente e dettagli riservati non sono indicati.", "Project described anonymously: the client and confidential details are not given.")}</p>')
     if w['type'] == 'team':
         parts.append(f'<p class="subj">{team_note()}</p>')
     cta = w.get('cta') or {}
@@ -670,7 +741,7 @@ def page_work(w):
         side.append('<div class="metrics">' + ''.join(f'<div><b>{esc(lt(x["value"]))}</b><span>{esc(lt(x["label"]))}</span></div>' for x in w['metrics']) + '</div>'
                     + (f'<p class="subj">{esc(lt(w["metrics_note"]))}</p>' if w.get('metrics_note') else ''))
     for g in w.get('gallery', []):
-        side.append(f'<figure class="shot"><img src="{g["src"]}" alt="{esc(lt(g.get("caption")) or "")}" width="{g.get("width", 1200)}" height="{g.get("height", 800)}" loading="lazy"><figcaption>{esc(lt(g.get("caption")) or "")}</figcaption></figure>')
+        side.append(f'<figure class="shot">{picture(g["src"], esc(lt(g.get("caption")) or ""), g.get("width", 1200), g.get("height", 800), ' loading="lazy"')}<figcaption>{esc(lt(g.get("caption")) or "")}</figcaption></figure>')
     if w.get('note'):
         side.append(f'<p class="subj">{esc(lt(w["note"]))}</p>')
     # other work: same type first, then the rest, three in all
@@ -768,6 +839,37 @@ def page_chi():
     ld = {"@context": "https://schema.org", "@graph": webpage('chi', title, desc)}
     return head('chi', title, desc, ld) + header('chi') + '<main id="main" tabindex="-1">\n' + body + close() + '</main>\n' + footer()
 
+def consent_field():
+    return (f'<div class="sw-f"><label class="sw-r sw-consent"><input type="checkbox" name="consent" required> <span>{T("Ho letto l\'", "I have read the ")}'
+            f'<a href="{u("privacy")}" target="_blank" rel="noopener">{T("informativa privacy", "privacy notice")}</a>{T(" e acconsento a essere ricontattato su questa richiesta.", " and agree to be contacted about this request.")}</span></label></div>')
+
+def contact_form(options):
+    opts = ''.join(f'<option>{esc(o)}</option>' for o in options)
+    return f'''<section class="sec">
+  <div class="wrap sw">
+    <form class="sw-form" id="ct-form" novalidate data-email="{EMAIL}">
+      <div class="sw-row"><div class="sw-f"><label for="ct-n">{T('Nome e cognome', 'Full name')}</label><input id="ct-n" name="name" autocomplete="name" required></div>
+        <div class="sw-f"><label for="ct-c">{T('Azienda', 'Company')}</label><input id="ct-c" name="company" autocomplete="organization" required></div></div>
+      <div class="sw-f"><label for="ct-s">{T('Di cosa avete bisogno', 'What you need')}</label><select id="ct-s" name="service">{opts}</select></div>
+      <div class="sw-f"><label for="ct-m">{T('Raccontateci il progetto', 'Tell us about the project')}</label><textarea id="ct-m" name="message" rows="6" required placeholder="{T("Cosa fate, dov'è il nodo, cosa vorreste ottenere. Tre righe bastano.", "What you do, where the knot is, what you'd like to achieve. Three lines are enough.")}"></textarea></div>
+      {consent_field()}
+      <p class="sw-err" id="ct-err" role="alert" hidden></p>
+      <div class="acts"><button class="btn btn-ink" type="submit">{T('Prepara l\'email', 'Prepare the email')} {ARROW}</button></div>
+      <p class="sw-done" id="ct-done" role="status" hidden></p>
+      <noscript><p>{T('Scriveteci a', 'Write to')} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript>
+    </form>
+    <div class="stack" style="gap:16px">
+      <p class="kicker">{T('Scriveteci', 'Write to us')}</p>
+      <p class="ct-mail mail">{EMAIL}</p>
+      <div class="acts"><button class="btn btn-soft" type="button" data-copy="{EMAIL}">{T("Copia l'indirizzo", 'Copy the address')}</button></div>
+      <p class="sr" role="status" id="copy-status"></p>
+      <p>{T('Una persona del team vi risponde entro due giorni lavorativi.', 'A person from the team replies within two working days.')}</p>
+      <p class="subj">{T("Il modulo non invia né salva nulla sul sito: prepara un'email nel vostro programma di posta, che inviate voi. L'indirizzo da cui scrivete è quello a cui rispondiamo.", "The form doesn't send or store anything on the site: it prepares an email in your mail app, which you send. We reply to the address you write from.")}</p>
+    </div>
+  </div>
+</section>
+'''
+
 def page_contatti():
     title = T('Contatti · Cutting Knots', 'Contact · Cutting Knots')
     desc = T('Scrivete a info@cuttingknots.com per un progetto, un percorso di formazione AI o uno dei nostri prodotti. Rispondiamo entro due giorni lavorativi.',
@@ -777,12 +879,13 @@ def page_contatti():
               ('Cutting Knots Essentials', 'Cutting Knots Essentials – ' + T('richiesta', 'enquiry'), T('Una soluzione mirata per una piccola impresa', 'A focused solution for a small business'))]
     topics += [(p['name'], p['subj'], stages()[p['stage'] - 1][0]) for p in products()]
     tl = ''.join(f'<li class="card" style="padding:18px 20px;gap:4px"><a class="more" style="min-height:0" href="{mailto(s)}">{n} {ARROW}</a><p style="font-size:14px">{d}</p></li>' for n, s, d in topics)
+    svc_opts = [service_name(k) for k in SERVICE_KEYS] + [T('Formazione AI (AI Academy)', 'AI training (AI Academy)'), T('Piccola impresa (Essentials)', 'Small business (Essentials)')] + [p['name'] for p in products()] + [T('Altro', 'Other')]
     what = [(T('Cosa fate', 'What you do'), T('Il settore, il reparto e quante persone sono coinvolte.', 'Your sector, the department and how many people are involved.')),
             (T("Dov'è il nodo", 'Where the knot is'), T('Il passaggio che richiede più tempo o crea più errori.', 'The step that takes the most time or causes the most errors.')),
             (T('Cosa vorreste', "What you'd like"), T('Come sarebbe la giornata se il problema non ci fosse più.', 'What the day would look like without the problem.'))]
     body = band(T('Contatti', 'Contact'), T('Individuiamo insieme la prossima <em>opportunità</em>.', "Let's find your next <em>opportunity</em> together."),
                 T('Partiamo da una sfida reale della tua azienda. Rispondiamo entro due giorni lavorativi.', 'We start from a real challenge in your company. We reply within two working days.'), cls='small')
-    body += close(T('Scriveteci', 'Write to us'), T('Una persona del team vi risponde entro due giorni lavorativi.', 'A person from the team replies within two working days.')).replace('style="padding-top:24px"', '')
+    body += contact_form(svc_opts)
     body += f'''<section class="sec alt">
   <div class="wrap stack">
     <p class="kicker">{T("L'oggetto dell'email è già pronto", 'The email subject is ready')}</p>
@@ -803,6 +906,185 @@ def page_contatti():
 '''
     ld = {"@context": "https://schema.org", "@graph": webpage('contatti', title, desc)}
     return head('contatti', title, desc, ld) + header('contatti') + '<main id="main" tabindex="-1">\n' + body + '</main>\n' + footer()
+
+# ------------------------------------------------------------------ services (under Enterprise)
+# Every claim here comes from the company presentation (v26) and the Solutions Portfolio (v16): problems, approaches,
+# expected benefits, department examples, method and collaboration model. Examples link to content/lavori.
+SERVICE_KEYS = ('svc-software', 'svc-ai', 'svc-integrazione', 'svc-consulenza')
+SERVICE_OF = {'software': 'svc-software', 'ai': 'svc-ai', 'integrazione': 'svc-integrazione', 'consulenza': 'svc-consulenza'}
+
+def service_name(key):
+    return {'svc-software': T('Sviluppo software su misura', 'Custom software development'),
+            'svc-ai': T('AI e automazione dei processi', 'AI and process automation'),
+            'svc-integrazione': T('Integrazione di sistemi', 'System integration'),
+            'svc-consulenza': T('Consulenza tecnologica e R&D', 'Technology consulting and R&D')}[key]
+
+def service_short(key):
+    return {'svc-software': T('Applicazioni, piattaforme e strumenti interni progettati sui vostri processi.', 'Applications, platforms and internal tools designed around your processes.'),
+            'svc-ai': T('Documenti letti in automatico, assistenti e agenti AI, dati interrogabili in italiano.', 'Documents read automatically, AI assistants and agents, data you can query in plain language.'),
+            'svc-integrazione': T('ERP, PLM e gestionali collegati, con dati allineati e niente doppi inserimenti.', 'ERP, PLM and business systems connected, with aligned data and no double entry.'),
+            'svc-consulenza': T('Opportunità, fattibilità, prototipi e supporto tecnico, anche nel tempo.', 'Opportunities, feasibility, prototypes and technical support, also over time.')}[key]
+
+SERVICE_ICONS = {'svc-software': '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M9 9l-2 2 2 2M15 9l2 2-2 2"/>',
+                 'svc-ai': '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4"/>',
+                 'svc-integrazione': '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h4a3 3 0 0 1 3 3v6"/>',
+                 'svc-consulenza': '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'}
+
+def service_data(key):
+    eur = T('Quanto costa?', 'How much does it cost?'), T('I progetti su misura sono su preventivo, dopo una prima analisi. Obiettivi, perimetro e risultati si concordano prima di iniziare.',
+                                                          'Custom projects are quoted after a first analysis. Goals, scope and results are agreed before we start.')
+    keep = T('Dobbiamo cambiare i sistemi che usiamo?', 'Do we have to replace the systems we use?'), T('No. Lavoriamo integrandoci con le risorse e i sistemi già presenti in azienda.',
+                                                                                                     'No. We work alongside the people and systems you already have.')
+    if key == 'svc-software':
+        return dict(
+            h1=T('Software costruito sui vostri <em>processi</em>.', 'Software built around your <em>processes</em>.'),
+            lead=T("Applicazioni web, piattaforme e strumenti interni progettati intorno a come lavora l'azienda, e collegati ai sistemi che usate già.",
+                   'Web applications, platforms and internal tools designed around how your company works, and connected to the systems you already use.'),
+            what=T("Sviluppiamo applicazioni, piattaforme e strumenti per i reparti, dall'analisi dei processi fino all'avviamento e all'evoluzione. Prima di sviluppare valutiamo se esiste già una soluzione adatta: il software su misura ha senso quando gli strumenti pronti costringono a cambiare il modo di lavorare, o non si collegano al resto.",
+                   "We build applications, platforms and tools for your departments, from process analysis through to go-live and evolution. Before building, we check whether a suitable solution already exists: custom software makes sense when off-the-shelf tools force you to change how you work, or don't connect to the rest."),
+            deliver=[T('Analisi dei processi e dei requisiti', 'Analysis of processes and requirements'), T('Progettazione della soluzione', 'Solution design'),
+                     T('Applicazioni web e strumenti interni', 'Web applications and internal tools'), T('Integrazione con i sistemi esistenti', 'Integration with existing systems'),
+                     T('Avviamento, supporto ed evoluzione', 'Go-live, support and evolution')],
+            problems=[(T('Processi gestiti con fogli di calcolo, email e passaggi a mano', 'Processes run on spreadsheets, emails and manual hand-offs'), T('Un\'applicazione che raccoglie dati e attività in un unico posto', 'An application that brings data and tasks into one place'), T('Meno errori, informazioni aggiornate per tutti', 'Fewer errors, up-to-date information for everyone')),
+                      (T('Software pronti che non si adattano al vostro modo di lavorare', "Off-the-shelf software that doesn't fit how you work"), T('Strumenti progettati sui vostri processi', 'Tools designed around your processes'), T("Il software si adatta all'azienda, non il contrario", 'The software fits the company, not the other way round')),
+                      (T('Più aree che lavorano sugli stessi dati', 'Several areas working on the same data'), T('Una piattaforma condivisa, con permessi per area', 'A shared platform with permissions per area'), T('Ognuno modifica la sua parte, tutti vedono lo stesso quadro', 'Everyone edits their part, everyone sees the same picture'))],
+            faq=[(T('Meglio un software su misura o uno già pronto?', 'Custom software or off-the-shelf?'), T("Dipende dal processo. Prima di sviluppare valutiamo se esiste già una soluzione adatta e, se c'è, ve lo diciamo. Il su misura conviene quando gli strumenti pronti costringono a cambiare il modo di lavorare o non si collegano ai vostri sistemi.",
+                                                                                                                       "It depends on the process. Before building, we check whether a suitable solution already exists, and if it does we tell you. Custom pays off when ready-made tools force you to change how you work or don't connect to your systems.")),
+                 eur, keep,
+                 (T('Cosa succede dopo il rilascio?', 'What happens after release?'), T("L'ultima fase del nostro metodo è l'evoluzione: supporto e miglioramento continuo, se vi serve.", 'The last phase of our method is evolution: support and continuous improvement, if you need it.'))],
+            subj=T('Sviluppo software su misura – richiesta', 'Custom software development – enquiry'))
+    if key == 'svc-ai':
+        return dict(
+            h1=T("L'AI dove fa <em>risparmiare tempo</em>.", 'AI where it <em>saves time</em>.'),
+            lead=T('Documenti letti in automatico, assistenti e agenti AI per i reparti, dati interrogabili in linguaggio comune. Partendo dal problema, non dalla tecnologia.',
+                   'Documents read automatically, AI assistants and agents for each department, data you can query in plain language. Starting from the problem, not the technology.'),
+            what=T("Individuiamo le attività ripetitive o lente e sviluppiamo applicazioni AI e automazioni per alleggerirle: lettura automatica di documenti, assistenti che rispondono su regole interne, agenti che svolgono passaggi al posto delle persone, telecamere che misurano la produzione. L'AI è uno strumento, non l'obiettivo.",
+                   'We find repetitive or slow tasks and build AI applications and automations to lighten them: documents read automatically, assistants that answer on internal rules, agents that carry out steps for people, cameras that measure production. AI is a tool, not the goal.'),
+            deliver=[T('Mappa delle attività automatizzabili', 'Map of the tasks worth automating'), T('Automazione documentale con OCR e AI', 'Document automation with OCR and AI'),
+                     T('Assistenti e agenti AI su misura per il reparto', 'AI assistants and agents built for the department'), T('Dati interrogabili con domande in italiano', 'Data you can query in plain language'),
+                     T('Computer vision e indicatori di produzione', 'Computer vision and production indicators')],
+            problems=[(T('Informazioni disperse e documenti difficili da gestire', 'Scattered information and hard-to-manage documents'), T('Knowledge base, analisi documentale, interrogazione dei dati', 'Knowledge base, document analysis, data querying'), T('Informazioni trovate in pochi secondi, meno tempo perso a cercare', 'Information found in seconds, less time lost searching')),
+                      (T('Attività manuali e ripetitive', 'Manual, repetitive work'), T('Workflow, automazioni e agenti AI', 'Workflows, automations and AI agents'), T('Meno lavoro manuale, processi più efficienti', 'Less manual work, more efficient processes')),
+                      (T('Fatture, ordini e documenti registrati a mano', 'Invoices, orders and documents recorded by hand'), T('Estrazione automatica dei dati con OCR e AI, controllo e riconciliazione', 'Automatic data extraction with OCR and AI, checks and reconciliation'), T('Meno inserimenti manuali ed errori', 'Fewer manual entries and errors')),
+                      (T('Processi difficili da misurare', 'Processes that are hard to measure'), T('Computer vision, analisi dati, KPI', 'Computer vision, data analysis, KPIs'), T('Indicatori affidabili su cui prendere decisioni', 'Reliable indicators to base decisions on'))],
+            depts=True,
+            faq=[(T('Da dove si parte?', 'Where do we start?'), T("Dall'analisi delle attività e delle criticità del reparto: il primo risultato è una mappa delle opportunità, con le priorità.", "From an analysis of the department's tasks and pain points: the first result is a map of opportunities, with priorities.")),
+                 (T('Serve un team tecnico interno?', 'Do we need an in-house tech team?'), T('No. Possiamo intervenire su un singolo progetto o affiancarvi nel tempo. Se volete rendere il team autonomo, con AI Academy formiamo le persone partendo dalle loro attività reali.',
+                                                                                         'No. We can step in on a single project or stand beside you over time. If you want your team to become independent, AI Academy trains people starting from their real work.')),
+                 eur, keep],
+            subj=T('AI e automazione – richiesta', 'AI and automation – enquiry'))
+    if key == 'svc-integrazione':
+        return dict(
+            h1=T('Sistemi che finalmente si <em>parlano</em>.', 'Systems that finally <em>talk</em>.'),
+            lead=T('Colleghiamo ERP, PLM, gestionali e applicazioni con flussi di dati automatici: niente più doppi inserimenti né dati disallineati.',
+                   'We connect ERP, PLM, business systems and applications with automatic data flows: no more double entry or mismatched data.'),
+            what=T("Quando i dati vivono in sistemi separati, qualcuno li riallinea a mano. Progettiamo collegamenti tra i sistemi, tramite API e scambi di dati automatici, e centralizziamo i dati perché ogni informazione si inserisca una volta sola e arrivi dove serve. Il team lo ha già fatto collegando SAP e Teamcenter in ambito automotive.",
+                   'When data lives in separate systems, someone realigns it by hand. We design links between systems, through APIs and automatic data exchange, and centralise data so each piece of information is entered once and reaches where it is needed. The team has done it before, connecting SAP and Teamcenter in automotive.'),
+            deliver=[T('Analisi dei sistemi e dei flussi di dati', 'Analysis of systems and data flows'), T('Collegamenti tramite API e scambi automatici', 'Links through APIs and automatic exchange'),
+                     T('Centralizzazione dei dati', 'Data centralisation'), T('Conversione dei dati in formati e standard comuni', 'Data conversion to shared formats and standards'),
+                     T('Avviamento, supporto ed evoluzione', 'Go-live, support and evolution')],
+            problems=[(T('Sistemi che non dialogano', "Systems that don't talk"), T('Integrazione e centralizzazione dei dati (ERP, PLM, API)', 'Data integration and centralisation (ERP, PLM, APIs)'), T('Dati allineati e nessuna discrepanza tra i sistemi', 'Aligned data and no mismatches between systems')),
+                      (T('ERP, PLM e gestionali che non si parlano', "ERP, PLM and business systems that don't talk"), T('Integrazione e flussi di dati automatici tra i sistemi', 'Integration and automatic data flows between systems'), T('Dati allineati, niente doppi inserimenti', 'Aligned data, no double entry'))],
+            faq=[(T('Con quali sistemi lavorate?', 'Which systems do you work with?'), T('Il team ha esperienza con ERP (SAP), PLM (Teamcenter), database SQL e API. Per altri sistemi verifichiamo la fattibilità nella fase di analisi.',
+                                                                                     'The team has experience with ERP (SAP), PLM (Teamcenter), SQL databases and APIs. For other systems we check feasibility during the analysis.')),
+                 keep, eur],
+            subj=T('Integrazione di sistemi – richiesta', 'System integration – enquiry'))
+    return dict(
+        h1=T('Decidere cosa fare, <em>prima</em> di farlo.', 'Decide what to do <em>before</em> doing it.'),
+        lead=T('Valutazione delle opportunità, studi di fattibilità, prototipi e supporto tecnico: per un singolo progetto o come partnership continuativa.',
+               'Opportunity assessment, feasibility studies, prototypes and technical support: for a single project or as an ongoing partnership.'),
+        what=T("Vi aiutiamo a capire dove la tecnologia porta valore e in che ordine intervenire. Si può partire da un pacchetto di consulenza con obiettivi e risultati definiti; nel tempo Cutting Knots può diventare un'estensione delle vostre capacità tecnologiche interne, con valutazione delle opportunità, studi di fattibilità, prototipi e supporto tecnico.",
+               'We help you see where technology adds value and in what order to act. You can start with a consulting package with defined goals and results; over time Cutting Knots can become an extension of your in-house technology capabilities, with opportunity assessment, feasibility studies, prototypes and technical support.'),
+        deliver=[T('Mappa delle opportunità', 'Map of opportunities'), T('Analisi di fattibilità e priorità', 'Feasibility and priorities'), T('Piano di intervento', 'Delivery plan'),
+                 T('Prototipi', 'Prototypes'), T('Supporto tecnico e R&D continuativi', 'Ongoing technical support and R&D')],
+        problems=[(T('Non è chiaro da dove partire con AI e digitalizzazione', 'No clear place to start with AI and digitalisation'), T('Analisi dei processi e mappa delle opportunità', 'Process analysis and a map of opportunities'), T('Priorità chiare, con obiettivi misurabili', 'Clear priorities, with measurable goals')),
+                  (T("Un'idea da verificare prima di investire", 'An idea to test before investing'), T('Studio di fattibilità e prototipo', 'Feasibility study and prototype'), T('Decisioni basate su prove, non su supposizioni', 'Decisions based on evidence, not guesses')),
+                  (T('Competenze tecniche interne limitate', 'Limited in-house technical skills'), T('Partnership continuativa di tecnologia, ricerca e sviluppo', 'Ongoing technology, research and development partnership'), T('Un reparto tecnologico esterno, senza assumerlo', 'An external technology department, without hiring one'))],
+        faq=[(T('Possiamo partire con un solo progetto?', 'Can we start with a single project?'), T('Sì. Si parte da un progetto o da un pacchetto di consulenza con obiettivi e risultati definiti; se funziona, si cresce insieme.', 'Yes. You start with one project or a consulting package with defined goals and results; if it works, we grow together.')),
+             (T('Fate anche formazione?', 'Do you also train people?'), T('Sì, con Cutting Knots AI Academy: percorsi pratici sull\'intelligenza artificiale, standard o su misura, in presenza, online o in workshop.', 'Yes, through Cutting Knots AI Academy: hands-on AI paths, standard or tailored, on site, online or as workshops.')),
+             eur],
+        subj=T('Consulenza tecnologica – richiesta', 'Technology consulting – enquiry'))
+
+def service_dept_examples():
+    return [(T('Amministrazione e finanza', 'Finance and administration'), T('Fatture e documenti registrati in automatico', 'Invoices and documents recorded automatically')),
+            (T('Risorse umane', 'Human resources'), T('Assistente che risponde ai dipendenti su regole interne e contratti', 'An assistant that answers staff on internal rules and contracts')),
+            (T('IT e sistemi informativi', 'IT and information systems'), T('Assistente che smista e risolve le richieste di supporto interno', 'An assistant that routes and resolves internal support requests')),
+            (T('Ufficio tecnico', 'Engineering'), T("Ricerca intelligente nell'archivio di disegni e progetti", 'Smart search across drawings and past projects')),
+            (T('Commerciale', 'Sales'), T('Preparazione automatica delle offerte', 'Quotes prepared automatically')),
+            (T('Acquisti', 'Purchasing'), T('Lettura automatica di ordini e conferme d\'ordine', 'Orders and confirmations read automatically')),
+            (T('Produzione', 'Production'), T('Telecamere che misurano cicli e fermi di linea', 'Cameras that measure line cycles and stops')),
+            (T('Logistica e magazzino', 'Logistics and warehouse'), T('Previsione della domanda per ottimizzare i riordini', 'Demand forecasting to optimise reorders'))]
+
+def services_block(cls='sec', exclude=None, heading=None):
+    items = ''.join(f'<li class="card svc"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{SERVICE_ICONS[k]}</svg></span><h3>{service_name(k)}</h3><p>{service_short(k)}</p>{more(u(k), T("Scopri", "Explore"))}</li>'
+                    for k in SERVICE_KEYS if k != exclude)
+    items += f'<li class="card svc"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span><h3>{T("Formazione AI", "AI training")}</h3><p>{T("Percorsi pratici per usare l\'intelligenza artificiale nel lavoro quotidiano, con Cutting Knots AI Academy.", "Hands-on paths to use artificial intelligence in daily work, with Cutting Knots AI Academy.")}</p>{more(u("academy"), "AI Academy")}</li>'
+    return f'''<section class="{cls}" id="servizi">
+  <div class="wrap stack">
+    <p class="kicker">{T('Servizi', 'Services')}</p>
+    <h2 class="h2">{heading or T('Cosa possiamo fare per la vostra <em>azienda</em>.', 'What we can do for your <em>company</em>.')}</h2>
+    <ul class="grid g3 svcs">{items}</ul>
+  </div>
+</section>
+'''
+
+def page_service(key):
+    d = service_data(key)
+    name = service_name(key)
+    title = f'{name} · Cutting Knots'
+    desc = re.sub('<[^>]+>', '', d['lead'])
+    examples = [w for w in works() if key in [SERVICE_OF.get(s) for s in w.get('services', [])]]
+    rows = ''.join(f'<li class="prow"><div><span>{T("Problema", "Problem")}</span>{a}</div><div><span>{T("Possibile intervento", "Possible approach")}</span>{b}</div><div><span>{T("Beneficio atteso", "Expected benefit")}</span>{c}</div></li>' for a, b, c in d['problems'])
+    body = band(f'<a href="{u("enterprise")}">Cutting Knots Enterprise</a> · {T("Servizi", "Services")}', d['h1'], d['lead'],
+                f'<a class="btn btn-white" href="{mailto(d["subj"])}" data-ev="cta_email">{T("Parliamo del vostro progetto", "Let’s talk about your project")}</a><a class="btn btn-ghost" href="#esempi">{T("Vedi gli esempi", "See examples")}</a>' if examples else
+                f'<a class="btn btn-white" href="{mailto(d["subj"])}" data-ev="cta_email">{T("Parliamo del vostro progetto", "Let’s talk about your project")}</a>', cls='small')
+    body += f'''<section class="sec">
+  <div class="wrap svc-intro">
+    <div class="stack" style="gap:16px"><p class="kicker">{T('Di cosa si tratta', 'What it is')}</p><h2 class="h2">{name}</h2><p class="lead">{d['what']}</p></div>
+    <div class="card"><h3>{T('Cosa realizziamo', 'What we deliver')}</h3><ul class="ticks">{''.join(f'<li>{x}</li>' for x in d['deliver'])}</ul></div>
+  </div>
+</section>
+<section class="sec alt">
+  <div class="wrap stack">
+    <p class="kicker">{T('Problemi che risolve', 'Problems it solves')}</p>
+    <h2 class="h2">{T('Partiamo dal problema, non dalla <em>tecnologia</em>.', 'We start from the problem, not the <em>technology</em>.')}</h2>
+    <ul class="ptable">{rows}</ul>
+  </div>
+</section>
+'''
+    if d.get('depts'):
+        body += f'''<section class="sec">
+  <div class="wrap stack">
+    <p class="kicker">{T('Per chi', 'Who it is for')}</p>
+    <h2 class="h2">{T('Ogni reparto ha processi da <em>migliorare</em>.', 'Every department has processes to <em>improve</em>.')}</h2>
+    <p class="lead">{T('Esempi di ciò che possiamo costruire su misura: soluzioni da progettare insieme, non prodotti a catalogo.', 'Examples of what we can build to measure: solutions designed together, not catalogue products.')}</p>
+    <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in service_dept_examples())}</ul>
+  </div>
+</section>
+'''
+    if examples:
+        body += f'''<section class="sec{'' if d.get('depts') else ''}" id="esempi">
+  <div class="wrap stack">
+    <p class="kicker">{T('Esempi', 'Examples')}</p>
+    <h2 class="h2">{T('Lo abbiamo già <em>fatto</em>.', 'We have already <em>done</em> it.')}</h2>
+    {work_cards(examples)}
+    <p class="subj">{T('I prodotti sono di Cutting Knots; le esperienze del team sono progetti realizzati dalle persone del team in precedenti realtà lavorative.', 'Products belong to Cutting Knots; team experience entries are projects delivered by people on our team in previous roles.')}</p>
+  </div>
+</section>
+'''
+    body += method_block('sec alt') + faq_block(d['faq'], T('Domande frequenti', 'Frequently asked questions'))
+    body += services_block('sec alt', exclude=key, heading=T('Altri servizi', 'Other services'))
+    body += close(subj=d['subj'])
+    g = webpage(key, title, desc, crumbs=False) + [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Cutting Knots", "item": f"{SITE}{u('home')}"},
+            {"@type": "ListItem", "position": 2, "name": "Enterprise", "item": f"{SITE}{u('enterprise')}"},
+            {"@type": "ListItem", "position": 3, "name": name, "item": f"{SITE}{u(key)}"}]},
+        {"@type": "Service", "@id": f"{SITE}{u(key)}#service", "name": name, "description": desc, "serviceType": name, "provider": {"@id": f"{SITE}/#org"},
+         "areaServed": {"@type": "Country", "name": "Italia"}, "url": f"{SITE}{u(key)}"},
+        faq_ld(d['faq'], key)]
+    ld = {"@context": "https://schema.org", "@graph": g}
+    return head(key, title, desc, ld) + header(key) + '<main id="main" tabindex="-1">\n' + body + '</main>\n' + footer()
 
 def requestable():
     return [w for w in works('prodotto') if w.get('request')] or works('prodotto')
@@ -831,6 +1113,7 @@ def page_software():
       <div class="sw-row"><div class="sw-f"><label for="sw-n">{T('Nome e cognome', 'Full name')}</label><input id="sw-n" name="name" autocomplete="name" required></div>
         <div class="sw-f"><label for="sw-c">{T('Azienda', 'Company')}</label><input id="sw-c" name="company" autocomplete="organization" required></div></div>
       <div class="sw-f"><label for="sw-m">{T('Note', 'Notes')} <small>({T('facoltative', 'optional')})</small></label><textarea id="sw-m" name="notes" rows="4" placeholder="{T('Per esempio: quante postazioni, che file usate, quando vi serve.', 'For example: how many seats, which files you use, when you need it.')}"></textarea></div>
+      {consent_field()}
       <p class="sw-err" id="sw-err" role="alert" hidden></p>
       <div class="acts"><button class="btn btn-ink" type="submit">{T('Prepara la richiesta', 'Prepare the request')} {ARROW}</button></div>
       <p class="sw-done" id="sw-done" role="status" hidden></p>
@@ -846,6 +1129,34 @@ def page_software():
 '''
     ld = {"@context": "https://schema.org", "@graph": webpage('software', title, desc)}
     return head('software', title, desc, ld) + header('software') + '<main id="main" tabindex="-1">\n' + body + '</main>\n' + footer()
+
+def page_privacy():
+    title = T('Informativa privacy · Cutting Knots', 'Privacy notice · Cutting Knots')
+    desc = T('Come Cutting Knots tratta i dati di chi visita cuttingknots.com e di chi ci scrive: niente cookie di profilazione, statistiche anonime, dati usati solo per rispondere.',
+             'How Cutting Knots handles the data of visitors to cuttingknots.com and of people who write to us: no profiling cookies, anonymous statistics, data used only to reply.')
+    secs = [
+        (T('Chi tratta i dati', 'Who handles the data'), T(f'Il titolare del trattamento è Cutting Knots. Per qualsiasi domanda sui vostri dati scriveteci a <a href="mailto:{EMAIL}">{EMAIL}</a>.',
+                                                               f'The data controller is Cutting Knots. For any question about your data, write to <a href="mailto:{EMAIL}">{EMAIL}</a>.')),
+        (T('Quando ci scrivete', 'When you write to us'), T("I moduli del sito (contatti e richiesta del software) non inviano e non salvano nulla: preparano un'email nel vostro programma di posta, che inviate voi. Usiamo i dati contenuti nell'email (nome, azienda, indirizzo, testo ed eventuale codice di licenza) solo per rispondere alla richiesta e gestire il rapporto che ne segue. La base giuridica è la vostra richiesta. Conserviamo le email per il tempo necessario a gestirla e agli obblighi di legge.",
+                                                            "The site's forms (contact and software request) don't send or store anything: they prepare an email in your mail app, which you send. We use the data in the email (name, company, address, text and any licence key) only to answer the request and manage the relationship that follows. The legal basis is your request. We keep emails for as long as needed to handle it and to meet legal obligations.")),
+        (T('Statistiche delle visite', 'Visit statistics'), T('Per capire quali pagine sono utili usiamo Vercel Web Analytics, che conta le visite in forma aggregata senza cookie e senza identificare chi visita il sito. Non usiamo cookie di profilazione né strumenti pubblicitari.',
+                                                              "To understand which pages are useful we use Vercel Web Analytics, which counts visits in aggregate form without cookies and without identifying visitors. We use no profiling cookies or advertising tools.")),
+        (T('Cookie e memoria del browser', 'Cookies and browser storage'), T('Il sito non usa cookie. Salva nel vostro browser solo la scelta del tema (chiaro o scuro) e i progressi del gioco nascosto, che restano sul vostro dispositivo.',
+                                                                              "The site uses no cookies. It only keeps your theme choice (light or dark) and the progress of the hidden game in your browser, on your device.")),
+        (T('Hosting', 'Hosting'), T("Il sito è ospitato da Vercel Inc., che per far funzionare il servizio tratta dati tecnici come l'indirizzo IP nei registri del server. Font e immagini sono serviti dal sito stesso, senza richieste a Google o ad altri servizi.",
+                                    'The site is hosted by Vercel Inc., which processes technical data such as IP addresses in server logs to run the service. Fonts and images are served by the site itself, with no requests to Google or other services.')),
+        (T('I vostri diritti', 'Your rights'), T(f'Potete chiedere in ogni momento di accedere ai vostri dati, correggerli, cancellarli o limitarne il trattamento, e opporvi, scrivendo a <a href="mailto:{EMAIL}">{EMAIL}</a>. Potete anche presentare reclamo al Garante per la protezione dei dati personali.',
+                                                 f'You can ask at any time to access, correct, delete or restrict the processing of your data, or object to it, by writing to <a href="mailto:{EMAIL}">{EMAIL}</a>. You can also lodge a complaint with the Italian data protection authority (Garante per la protezione dei dati personali).'))]
+    body = band(T('Privacy', 'Privacy'), T('Informativa <em>privacy</em>.', 'Privacy <em>notice</em>.'), T('Cosa succede ai vostri dati quando visitate il sito o ci scrivete. In breve: poco, e solo per rispondervi.', 'What happens to your data when you visit the site or write to us. In short: little, and only to reply to you.'), cls='small')
+    body += '<section class="sec"><div class="wrap prose-narrow">' + ''.join(f'<h2>{a}</h2><p>{b}</p>' for a, b in secs) + f'<p class="subj">{T("Ultimo aggiornamento", "Last updated")}: {fmt_day(LASTMOD)}</p></div></section>\n'
+    ld = {"@context": "https://schema.org", "@graph": webpage('privacy', title, desc)}
+    return head('privacy', title, desc, ld) + header('privacy') + '<main id="main" tabindex="-1">\n' + body + '</main>\n' + footer()
+
+def fmt_day(iso):
+    y, m, d = iso[:10].split('-')
+    mi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
+    me = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    return f'{int(d)} {mi[int(m) - 1]} {y}' if L == 'it' else f'{int(d)} {me[int(m) - 1]} {y}'
 
 def page_404():
     global L
@@ -1029,7 +1340,8 @@ def page_academy():
     return head('academy', title, desc, ld) + header('academy') + '<main id="main" tabindex="-1">\n' + body + close(T('Quali competenze AI servono oggi alla tua <em>azienda</em>?', 'Which AI skills does your <em>company</em> need today?'), T('Raccontaci come lavorano i tuoi team: costruiamo insieme un percorso su misura per contenuti, formato e durata.', 'Tell us how your teams work: together we build a path tailored in content, format and length.'), T('AI Academy – percorso su misura', 'AI Academy – tailored path'), T('Costruiamo il tuo percorso', "Let's build your path")) + '</main>\n' + footer()
 
 PAGES = {'home': page_home, 'enterprise': page_enterprise, 'academy': page_academy, 'small': page_small,
-         'lavori': page_lavori, 'software': page_software, 'chi': page_chi, 'contatti': page_contatti}
+         'lavori': page_lavori, 'software': page_software, 'chi': page_chi, 'contatti': page_contatti, 'privacy': page_privacy,
+         **{k: (lambda k=k: page_service(k)) for k in SERVICE_KEYS}}
 
 def out_file(path):
     if path == '/': return 'index.html'
@@ -1038,10 +1350,11 @@ def out_file(path):
 def main():
     global L, _WORKS
     _WORKS = load_works()
+    modern_images()
     for f in ('site.css', 'site.js'):
         shutil.copy(os.path.join(SRC, f), os.path.join(ROOT, f))
     # detail pages are rebuilt from scratch, so a deleted work leaves no page behind
-    for d in ('lavori', 'work'):
+    for d in ('lavori', os.path.join('en', 'work')):
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
     for lang in ('it', 'en'):
         L = lang
@@ -1050,13 +1363,15 @@ def main():
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, 'w').write(fn())
         for w in works():
+            if w.get('visibility') == 'riservato':
+                continue
             p = os.path.join(ROOT, out_file(work_path(w)))
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, 'w').write(page_work(w))
     open(os.path.join(ROOT, '404.html'), 'w').write(page_404())
     # sitemap with language alternates
     rows = []
-    pairs = [URL[key] for key in PAGES] + [(work_path(w, 'it'), work_path(w, 'en')) for w in works()]
+    pairs = [URL[key] for key in PAGES] + [(work_path(w, 'it'), work_path(w, 'en')) for w in works() if w.get('visibility') != 'riservato']
     for it, en in pairs:
         alts = f'<xhtml:link rel="alternate" hreflang="it" href="{SITE}{it}"/><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{it}"/>'
         for path in (it, en):
@@ -1093,15 +1408,17 @@ Key facts, stated as on the site:
 ## Pages (English)
 - [Home](https://www.cuttingknots.com/en): where we step in, divisions, products, AI Academy, use cases, method, FAQ and contact
 - [Enterprise](https://www.cuttingknots.com/en/enterprise): three ways to a solution, problem-led approach, products, custom project examples, team experience, method, working together
+- Services: [Custom software development](https://www.cuttingknots.com/en/enterprise/software-development), [AI and process automation](https://www.cuttingknots.com/en/enterprise/ai-automation), [System integration](https://www.cuttingknots.com/en/enterprise/system-integration), [Technology consulting and R&D](https://www.cuttingknots.com/en/enterprise/consulting): problems solved, deliverables, examples, FAQ
 - [AI Academy](https://www.cuttingknots.com/en/ai-academy): why now, obstacles, training method, the four paths, tailoring, what comes after
 - [Essentials](https://www.cuttingknots.com/en/essentials): focused solutions for small businesses
-- [Work](https://www.cuttingknots.com/work): products ({names_en}) and team experience, each with its own page at /work/<id>
-- [About](https://www.cuttingknots.com/about): the team, its skills, sectors and method
-- [Contact](https://www.cuttingknots.com/contact): email and what to write
+- [Work](https://www.cuttingknots.com/en/work): products ({names_en}) and team experience, each with its own page at /en/work/<id>
+- [About](https://www.cuttingknots.com/en/about): the team, its skills, sectors and method
+- [Contact](https://www.cuttingknots.com/en/contact): email and what to write
 
 ## Pagine (italiano)
 - [Home](https://www.cuttingknots.com/): dove interveniamo, le divisioni, i prodotti, AI Academy, casi, metodo, domande e contatti
 - [Enterprise](https://www.cuttingknots.com/enterprise): tre modalità, si parte dal problema, prodotti, progetti su misura, competenze, metodo, collaborazione
+- Servizi: [Sviluppo software su misura](https://www.cuttingknots.com/enterprise/sviluppo-software), [AI e automazione dei processi](https://www.cuttingknots.com/enterprise/ai-automazione), [Integrazione di sistemi](https://www.cuttingknots.com/enterprise/integrazione-sistemi), [Consulenza tecnologica e R&D](https://www.cuttingknots.com/enterprise/consulenza): problemi, cosa realizziamo, esempi, domande frequenti
 - [AI Academy](https://www.cuttingknots.com/ai-academy): perché ora, ostacoli, metodo formativo, i quattro percorsi, su misura, dopo la formazione
 - [Essentials](https://www.cuttingknots.com/essentials): soluzioni mirate per piccole imprese
 - [Lavori](https://www.cuttingknots.com/lavori): prodotti ({names_it}) ed esperienze del team, ognuno con la sua pagina in /lavori/<id>

@@ -2,6 +2,11 @@
   "id": "omop",
   "order": 100,
   "type": "team",
+  "visibility": "anonimo",
+  "services": [
+    "ai",
+    "integrazione"
+  ],
   "title": {
     "it": "Dati clinici in uno standard internazionale",
     "en": "Clinical data in an international standard"

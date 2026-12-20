@@ -3,6 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /villaggio
 Disallow: /village
+Disallow: /en/village
 
 # AI search and assistant crawlers (listed explicitly so the intent is clear)
 User-agent: OAI-SearchBot
@@ -19,5 +20,6 @@ User-agent: Bingbot
 Allow: /
 Disallow: /villaggio
 Disallow: /village
+Disallow: /en/village
 
 Sitemap: https://www.cuttingknots.com/sitemap.xml

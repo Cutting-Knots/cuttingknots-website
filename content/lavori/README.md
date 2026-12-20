@@ -14,11 +14,14 @@ Text fields hold both languages: `{"it": "…", "en": "…"}`. A plain string is
 | `order` | no | Position on the page, low first (we use steps of 10 so you can slot one in between) |
 | `type` | yes | `prodotto` (our software), `cliente` (work for a Cutting Knots client), `team` (done by team members in previous roles) |
 | `draft` | no | `true` hides it from the site |
+| `visibility` | no | How much can be said: `pubblico` (client named, with written permission), `anonimo` (described without naming the client: say so in the text, e.g. "a manufacturing company"), `riservato` (card only, no detail page, no link). Default `pubblico` |
+| `services` | no | Which services it shows: any of `software`, `ai`, `integrazione`, `consulenza`. They drive the Lavori filters, the examples on each service page and the "Related services" links |
+| `technologies` | no | List of technologies actually used, shown as chips on the detail page, e.g. `["SAP", "Teamcenter"]`. Only real ones |
 | `title` | yes | Name of the product or project |
 | `summary` | yes | One sentence for the card and the page header |
 | `description` | no | Text for Google (meta description) if different from `summary` |
 | `category` | no | Short line above the name on the detail page |
-| `tags` | no | Topics, e.g. `{"it": ["Manifattura", "AI"], "en": ["Manufacturing", "AI"]}`. Topics used by two or more works become filters |
+| `tags` | no | Topics, e.g. `{"it": ["Manifattura", "AI"], "en": ["Manufacturing", "AI"]}`. Shown on the card; filters are by type and service |
 | `status` | products | 1 in development, 2 prototype, 3 pilot, 4 in use |
 | `request` | no | `true` on a product customers can ask for: it appears on `/richiedi-software` and its page gets a "Richiedi il software" button |
 | `logo` | no | `{"light": "/img/x-colore.svg", "dark": "/img/x-negativo.svg"}` shown on the detail page |
@@ -52,3 +55,8 @@ ffmpeg -i video/forma.mp4 -frames:v 1 -q:v 3 video/forma.jpg
 ```
 
 The three clips there now (`vigil`, `forma`, `aida`) are placeholders made from the site's screenshots.
+
+## Confidentiality
+
+Never name a client, show its logo or its screens without written permission. Never invent results or quotes. When
+in doubt, use `anonimo`, or `riservato` for work that can only be mentioned in general terms.

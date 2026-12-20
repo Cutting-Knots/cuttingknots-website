@@ -2,6 +2,10 @@
   "id": "cronofest",
   "order": 90,
   "type": "team",
+  "visibility": "anonimo",
+  "services": [
+    "software"
+  ],
   "title": {
     "it": "CronoFest: un'app per organizzare un evento",
     "en": "CronoFest: an app to run an event"

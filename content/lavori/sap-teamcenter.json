@@ -2,6 +2,10 @@
   "id": "sap-teamcenter",
   "order": 50,
   "type": "team",
+  "visibility": "anonimo",
+  "services": [
+    "integrazione"
+  ],
   "title": {
     "it": "Far dialogare SAP e Teamcenter",
     "en": "Making SAP and Teamcenter talk"

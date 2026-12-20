@@ -56,11 +56,34 @@
   if(fl){fl.hidden=false;var cnt=document.getElementById('wk-count');
     fl.addEventListener('click',function(e){var b=e.target.closest('button[data-f]');if(!b)return;var f=b.getAttribute('data-f'),n=0;
       fl.querySelectorAll('button[data-f]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
-      wks.forEach(function(c){var ok=f==='*'||(f.indexOf('type:')===0?c.getAttribute('data-type')===f.slice(5):(c.getAttribute('data-tags')||'').split('|').indexOf(f.slice(4))>=0);
+      wks.forEach(function(c){var ok=f==='*'||(f.indexOf('type:')===0?c.getAttribute('data-type')===f.slice(5):f.indexOf('svc:')===0?(c.getAttribute('data-services')||'').split('|').indexOf(f.slice(4))>=0:(c.getAttribute('data-tags')||'').split('|').indexOf(f.slice(4))>=0);
         c.hidden=!ok;if(ok)n++;else wkStop(c)});
       if(cnt)cnt.textContent=n+(EN?(n===1?' item shown':' items shown'):(n===1?' lavoro mostrato':' lavori mostrati'))})}
   /* old links such as /prodotti#forma arrive here as /lavori#forma: open that work's page */
-  if(fl&&location.hash.length>1){var hc=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(hc&&hc.classList.contains('wk'))location.replace(hc.querySelector('a').href)}
+  if(fl&&location.hash.length>1){var hc=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(hc&&hc.classList.contains('wk')&&hc.querySelector('a'))location.replace(hc.querySelector('a').href)}
+
+  /* visit statistics (Vercel Web Analytics, no cookies): CTA clicks and prepared emails */
+  function ev(n,d){try{window.va&&window.va('event',{name:n,data:d||{}})}catch(e){}}
+  document.addEventListener('click',function(e){var a=e.target.closest('a,button');if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(a.hasAttribute('data-ev'))ev(a.getAttribute('data-ev'),{page:location.pathname});
+    else if(h.indexOf('mailto:')===0)ev('cta_email',{page:location.pathname});
+    else if(a.closest('.wk'))ev('work_open',{id:a.closest('.wk').id});
+    else if(a.classList.contains('cta-sm')||a.classList.contains('btn-accent'))ev('cta_contact',{page:location.pathname})});
+  /* contact form: builds the email; nothing is sent by the site */
+  var ct=document.getElementById('ct-form');
+  if(ct){ct.addEventListener('submit',function(e){e.preventDefault();
+    var err=document.getElementById('ct-err'),bad=null;
+    ['name','company','message'].forEach(function(n){var f=ct[n],ok=!!f.value.trim();f.setAttribute('aria-invalid',String(!ok));if(!ok&&!bad)bad=f});
+    var cs=ct.consent;cs.setAttribute('aria-invalid',String(!cs.checked));if(!cs.checked&&!bad)bad=cs;
+    if(bad){err.textContent=EN?'Please fill in the highlighted fields and accept the privacy notice.':'Compila i campi evidenziati e accetta l\'informativa privacy.';err.hidden=false;bad.focus();return}
+    err.hidden=true;var to=ct.getAttribute('data-email'),svc=ct.service.value;
+    var subj=svc+' – '+ct.company.value.trim();
+    var lines=[(EN?'Name: ':'Nome: ')+ct.name.value.trim(),(EN?'Company: ':'Azienda: ')+ct.company.value.trim(),(EN?'Topic: ':'Argomento: ')+svc,'',ct.message.value.trim()];
+    ev('contact_form',{service:svc});
+    location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+    var d=document.getElementById('ct-done');d.hidden=false;
+    d.textContent=EN?'Your email app should open with the message ready: press Send. If nothing opens, write to '+to+'.':'Si dovrebbe aprire la tua email con il messaggio pronto: premi Invia. Se non si apre nulla, scrivi a '+to+'.'})}
 
   /* software request: builds the email from the form; nothing is sent by the site */
   var sw=document.getElementById('sw-form');
@@ -71,7 +94,8 @@
     sw.addEventListener('submit',function(e){e.preventDefault();
       var err=document.getElementById('sw-err'),bad=null;
       ['name','company','key'].forEach(function(n){var f=sw[n],ok=!f.required||f.value.trim();f.setAttribute('aria-invalid',String(!ok));if(!ok&&!bad)bad=f});
-      if(bad){err.textContent=EN?'Please fill in the highlighted fields.':'Compila i campi evidenziati.';err.hidden=false;bad.focus();return}
+      var cs=sw.consent;if(cs){cs.setAttribute('aria-invalid',String(!cs.checked));if(!cs.checked&&!bad)bad=cs}
+      if(bad){err.textContent=EN?'Please fill in the highlighted fields and accept the privacy notice.':'Compila i campi evidenziati e accetta l\'informativa privacy.';err.hidden=false;bad.focus();return}
       err.hidden=true;
       var lic=sw.querySelector('input[name=mode]:checked').value==='licence',prod=sw.product.options[sw.product.selectedIndex].text;
       var subj=(EN?'Software request: ':'Richiesta software: ')+prod+(lic?(EN?' (licence)':' (licenza)'):(EN?' (trial / info)':' (prova / informazioni)'));
@@ -79,7 +103,7 @@
       if(lic)lines.push((EN?'Licence key: ':'Codice di licenza: ')+sw.key.value.trim().toUpperCase());
       lines.push((EN?'Name: ':'Nome: ')+sw.name.value.trim(),(EN?'Company: ':'Azienda: ')+sw.company.value.trim());
       if(sw.notes.value.trim())lines.push('',(EN?'Notes: ':'Note: ')+sw.notes.value.trim());
-      var to=sw.getAttribute('data-email');
+      var to=sw.getAttribute('data-email');ev('software_request',{product:prod,licence:lic});
       location.href='mailto:'+to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
       var d=document.getElementById('sw-done');d.hidden=false;
       d.textContent=EN?'Your email app should open with the request ready: press Send. If nothing opens, write to '+to+'.':'Si dovrebbe aprire la tua email con la richiesta pronta: premi Invia. Se non si apre nulla, scrivi a '+to+'.'})}

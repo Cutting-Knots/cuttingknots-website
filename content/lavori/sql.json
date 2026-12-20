@@ -2,6 +2,10 @@
   "id": "sql",
   "order": 70,
   "type": "team",
+  "visibility": "anonimo",
+  "services": [
+    "ai"
+  ],
   "title": {
     "it": "Domande al database in linguaggio comune",
     "en": "Asking a database in plain language"
