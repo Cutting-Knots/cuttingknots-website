@@ -72,7 +72,8 @@
     else if(a.classList.contains('cta-sm')||a.classList.contains('btn-accent'))ev('cta_contact',{page:location.pathname})});
   /* contact form: builds the email; nothing is sent by the site */
   var ct=document.getElementById('ct-form');
-  if(ct){ct.addEventListener('submit',function(e){e.preventDefault();
+  if(ct){var pre=new URLSearchParams(location.search).get('s'),po=pre&&ct.service.querySelector('option[data-k="'+pre.replace(/[^a-z0-9-]/g,'')+'"]');if(po)po.selected=true;
+    ct.addEventListener('submit',function(e){e.preventDefault();
     var err=document.getElementById('ct-err'),bad=null;
     ['name','company','message'].forEach(function(n){var f=ct[n],ok=!!f.value.trim();f.setAttribute('aria-invalid',String(!ok));if(!ok&&!bad)bad=f});
     var cs=ct.consent;cs.setAttribute('aria-invalid',String(!cs.checked));if(!cs.checked&&!bad)bad=cs;

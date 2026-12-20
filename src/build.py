@@ -472,8 +472,8 @@ def home_faq():
          T("Quattro percorsi di AI Academy: AI Awareness, AI Productivity, AI Development e AI Department Development. Ogni percorso è costruito sulle attività reali dei tuoi reparti, in presenza, online o in workshop pratico.",
            "Four AI Academy paths: AI Awareness, AI Productivity, AI Development and AI Department Development. Each one is built on your departments' real work, in person, online or as a hands-on workshop.")),
         (T('Lavorate anche con le piccole imprese?', 'Do you work with small businesses too?'),
-         T('Sì, con Cutting Knots Essentials: progetti mirati, gestionali su misura e automazioni essenziali, con tempi e investimenti contenuti.',
-           'Yes, with Cutting Knots Essentials: focused projects, custom management tools and essential automations, with limited time and investment.')),
+         T('Sì, con Cutting Knots Essentials: siti web, e-commerce e piccoli gestionali su misura per negozi, studi professionali, associazioni e artigiani, con tempi e investimenti contenuti.',
+           'Yes, with Cutting Knots Essentials: websites, online shops and small custom management tools for shops, professional practices, clubs and craft businesses, with limited time and investment.')),
         (T('Come si comincia?', 'How do we start?'),
          T('Da una sfida reale della tua azienda. Ascoltiamo esigenze e criticità, individuiamo una possibile opportunità tecnologica e valutiamo insieme il primo passo. Rispondiamo entro due giorni lavorativi.',
            'From a real challenge in your company. We listen to your needs and pain points, find a possible technology opportunity and work out the first step together. We reply within two working days.')),
@@ -552,7 +552,7 @@ def page_home():
   </div>
 </section>
 ''' + cases_block('sec alt') + why_block('sec') + method_block('sec alt') + collab_block('sec') + f'''
-<section id="essentials"><div class="wrap"><p class="small"><span aria-hidden="true"></span>{T('Per le piccole imprese: progetti mirati, gestionali su misura e automazioni essenziali con', 'For small businesses: focused projects, custom management tools and essential automations with')}&nbsp;<a href="{u('small')}" style="font-weight:600">Cutting Knots Essentials</a></p></div></section>
+<section id="essentials"><div class="wrap"><p class="small"><span aria-hidden="true"></span>{T('Per le piccole imprese: siti web, e-commerce e piccoli gestionali su misura con', 'For small businesses: websites, online shops and small custom management tools with')}&nbsp;<a href="{u('small')}" style="font-weight:600">Cutting Knots Essentials</a></p></div></section>
 '''
     return head('home', title, desc, ld, pre) + header('home') + body + faq_block(faq, T('Domande', 'Questions')) + close() + '</main>\n' + footer()
 
@@ -620,41 +620,78 @@ def page_enterprise():
     ld = {"@context": "https://schema.org", "@graph": webpage('enterprise', title, desc)}
     return head('enterprise', title, desc, ld) + header('enterprise') + '<main id="main" tabindex="-1">\n' + body + close(T('Hai un problema da <em>risolvere</em>?', 'Got a problem to <em>solve</em>?'), T('Raccontaci la tua esigenza. Valutiamo insieme se una delle nostre soluzioni può rispondere al tuo bisogno oppure se serve un progetto su misura.', 'Tell us what you need. We assess together whether one of our solutions fits or a custom project is needed.'), T('Cutting Knots Enterprise – nuovo progetto', 'Cutting Knots Enterprise – new project'), T('Raccontaci la tua esigenza', 'Tell us what you need')) + '</main>\n' + footer()
 
-def models(div):
-    return [(T('Progetti mirati', 'Focused projects'), T('Interventi mirati, in tempi rapidi.', 'Targeted work, delivered quickly.')),
-            (T('Gestionali su misura', 'Custom management tools'), T('Strumenti proporzionati alle esigenze.', 'Tools sized to your needs.')),
-            (T('Automazioni essenziali', 'Essential automations'), T('Automazione delle attività ripetitive.', 'Automating repetitive tasks.'))]
+def small_faq():
+    return [(T('Quanto costa?', 'How much does it cost?'), T('Dipende da cosa vi serve. Dopo una prima chiacchierata vi mandiamo un preventivo chiaro: cosa facciamo, in quanto tempo e a che prezzo, prima di cominciare.',
+                                                          'It depends on what you need. After a first chat we send you a clear quote: what we do, how long it takes and what it costs, before we start.')),
+            (T('Quanto tempo ci vuole?', 'How long does it take?'), T('Lo scriviamo nel preventivo, prima di cominciare. Essentials è pensata per progetti mirati, con tempi contenuti.',
+                                                                      'We put it in the quote, before we start. Essentials is designed for focused projects with short timelines.')),
+            (T('Potremo aggiornare il sito da soli?', 'Can we update the site ourselves?'), T('Sì. Alla consegna vi lasciamo in grado di aggiornare contenuti e dati da soli.',
+                                                                                             'Yes. At handover we leave you able to update content and data yourselves.')),
+            (T('Possiamo partire da strumenti che usiamo già?', 'Can we start from tools we already use?'), T('Sì: possiamo anche solo collegare due strumenti che usate già, senza rifare tutto.',
+                                                                                                             "Yes: we can even just connect two tools you already use, without redoing everything.")),
+            (T('Che differenza c\'è con Enterprise?', "What's the difference with Enterprise?"), T('Essentials è per le piccole realtà: progetti mirati, con tempi e investimenti contenuti. Per progetti più grandi o integrati con i sistemi aziendali c\'è Cutting Knots Enterprise.',
+                                                                                                 'Essentials is for small organisations: focused projects with limited time and investment. For larger projects, or ones integrated with company systems, there is Cutting Knots Enterprise.'))]
 
 def page_small():
-    title = T('Cutting Knots Essentials · Soluzioni per piccole imprese', 'Cutting Knots Essentials · Solutions for small businesses')
-    desc = T('Soluzioni mirate per piccole imprese, con tempi e investimenti contenuti: progetti mirati, gestionali su misura e automazioni essenziali.',
-             'Focused solutions for small businesses, with limited time and investment: focused projects, custom management tools and essential automations.')
-    ex = {T('Progetti mirati', 'Focused projects'): T('Per esempio un sito web, un e-commerce o il collegamento tra due strumenti che usate già.', 'For example a website, an online shop or connecting two tools you already use.'),
-          T('Gestionali su misura', 'Custom management tools'): T('Prenotazioni, iscrizioni, magazzino o turni in un unico strumento, al posto di fogli e messaggi.', 'Bookings, sign-ups, stock or shifts in one tool, instead of spreadsheets and messages.'),
-          T('Automazioni essenziali', 'Essential automations'): T('Dati copiati a mano, report e promemoria che si preparano da soli.', 'Data copied by hand, reports and reminders that prepare themselves.')}
-    items = ''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p><p>{ex[a]}</p></li>' for a, b in models('small'))
-    how = [(T('Un preventivo chiaro', 'A clear quote'), T('Cosa facciamo, in quanto tempo e a che prezzo, prima di cominciare.', 'What we do, how long it takes and what it costs, before we start.')),
-           (T('Lo stesso metodo', 'The same method'), T("Capire, integrare, costruire e accompagnarvi verso l'autonomia, in proporzione.", 'Understand, integrate, build and guide you to independence, in proportion.')),
-           (T('Autonomi dopo il rilascio', 'Independent after launch'), T('Vi lasciamo in grado di aggiornare contenuti e dati da soli.', 'We leave you able to update content and data yourselves.'))]
+    title = T('Cutting Knots Essentials · Siti web e gestionali per piccole imprese', 'Cutting Knots Essentials · Websites and management tools for small businesses')
+    desc = T('Siti web, e-commerce e piccoli gestionali su misura per negozi, studi professionali, associazioni e artigiani, con un preventivo chiaro prima di cominciare.',
+             'Websites, online shops and small custom management tools for shops, professional practices, clubs and craft businesses, with a clear quote before we start.')
+    offer = [(T('Siti web ed e-commerce', 'Websites and online shops'),
+              T('Un sito che dice chiaramente chi siete e cosa offrite, si trova su Google e si legge bene dal telefono. Se vendete online, un negozio con catalogo, pagamenti e ordini.',
+                'A site that says clearly who you are and what you offer, can be found on Google and reads well on a phone. If you sell online, a shop with catalogue, payments and orders.'),
+              [T('Sito di presentazione, anche in più lingue', 'Presentation site, in more than one language if needed'), T('Negozio online con catalogo e pagamenti', 'Online shop with catalogue and payments'),
+               T('Pagine veloci e trovabili su Google', 'Fast pages that Google can find'), T('Contenuti che aggiornate voi', 'Content you update yourselves')]),
+             (T('Gestionali e piccole app', 'Management tools and small apps'),
+              T('Prenotazioni, iscrizioni, soci, magazzino o turni in un unico strumento, al posto di fogli e messaggi. Si usa dal computer e dal telefono.',
+                'Bookings, sign-ups, members, stock or shifts in one tool, instead of spreadsheets and messages. It works on computer and phone.'),
+              [T('Prenotazioni e calendari', 'Bookings and calendars'), T('Iscrizioni e gestione dei soci', 'Sign-ups and member management'),
+               T('Magazzino e ordini', 'Stock and orders'), T('Turni e presenze', 'Shifts and attendance')])]
+    cards = ''.join(f'<li class="card ess"><h3>{a}</h3><p>{b}</p><ul class="ticks">{"".join(f"<li>{x}</li>" for x in c)}</ul></li>' for a, b, c in offer)
+    who = [(T('Negozi e ristorazione', 'Shops and restaurants'), T('Sito con prodotti, menu e orari, prenotazioni dei tavoli, negozio online.', 'A site with products, menu and opening hours, table bookings, an online shop.')),
+           (T('Studi professionali e servizi', 'Professional practices and services'), T('Sito che spiega i servizi, prenotazione degli appuntamenti, pratiche e scadenze in un unico posto.', 'A site that explains your services, appointment booking, cases and deadlines in one place.')),
+           (T('Associazioni, club e impianti sportivi', 'Associations, clubs and sports facilities'), T('Iscrizioni e quote dei soci, prenotazione di campi e corsi, calendario degli eventi.', 'Member sign-ups and fees, court and class bookings, an events calendar.')),
+           (T('Artigiani e piccole aziende produttive', 'Craft and small manufacturing businesses'), T('Sito con i lavori realizzati, richieste di preventivo online, magazzino e ordini.', 'A site showing your work, online quote requests, stock and orders.'))]
+    steps_ = [(T('Ci raccontate', 'You tell us'), T('Cosa fate e cosa vi fa perdere più tempo.', 'What you do and what costs you the most time.')),
+              (T('Preventivo chiaro', 'A clear quote'), T('Cosa facciamo, in quanto tempo e a che prezzo, prima di cominciare.', 'What we do, how long it takes and what it costs, before we start.')),
+              (T('Realizziamo', 'We build it'), T('Con lo stesso metodo di Enterprise, in proporzione al progetto.', 'With the same method as Enterprise, sized to the project.')),
+              (T('Siete autonomi', "You're independent"), T('Vi lasciamo in grado di aggiornare contenuti e dati da soli.', 'We leave you able to update content and data yourselves.'))]
+    subj = 'Cutting Knots Essentials – ' + T('richiesta di preventivo', 'quote request')
     body = band('Cutting Knots Essentials', T('Soluzioni <em>mirate</em> per piccole imprese.', '<em>Focused</em> solutions for small businesses.'),
-                T('Tempi e investimenti contenuti, per togliere il nodo che vi fa perdere più tempo.', 'Limited time and investment, to remove the knot that costs you the most time.'),
-                f'<a class="btn btn-white" href="{mailto("Cutting Knots Essentials – " + T("richiesta", "enquiry"))}">{T("Chiedi un preventivo", "Ask for a quote")}</a>', 'small')
+                T('Siti web, e-commerce e piccoli gestionali su misura, con tempi e investimenti contenuti: per togliere il nodo che vi fa perdere più tempo.',
+                  'Websites, online shops and small custom management tools, with limited time and investment: to remove the knot that costs you the most time.'),
+                f'<a class="btn btn-white" href="{u("contatti")}?s=essentials" data-ev="cta_essentials">{T("Chiedi un preventivo", "Ask for a quote")}</a><a class="btn btn-ghost" href="#per-chi">{T("Per chi è", "Who it is for")}</a>', 'small')
     body += f'''<section class="sec">
   <div class="wrap stack">
-    <h2 class="kicker">{T('Cosa facciamo', 'What we do')}</h2>
-    <ul class="grid g3">{items}</ul>
+    <p class="kicker">{T('Cosa facciamo', 'What we do')}</p>
+    <h2 class="h2">{T('Il sito che vi serve, e lo strumento per <em>gestire</em> il lavoro.', 'The site you need, and the tool to <em>run</em> the work.')}</h2>
+    <ul class="grid g2">{cards}</ul>
   </div>
 </section>
-<section class="sec alt">
+<section class="sec alt" id="per-chi">
   <div class="wrap stack">
-    <h2 class="kicker">{T('Come lavoriamo', 'How we work')}</h2>
-    <ul class="grid g3">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in how)}</ul>
+    <p class="kicker">{T('Per chi', 'Who it is for')}</p>
+    <h2 class="h2">{T('Piccole realtà, esigenze <em>concrete</em>.', 'Small organisations, <em>real</em> needs.')}</h2>
+    <p class="lead">{T('Qualche esempio di cosa possiamo costruire, settore per settore.', 'A few examples of what we can build, sector by sector.')}</p>
+    <ul class="grid g4">{''.join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in who)}</ul>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap stack">
+    <p class="kicker">{T('Come lavoriamo', 'How we work')}</p>
+    <h2 class="h2">{T('Semplice, dal primo messaggio alla <em>consegna</em>.', 'Simple, from first message to <em>handover</em>.')}</h2>
+    {timeline([(a, b, '') for a, b in steps_], 't4')}
     <p class="note">{T('Per progetti più grandi o integrati con i sistemi aziendali, guardate', 'For larger projects, or ones integrated with company systems, see')} <a href="{u('enterprise')}">Cutting Knots Enterprise</a>.</p>
   </div>
 </section>
-'''
-    ld = {"@context": "https://schema.org", "@graph": webpage('small', title, desc)}
-    return head('small', title, desc, ld) + header('small') + '<main id="main" tabindex="-1">\n' + body + close(T('Raccontateci cosa vi serve.', 'Tell us what you need.')) + '</main>\n' + footer()
+''' + faq_block(small_faq(), T('Domande frequenti', 'Frequently asked questions'))
+    url = f'{SITE}{u("small")}'
+    g = webpage('small', title, desc) + [
+        {"@type": "Service", "@id": f"{url}#service", "name": "Cutting Knots Essentials", "serviceType": T('Siti web, e-commerce e gestionali per piccole imprese', 'Websites, online shops and management tools for small businesses'),
+         "description": desc, "provider": {"@id": f"{SITE}/#org"}, "areaServed": {"@type": "Country", "name": "Italia"}, "url": url,
+         "audience": {"@type": "BusinessAudience", "audienceType": T('Piccole imprese', 'Small businesses')}},
+        faq_ld(small_faq(), 'small')]
+    ld = {"@context": "https://schema.org", "@graph": g}
+    return head('small', title, desc, ld) + header('small') + '<main id="main" tabindex="-1">\n' + body + close(T('Raccontateci cosa vi <em>serve</em>.', 'Tell us what you <em>need</em>.'), T('Bastano due righe su cosa fate e cosa vorreste: vi rispondiamo entro due giorni lavorativi con le prime idee e i passi per arrivare al preventivo.', 'Two lines on what you do and what you would like are enough: we reply within two working days with first ideas and the steps to a quote.'), subj, T('Chiedi un preventivo', 'Ask for a quote')) + '</main>\n' + footer()
 
 def team_note():
     return T('Le <strong>esperienze del team</strong> sono progetti realizzati dalle persone del team in precedenti realtà lavorative: non sono clienti né progetti commissionati a Cutting Knots. Le mostriamo perché raccontano cosa sappiamo fare.',
@@ -842,7 +879,7 @@ def consent_field():
             f'<a href="{u("privacy")}" target="_blank" rel="noopener">{T("informativa privacy", "privacy notice")}</a>{T(" e acconsento a essere ricontattato su questa richiesta.", " and agree to be contacted about this request.")}</span></label></div>')
 
 def contact_form(options):
-    opts = ''.join(f'<option>{esc(o)}</option>' for o in options)
+    opts = ''.join(f'<option data-k="{k}">{esc(o)}</option>' for k, o in options)
     return f'''<section class="sec">
   <div class="wrap sw">
     <form class="sw-form" id="ct-form" novalidate data-email="{EMAIL}">
@@ -877,7 +914,8 @@ def page_contatti():
               ('Cutting Knots Essentials', 'Cutting Knots Essentials – ' + T('richiesta', 'enquiry'), T('Una soluzione mirata per una piccola impresa', 'A focused solution for a small business'))]
     topics += [(p['name'], p['subj'], stages()[p['stage'] - 1][0]) for p in products()]
     tl = ''.join(f'<li class="card" style="padding:18px 20px;gap:4px"><a class="more" style="min-height:0" href="{mailto(s)}">{n} {ARROW}</a><p style="font-size:14px">{d}</p></li>' for n, s, d in topics)
-    svc_opts = [service_name(k) for k in SERVICE_KEYS] + [T('Formazione AI (AI Academy)', 'AI training (AI Academy)'), T('Piccola impresa (Essentials)', 'Small business (Essentials)')] + [p['name'] for p in products()] + [T('Altro', 'Other')]
+    svc_opts = ([(k[4:], service_name(k)) for k in SERVICE_KEYS] + [('academy', T('Formazione AI (AI Academy)', 'AI training (AI Academy)')), ('essentials', T('Piccola impresa: sito web o gestionale (Essentials)', 'Small business: website or management tool (Essentials)'))]
+                + [(p['id'], p['name']) for p in products()] + [('altro', T('Altro', 'Other'))])
     what = [(T('Cosa fate', 'What you do'), T('Il settore, il reparto e quante persone sono coinvolte.', 'Your sector, the department and how many people are involved.')),
             (T("Dov'è il nodo", 'Where the knot is'), T('Il passaggio che richiede più tempo o crea più errori.', 'The step that takes the most time or causes the most errors.')),
             (T('Cosa vorreste', "What you'd like"), T('Come sarebbe la giornata se il problema non ci fosse più.', 'What the day would look like without the problem.'))]
@@ -1408,7 +1446,7 @@ Key facts, stated as on the site:
 - [Enterprise](https://www.cuttingknots.com/en/enterprise): three ways to a solution, problem-led approach, products, custom project examples, team experience, method, working together
 - Services: [Custom software development](https://www.cuttingknots.com/en/enterprise/software-development), [AI and process automation](https://www.cuttingknots.com/en/enterprise/ai-automation), [System integration](https://www.cuttingknots.com/en/enterprise/system-integration), [Technology consulting and R&D](https://www.cuttingknots.com/en/enterprise/consulting): problems solved, deliverables, examples, FAQ
 - [AI Academy](https://www.cuttingknots.com/en/ai-academy): why now, obstacles, training method, the four paths, tailoring, what comes after
-- [Essentials](https://www.cuttingknots.com/en/essentials): focused solutions for small businesses
+- [Essentials](https://www.cuttingknots.com/en/essentials): websites, online shops and small custom management tools for small businesses (shops, professional practices, clubs, craft businesses), quote before starting
 - [Work](https://www.cuttingknots.com/en/work): products ({names_en}) and team experience, each with its own page at /en/work/<id>
 - [About](https://www.cuttingknots.com/en/about): the team, its skills, sectors and method
 - [Contact](https://www.cuttingknots.com/en/contact): email and what to write
@@ -1418,7 +1456,7 @@ Key facts, stated as on the site:
 - [Enterprise](https://www.cuttingknots.com/enterprise): tre modalità, si parte dal problema, prodotti, progetti su misura, competenze, metodo, collaborazione
 - Servizi: [Sviluppo software su misura](https://www.cuttingknots.com/enterprise/sviluppo-software), [AI e automazione dei processi](https://www.cuttingknots.com/enterprise/ai-automazione), [Integrazione di sistemi](https://www.cuttingknots.com/enterprise/integrazione-sistemi), [Consulenza tecnologica e R&D](https://www.cuttingknots.com/enterprise/consulenza): problemi, cosa realizziamo, esempi, domande frequenti
 - [AI Academy](https://www.cuttingknots.com/ai-academy): perché ora, ostacoli, metodo formativo, i quattro percorsi, su misura, dopo la formazione
-- [Essentials](https://www.cuttingknots.com/essentials): soluzioni mirate per piccole imprese
+- [Essentials](https://www.cuttingknots.com/essentials): siti web, e-commerce e piccoli gestionali per piccole imprese (negozi, studi professionali, associazioni, artigiani), preventivo prima di cominciare
 - [Lavori](https://www.cuttingknots.com/lavori): prodotti ({names_it}) ed esperienze del team, ognuno con la sua pagina in /lavori/<id>
 - [Chi siamo](https://www.cuttingknots.com/chi-siamo): il team, le competenze, i settori e il metodo
 - [Contatti](https://www.cuttingknots.com/contatti): email e cosa scrivere
